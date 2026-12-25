@@ -1,0 +1,54 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$room": {
+        ".write": "auth != null && !newData.exists() && root.child('rooms').child($room).child('callers').child(auth.uid).exists()",
+        "pin": {
+          ".write": "auth != null && !data.exists() && $room.length == 4",
+          ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 20"
+        },
+        "callers": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.isString() && newData.val() == root.child('rooms').child($room).child('pin').val()"
+          }
+        },
+        "game": {
+          ".read": "auth != null",
+          ".write": "auth != null && newData.exists() && root.child('rooms').child($room).child('callers').child(auth.uid).exists()",
+          ".validate": "newData.hasChildren(['round', 'pattern'])",
+          "round": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "pattern": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "called": {
+            "$i": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 75" }
+          },
+          "winners": {
+            "$i": {
+              ".validate": "newData.hasChildren(['name', 'code', 'at'])",
+              "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+              "code": { ".validate": "newData.isString() && newData.val().length <= 8" },
+              "at": { ".validate": "newData.isNumber()" },
+              "$other": { ".validate": false }
+            }
+          },
+          "$other": { ".validate": false }
+        },
+        "players": {
+          ".read": "auth != null && root.child('rooms').child($room).child('callers').child(auth.uid).exists()",
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid",
+            ".write": "auth != null && auth.uid == $uid && (!newData.exists() || root.child('rooms').child($room).child('game').exists())",
+            ".validate": "newData.hasChildren(['name', 'code'])",
+            "name": { ".validate": "newData.isString() && newData.val().length <= 24" },
+            "code": { ".validate": "newData.isString() && newData.val().length <= 8" },
+            "claim": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}

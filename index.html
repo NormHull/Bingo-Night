@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bingo night</title>
+<meta name="description" content="Live 75-ball bingo: a caller board for the desktop and bingo cards for phones.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#b5123f;--deep:#8c0b2f;--on:#fff;--soft:#ffd9e2;--paper:#fff;--ink:#2a0a14;--dim:#73505b;--line:#e6cdd4;--dab:#19b5b0;--go:#ffd23f;--num:"Bowlby One","Arial Black",sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#6d0a27;--deep:#4a061a}}
+:root[data-theme=dark]{--bg:#6d0a27;--deep:#4a061a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--on);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h2{font-size:17px;font-weight:700}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 14px}
+button{cursor:pointer;background:var(--deep);color:#fff;font-weight:500}button:disabled{opacity:.5;cursor:default}
+input,select{background:#fff;color:var(--ink)}
+.go{background:var(--go);color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}.paper :focus-visible{outline-color:var(--ink)}
+header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;background:var(--deep);}
+header h1{font:400 18px/1 var(--num);margin-right:auto}
+header button{min-height:36px;padding:0 10px;font-size:14px;background:none}header [aria-pressed=true]{background:#fff;color:var(--ink)}
+.ball{--c:#19b5b0;flex:none;display:grid;place-content:center;text-align:center;border-radius:50%;width:var(--s);height:var(--s);color:var(--ink);font:400 calc(var(--s)*.36)/1 var(--num);background:radial-gradient(circle at 50% 50%,#fff 0 53%,var(--c) 54.5%);box-shadow:inset calc(var(--s)*-.05) calc(var(--s)*-.07) calc(var(--s)*.12) #0005,0 calc(var(--s)*.05) 0 #0003}
+.ball small{display:block;font-size:.52em;line-height:1.1}
+.B{--c:#2f7de1}.I{--c:#f0532d}.N{--c:#a9a3a6}.G{--c:#2aa84a}.O{--c:#ffb800}
+.pop{animation:pop .45s cubic-bezier(.2,1.5,.5,1)}@keyframes pop{from{transform:translateY(-40%) rotate(-70deg) scale(.5)}}
+.mini{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:48px;flex:none}.mini i{aspect-ratio:1;background:#ffffff40;border-radius:2px}.mini i.on{background:var(--go)}
+.note{background:var(--deep);padding:10px 16px;text-align:center}
+.paper{background:var(--paper);color:var(--ink);border-radius:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1>Bingo night</h1><span id="where"></span><button id="leave" hidden>Leave</button></header>
+<p class="note" id="note" role="status" hidden></p>
+
+<style>
+#gate{max-width:480px;margin:auto;padding:clamp(20px,6vh,70px) 16px;display:grid;gap:16px}
+#gate form{padding:20px;display:grid;gap:12px}#gate form input{border:2px solid var(--line);width:100%}#gate form label{display:grid;gap:4px;font-weight:500}
+#gate h2{font:400 26px/1.1 var(--num)}#gate .err{color:#b3001e;font-weight:500}#gate .err:empty{display:none}.code{text-transform:uppercase}
+#room{font:400 46px/1 var(--num);letter-spacing:.06em;text-align:center}
+</style>
+<main id="gate" hidden>
+ <form id="join" class="paper"><h2>Join a game</h2><label>Room code<input id="jroom" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Four letters"></label><label>Your name<input id="nick" maxlength="24" autocomplete="nickname" placeholder="So the caller knows who won"></label><p class="err" id="jerr" role="alert"></p><button class="go">Join the game</button></form>
+ <form id="host" class="paper" hidden><h2>Call a game</h2><label>Caller PIN<input id="pin" minlength="6" maxlength="20" autocomplete="off" placeholder="At least 6 letters or digits"></label><label>Room code<input id="hroom" class="code" maxlength="6" autocomplete="off" placeholder="Leave blank for a new room"></label><p class="dim">The PIN lets you take over the caller board from another computer. Don't share it with players.</p><p class="err" id="herr" role="alert"></p><button class="go">Open the caller board</button></form>
+ <button id="flip"></button>
+</main>
+<style>
+#caller{max-width:1320px;margin:auto;padding:20px max(16px,2vw) 32px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+#stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+#stage>.ball{--s:clamp(170px,21vw,280px)}
+.ctl{display:grid;gap:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#call{min-height:72px;font:400 clamp(22px,2.2vw,30px)/1 var(--num);width:100%}
+#count{font-size:18px}#recent{display:flex;gap:8px;min-height:54px}#recent .ball{--s:54px}
+label{display:flex;gap:8px;align-items:center}
+#board{display:grid;gap:5px;margin-top:22px}.br{display:grid;grid-template-columns:1.2fr repeat(15,1fr);gap:5px}
+.br b{display:grid;place-content:center;font:400 clamp(16px,2vw,28px)/1 var(--num);background:var(--c);border-radius:8px;color:#fff;text-shadow:0 1px 3px #0009}
+.br button{padding:0;min-height:0;aspect-ratio:1;font:400 clamp(12px,1.6vw,22px)/1 var(--num);color:#ffffff80;border-radius:8px}
+.br button.on{background:#fff;color:var(--ink)}.br button.last{background:var(--go)}
+aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
+#qr svg{display:block;width:100%;height:auto}#qr{width:min(100%,190px);margin:auto}
+#plist{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}#plist li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}#plist span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dim{color:var(--dim);font-size:14px}#claims{display:grid;gap:14px}.claim{padding:16px;display:grid;gap:10px;border:5px solid var(--go)}
+.claim strong{font:400 22px/1.1 var(--num);overflow-wrap:anywhere}.chk{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.chk i{font:700 15px/1 Rubik,sans-serif;display:grid;place-content:center;aspect-ratio:1.3;background:#f5e9ec;border-radius:4px}.chk i.on{background:#a5e3e0}.chk i.win{background:var(--dab);box-shadow:inset 0 0 0 2px var(--ink)}
+.paper button{background:#f0dde2;color:var(--ink)}.paper button.go{background:var(--go)}
+#vform{display:flex;gap:8px}#vcode{flex:1;width:100%;border:2px solid var(--line);text-transform:uppercase}
+@media(max-width:960px){#caller{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#stage{grid-template-columns:minmax(0,1fr);justify-items:center}.ctl{width:100%}.br{grid-template-columns:repeat(8,1fr)}.br b,.br button{min-height:36px;aspect-ratio:auto}.br button{font-size:16px}}
+</style>
+<main id="caller" hidden>
+ <div>
+  <div id="stage"><div class="ball" id="big">?</div>
+   <div class="ctl">
+    <p id="count"></p>
+    <button class="go" id="call">Call next ball</button>
+    <div class="row"><button id="auto" aria-pressed="false">Start auto-call</button>
+     <label for="every">every <select id="every"><option value="5">5 s</option><option value="8" selected>8 s</option><option value="12">12 s</option><option value="20">20 s</option></select></label>
+     <button id="voice" aria-pressed="false">Voice off</button></div>
+    <div class="row"><div class="mini" id="cmini"></div><label for="pat">To win <select id="pat"></select></label>
+     <button id="undo">Undo last</button><button id="fresh">New game</button></div>
+    <div id="recent" aria-label="Previous balls"></div>
+   </div></div>
+  <div id="board"></div>
+  <p style="margin-top:10px;color:var(--soft)">Space bar calls a ball. Drawing from a real cage? Click its number on the board instead.</p>
+ </div>
+ <aside>
+  <div id="claims" aria-live="assertive"></div>
+  <section class="paper"><h2>Get players in</h2><div id="room"></div><div id="qr" role="img" aria-label="QR code to join on a phone"></div><p class="dim">Scan with a phone, or open this page and type the room code.</p><button id="copy">Copy join link</button></section>
+  <section class="paper"><h2 id="phead">Players</h2><ul id="plist"></ul></section>
+  <section class="paper"><h2>Check a card</h2><form id="vform"><input id="vcode" aria-label="Card code" placeholder="Card code" maxlength="8" autocomplete="off"><button>Check</button></form><p class="dim" id="vmsg">For anyone who shouts bingo and reads out their code.</p></section>
+  <button id="close">Close this room</button>
+ </aside>
+</main>
+
+<style>
+#play{max-width:480px;margin:auto;padding:12px 14px 24px;display:grid;gap:12px}
+#now{display:flex;align-items:center;gap:8px;min-height:84px}#now .ball{--s:48px}#now .ball:first-child{--s:84px}
+#pinfo{display:flex;gap:12px;align-items:center}#pinfo p{flex:1}
+#card{padding:8px;box-shadow:0 6px 0 var(--deep)}#card>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#heads b{display:grid;place-content:center;height:42px;font:400 27px/1 var(--num);color:var(--bg)}
+#cells{border:1.5px solid var(--ink)}#cells button{position:relative;padding:0;aspect-ratio:1;background:none;border:1.5px solid var(--ink);border-radius:0;color:var(--ink);font:400 clamp(21px,7vw,32px)/1 var(--num);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#cells .free{font:700 15px/1 Rubik,sans-serif}
+#cells button::after{content:"";position:absolute;inset:7%;border-radius:49% 51% 47% 53%/52% 48% 52% 48%;background:var(--dab);opacity:0;transform:scale(.4);transition:.15s;mix-blend-mode:multiply}
+#cells button.on::after{opacity:.75;transform:none}#cells button.win{background:#fff0b8}
+#cells .no{animation:no .3s}@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#bingo{min-height:66px;font:400 28px/1 var(--num);width:100%}#bingo.hot{animation:hot .8s infinite alternate}@keyframes hot{to{transform:scale(1.03)}}
+#msg{min-height:24px;text-align:center}.foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#won{padding:18px;text-align:center}#won strong{display:block;font:400 30px/1.1 var(--num);overflow-wrap:anywhere;color:var(--bg)}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#auto2{width:22px;min-height:22px;accent-color:var(--dab)}
+#all p{display:flex;gap:10px;padding:4px 0}#all b{width:1.2em}
+</style>
+<main id="play" hidden>
+ <div id="won" class="paper pop" role="status" hidden><strong id="wonT"></strong><span id="wonS"></span></div>
+ <div id="now" aria-live="polite"></div>
+ <div id="pinfo"><div class="mini" id="pmini"></div><p id="ptext"></p></div>
+ <div id="card" class="paper"><div id="heads"></div><div id="cells"></div></div>
+ <button id="bingo" class="go" disabled>Bingo!</button>
+ <p id="msg" role="status"></p>
+ <div class="foot"><span>Card <b id="code"></b></span><button id="swap">Swap card</button></div>
+ <label for="auto2"><input type="checkbox" id="auto2"> Daub my numbers for me</label>
+ <details><summary>All called numbers</summary><div id="all"></div></details>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="firebase-config.js"></script>
+<script type="module">
+{
+const $=i=>document.getElementById(i),L='BINGO',let_=n=>L[Math.floor((n-1)/15)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('bingo.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('bingo.'+k,JSON.stringify(v))}catch{}}};
+const ballEl=(n,c='')=>{const b=el('div','ball '+let_(n)+' '+c);b.append(el('small','',let_(n)),String(n));return b};
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+
+/* cards: a code always produces the same card, so the caller can check one from its code */
+const AB='ABCDEFGHJKMNPRSTVWXY';
+const newCode=()=>[0,0,0].map(()=>AB[rnd(20)]).join('')+[0,0,0].map(()=>2+rnd(8)).join('');
+const clean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+const okCode=s=>/^[A-HJKMNPR-TV-Y]{3}[2-9]{3}$/.test(s);
+function cardOf(code){
+  let a=2166136261;for(const c of code){a^=c.charCodeAt(0);a=Math.imul(a,16777619)}
+  const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const out=Array(25);
+  for(let c=0;c<5;c++){const p=Array.from({length:15},(_,i)=>c*15+i+1);for(let k=0;k<5;k++)out[k*5+c]=p.splice(Math.floor(r()*p.length),1)[0]}
+  out[12]=0;return out}
+
+const five=[0,1,2,3,4],lines=[...five.map(r=>five.map(c=>r*5+c)),...five.map(c=>five.map(r=>r*5+c)),five.map(i=>i*6),five.map(i=>i*4+4)];
+const all=[...Array(25).keys()];
+const P={line:['Any line',lines],two:['Any two lines',lines.flatMap((a,i)=>lines.slice(i+1).map(b=>[...new Set([...a,...b])]))],corners:['Four corners',[[0,4,20,24]]],stamp:['Postage stamp',[[0,1,5,6],[3,4,8,9],[15,16,20,21],[18,19,23,24]]],x:['Letter X',[[...new Set([...lines[10],...lines[11]])]]],frame:['Picture frame',[all.filter(i=>i<5||i>19||i%5==0||i%5==4)]],full:['Full card',[all]]};
+const pat=k=>Object.hasOwn(P,k)?P[k]:P.line;
+function best(card,has,k){let m=99,w=null;for(const mask of pat(k)[1]){const d=mask.filter(i=>card[i]&&!has.has(card[i])).length;if(d<m){m=d;w=mask}}return{away:m,mask:w}}
+function mini(box,k){const m={line:lines[2],two:[...lines[1],...lines[3]],stamp:[3,4,8,9]}[k]||pat(k)[1][0];box.replaceChildren(...all.map(i=>el('i',m.includes(i)?'on':'')))}
+
+/* shared state */
+let S={round:'',pattern:'line',called:[],winners:[]},fb=null,uid='',room='',role='',synced=false,stops=[];
+const cleanRoom=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,''),okRoom=s=>/^[A-HJKMNPR-TV-Y]{4}$/.test(s),newRoom=()=>[0,0,0,0].map(()=>AB[rnd(20)]).join('');
+const at=(...p)=>fb.ref(fb.db,['rooms',room,...p].join('/'));
+const norm=d=>({round:String(d?.round||''),pattern:Object.hasOwn(P,d?.pattern)?d.pattern:'line',called:[...new Set((Array.isArray(d?.called)?d.called:[]).filter(n=>Number.isInteger(n)&&n>0&&n<76))],winners:(Array.isArray(d?.winners)?d.winners:[]).slice(0,50).map(w=>({name:String(w?.name||'').slice(0,24),code:clean(w?.code),at:+w?.at||0}))});
+const note=t=>{$('note').hidden=!t;$('note').textContent=t||''};
+function save(next){
+  S=norm(next);if(!S.round)S.round=newCode()+Date.now().toString(36);draw();
+  fb.set(at('game'),S).catch(()=>note('Firebase refused that call. Check that the database rules are published (README, step 4).'))}
+
+/* caller */
+const caller=()=>role=='caller',canCall=()=>caller()&&synced;
+let timer=0,voice=store.get('voice',false),dismissed=new Set(),claims=new Map(),peers=[];
+$('pat').append(...Object.entries(P).map(([k,v])=>{const o=el('option','',v[0]);o.value=k;return o}));
+$('board').append(...[...L].map((l,r)=>{const d=el('div','br '+l);d.append(el('b','',l),...Array.from({length:15},(_,i)=>{const n=r*15+i+1,b=el('button','',n);b.dataset.n=n;b.setAttribute('aria-label','Call '+l+' '+n);return b}));return d}));
+function callBall(n){
+  if(!canCall()||S.called.length>74)return stopAuto();
+  if(!n){const left=Array.from({length:75},(_,i)=>i+1).filter(x=>!S.called.includes(x));n=left[rnd(left.length)]}
+  if(S.called.includes(n))return;
+  save({...S,called:[...S.called,n]});say(let_(n)+', '+n+'.');if(S.called.length>74)stopAuto()}
+function say(t){if(!voice)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch{}}
+function stopAuto(){clearInterval(timer);timer=0;$('auto').textContent='Start auto-call';$('auto').setAttribute('aria-pressed',false)}
+function startAuto(){clearInterval(timer);timer=setInterval(()=>callBall(),$('every').value*1000);$('auto').textContent='Pause auto-call';$('auto').setAttribute('aria-pressed',true)}
+$('call').onclick=()=>{callBall();if(timer)startAuto()};
+$('auto').onclick=()=>{if(timer)stopAuto();else{callBall();startAuto()}};
+$('every').onchange=()=>timer&&startAuto();
+const showVoice=()=>{$('voice').textContent=voice?'Voice on':'Voice off';$('voice').setAttribute('aria-pressed',voice)};showVoice();
+$('voice').onclick=()=>{voice=!voice;store.set('voice',voice);showVoice();if(voice)say(S.called.length?let_(S.called.at(-1))+', '+S.called.at(-1):'Voice on')};
+$('pat').onchange=e=>save({...S,pattern:e.target.value});
+$('undo').onclick=()=>{stopAuto();const c=S.called.slice(0,-1);save({...S,called:c,winners:S.winners.filter(w=>w.at<=c.length)})};
+let sure=0;const unsure=()=>{clearTimeout(sure);sure=0;$('fresh').textContent='New game'};
+$('fresh').onclick=()=>{if(S.called.length&&!sure){$('fresh').textContent='Clear the board?';sure=setTimeout(unsure,4000);return}
+  unsure();stopAuto();claims.clear();dismissed.clear();save({pattern:S.pattern,called:[],winners:[]})};
+$('board').onclick=e=>{const n=+e.target.dataset.n;if(n){callBall(n);if(timer)startAuto()}};
+addEventListener('keydown',e=>{if(e.code=='Space'&&caller()&&!e.repeat&&!e.target.closest?.('input,select,button,summary,a')){e.preventDefault();$('call').click()}});
+$('vform').onsubmit=e=>{e.preventDefault();const c=clean($('vcode').value);if(!okCode(c)){$('vmsg').textContent='A code is three letters then three digits, such as KTR482.';return}
+  $('vmsg').textContent='';stopAuto();dismissed.delete(c);const p=peers.find(p=>clean(p.code)==c);claims.set(c,{code:c,name:nameOf(p)||'Card '+c});$('vcode').value='';drawCaller()};
+const nameOf=p=>typeof p?.name=='string'?p.name.slice(0,24):'';
+function drawCaller(){
+  const c=S.called,n=c.at(-1),big=$('big'),on=canCall(),has=new Set(c);
+  if(big.dataset.n!=(n||'')){const b=n?ballEl(n,'pop'):el('div','ball','?');b.id='big';b.dataset.n=n||'';big.replaceWith(b)}
+  $('count').textContent=!synced?'Connecting to the game…':c.length?c.length+' called, '+(75-c.length)+' left':'Ready when you are';
+  $('call').textContent=c.length?'Call next ball':'Call the first ball';
+  for(const i of['call','auto','pat','fresh'])$(i).disabled=!on;$('undo').disabled=!on||!c.length;if(c.length>74)$('call').disabled=$('auto').disabled=true;
+  $('pat').value=S.pattern;mini($('cmini'),S.pattern);
+  $('recent').replaceChildren(...c.slice(-6,-1).reverse().map(n=>ballEl(n)));
+  for(const b of $('board').querySelectorAll('button')){const k=+b.dataset.n;b.className=has.has(k)?k==n?'on last':'on':'';b.disabled=!on}
+  const ps=peers.filter(p=>okCode(clean(p.code))).map(p=>({name:nameOf(p)||'Player',code:clean(p.code)}));
+  ps.forEach(p=>p.away=best(cardOf(p.code),has,S.pattern).away);ps.sort((a,b)=>a.away-b.away||a.name.localeCompare(b.name));
+  $('phead').textContent=ps.length?ps.length+(ps.length==1?' player here':' players here'):'No players yet';
+  $('plist').replaceChildren(...ps.map(p=>{const l=el('li');l.append(el('span','',p.name),el('span','dim',c.length?p.away?p.away+' to go':'Has bingo':p.code));return l}));
+  $('claims').replaceChildren(...[...claims.values()].filter(x=>!dismissed.has(x.code)&&!S.winners.some(w=>w.code==x.code)).map(x=>{
+    const card=cardOf(x.code),b=best(card,has,S.pattern),d=el('section','paper claim'),g=el('div','chk'),r=el('div','row');
+    g.append(...card.map((v,i)=>el('i',(!v||has.has(v)?'on':'')+(!b.away&&b.mask.includes(i)?' win':''),v||'★')));
+    if(!b.away){const y=el('button','go','Confirm winner');y.onclick=()=>{save({...S,winners:[...S.winners,{name:x.name,code:x.code,at:S.called.length}]});say('Bingo! '+x.name+' wins.')};r.append(y)}
+    const no=el('button','','Dismiss');no.onclick=()=>{dismissed.add(x.code);drawCaller()};r.append(no);
+    d.append(el('strong','',x.name),el('span','',b.away?'Not a bingo: '+b.away+' to go':'Valid bingo on card '+x.code),g,r);return d}),
+    ...(S.winners.length?[(()=>{const d=el('section','paper claim');d.append(el('h2','',S.winners.length>1?'Winners':'Winner'),...S.winners.map(w=>el('strong','',w.name)),el('span','dim','Keep calling for more winners, or start a new game.'));return d})()]:[]))}
+
+/* player */
+let me={code:'',name:'',room:'',auto:false,round:'',marks:[],claim:''};
+[...L].forEach(l=>$('heads').append(el('b','',l)));
+$('cells').append(...all.map(i=>{const b=el('button');b.type='button';b.dataset.i=i;return b}));
+const keep=()=>store.set('me',me);
+function away(){return best(cardOf(me.code),new Set(me.marks),S.pattern)}
+let lastSent='';
+function announce(force){if(role!='player'||!synced)return;const d={name:me.name||'Player',code:me.code};if(me.claim)d.claim=me.claim;
+  const k=JSON.stringify(d);if(!force&&k==lastSent)return;lastSent=k;fb.set(at('players',uid),d).catch(()=>note("The caller can't see your card. If you win, shout and read out your card code."))}
+$('swap').onclick=()=>{me.code=newCode();me.marks=[];me.claim='';keep();announce();drawPlay()};
+$('auto2').onchange=e=>{me.auto=e.target.checked;keep();drawPlay()};
+$('cells').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=cardOf(me.code)[b.dataset.i];if(!n)return;
+  if(synced&&!S.called.includes(n)){b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('msg').textContent=let_(n)+' '+n+" hasn't been called yet";return}
+  me.marks=me.marks.includes(n)?me.marks.filter(x=>x!=n):[...me.marks,n];keep();drawPlay()};
+$('bingo').onclick=()=>{if(away().away)return;me.claim=S.round||'x';keep();announce();drawPlay()};
+function drawPlay(){
+  const c=S.called,n=c.at(-1);
+  if(synced){if(me.round!=S.round){me.round=S.round;me.marks=[];me.claim='';announce()}
+    me.marks=me.marks.filter(x=>c.includes(x));if(me.auto)me.marks=cardOf(me.code).filter(x=>x&&c.includes(x))}
+  const card=cardOf(me.code),b=away();
+  if(me.claim&&b.away){me.claim='';announce()}keep();
+  $('code').textContent=me.code;$('auto2').checked=me.auto;$('auto2').disabled=!synced;
+  if($('now').dataset.k!=c.join()){$('now').dataset.k=c.join();$('now').replaceChildren(...c.slice(-5).reverse().map((x,i)=>ballEl(x,i?'':'pop')))}
+  if(!n)$('now').replaceChildren(el('p','',synced?'Waiting for the first ball. Good luck!':'Tap the numbers as you hear them.'));
+  mini($('pmini'),S.pattern);$('ptext').textContent='To win: '+pat(S.pattern)[0].toLowerCase()+(c.length?'. '+c.length+' called.':'.');
+  [...$('cells').children].forEach((q,i)=>{const v=card[i],on=!v||me.marks.includes(v);q.textContent=v||'FREE';q.className=(v?'':'free ')+(on?'on ':'')+(!b.away&&b.mask.includes(i)?'win':'');q.setAttribute('aria-pressed',on)});
+  const mine=S.winners.some(w=>w.code==me.code),lw=S.winners.filter(w=>w.at==c.length);
+  $('bingo').disabled=!!b.away||!!me.claim||mine;$('bingo').className='go'+(!b.away&&!me.claim&&!mine?' hot':'');
+  $('bingo').textContent=me.claim&&!mine?'Bingo called':'Bingo!';
+  $('msg').textContent=mine?'':me.claim?'The caller is checking your card. '+'Shout "Bingo!" and read out card '+me.code+'.':b.away==1?'One more to go!':'';
+  $('won').hidden=!(mine||lw.length);$('wonT').textContent=mine?'You won!':'Bingo!';$('wonS').textContent=mine?'The caller confirmed card '+me.code+'.':lw.map(w=>w.name).join(' and ')+(lw.length>1?' win.':' wins.');
+  $('swap').disabled=synced&&c.length>0;$('swap').textContent=$('swap').disabled?'Swap between games':'Swap card';
+  $('all').replaceChildren(...[...L].map(l=>{const p=el('p');p.append(el('b','',l),el('span','',c.filter(x=>let_(x)==l).sort((a,b)=>a-b).join(', ')||'none yet'));return p}))}
+
+function draw(){caller()?drawCaller():role&&drawPlay()}
+
+/* rooms */
+function show(id){for(const i of['gate','caller','play'])$(i).hidden=i!=id;$('leave').hidden=id=='gate';$('where').textContent=id=='gate'?'':'Room '+room}
+let hosting=false;
+function gate(host,msg=''){hosting=host;role='';show('gate');$('join').hidden=host;$('host').hidden=!host;$('flip').textContent=host?'Joining as a player instead?':'Calling the game instead?';$(host?'herr':'jerr').textContent=msg}
+$('flip').onclick=()=>gate(!hosting);
+function exit(msg){stops.forEach(f=>f());stops=[];stopAuto();claims.clear();dismissed.clear();peers=[];synced=false;lastSent='';S=norm({});
+  const host=role=='caller';if(!host&&uid)fb.remove(at('players',uid)).catch(()=>{});
+  if(host)store.set('host','');else{me.room='';keep()}
+  note('');history.replaceState(null,'',location.pathname);gate(host,msg)}
+$('leave').onclick=()=>exit();
+function enter(r,as){room=r;role=as;S=norm({});synced=false;show(as=='caller'?'caller':'play');
+  history.replaceState(null,'',location.pathname+(as=='caller'?'?caller':'?room='+r));
+  if(as=='caller'){store.set('host',r);$('room').textContent=r;
+    const q=qrcode(0,'M');q.addData(joinUrl());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true});
+    stops.push(fb.onValue(at('players'),s=>{peers=Object.values(s.val()||{}).filter(x=>x&&typeof x=='object');
+      claimsIn();drawCaller()},()=>note("Can't read the player list. Check the database rules (README, step 4).")))}
+  else{me.room=r;keep();
+    // an old connection timing out can remove this player after a reconnect, so put them back
+    stops.push(fb.onValue(at('players',uid),s=>{if(!s.exists())setTimeout(()=>{if(role=='player'&&room==r&&synced)announce(true)},1000)},()=>{}))}
+  draw();
+  stops.push(fb.onValue(at('game'),s=>{
+    if(!s.exists()){if(synced)exit(as=='caller'?'That room was closed.':'The caller closed the room.');return}
+    const old=S.round;S=norm(s.val());if(old&&old!=S.round){claims.clear();dismissed.clear()}
+    const first=!synced;synced=true;if(first)announce();if(as=='caller')claimsIn();draw()},()=>exit('Firebase refused the connection. Check the database rules (README, step 4).')));
+  let was=false,late=setTimeout(()=>note("Can't reach the game yet. Still trying…"),8000);
+  stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{
+    if(s.val()){clearTimeout(late);note('');if(as=='player'){fb.onDisconnect(at('players',uid)).remove().catch(()=>{});announce(true)}was=true}
+    else if(was)note('Connection lost. Reconnecting…')}));awake()}
+function claimsIn(){for(const x of peers){const c=clean(x.code);if(S.round&&x.claim===S.round&&okCode(c)&&!claims.has(c)){claims.set(c,{code:c,name:nameOf(x)||'Card '+c});stopAuto()}}}
+const joinUrl=()=>location.origin+location.pathname+'?room='+room;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copy').textContent='Copied'}catch{$('copy').textContent=joinUrl()}setTimeout(()=>$('copy').textContent='Copy join link',4000)};
+let closing=0;$('close').onclick=()=>{if(!closing){$('close').textContent='Close it for everyone?';closing=setTimeout(()=>{closing=0;$('close').textContent='Close this room'},4000);return}
+  clearTimeout(closing);closing=0;$('close').textContent='Close this room';fb.remove(at()).catch(()=>note("The room couldn't be closed. Try again."))};
+async function awake(){try{if(role&&document.visibilityState=='visible')await navigator.wakeLock?.request('screen')}catch{}}
+document.addEventListener('visibilitychange',awake);
+
+const wait=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('slow')),12000))]);
+const SLOW="Can't reach Firebase. Check your connection, and databaseURL in firebase-config.js.";
+const busy=(f,on)=>{f.querySelector('.go').disabled=on};
+$('join').onsubmit=async e=>{e.preventDefault();const r=cleanRoom($('jroom').value),f=e.target;$('jerr').textContent='';
+  if(!okRoom(r)){$('jerr').textContent='Enter the four-letter code on the caller\'s screen.';return}
+  busy(f,true);try{const s=await wait(fb.get(fb.ref(fb.db,'rooms/'+r+'/game')));
+    if(!s.exists()){$('jerr').textContent='There is no open room '+r+'. Check the code with the caller.';return}
+    me.name=$('nick').value.trim().slice(0,24)||'Player';enter(r,'player')}
+  catch(x){$('jerr').textContent=x.message=='slow'?SLOW:'Firebase refused the connection. Whoever set this up should check the database rules (README, step 4).'}finally{busy(f,false)}};
+$('host').onsubmit=async e=>{e.preventDefault();const f=e.target,pin=$('pin').value.trim(),want=cleanRoom($('hroom').value);$('herr').textContent='';
+  if(pin.length<6){$('herr').textContent='Choose a PIN of at least 6 characters.';return}
+  if(want&&!okRoom(want)){$('herr').textContent='A room code is four letters. Leave it blank for a new room.';return}
+  busy(f,true);const put=(p,v)=>wait(fb.set(fb.ref(fb.db,'rooms/'+p),v));
+  try{let r=want;
+    if(!r){for(let i=0;!r;i++){const c=newRoom();try{await put(c+'/pin',pin);r=c}catch(x){if(i>2||x.message=='slow')throw x}}}
+    try{await put(r+'/callers/'+uid,pin)}catch(x){if(want&&x.message!='slow'){$('herr').textContent="That PIN doesn't match room "+r+', or the room has been closed.';return}throw x}
+    if(!want)await put(r+'/game',{round:newCode()+Date.now().toString(36),pattern:'line'});
+    $('pin').value='';enter(r,'caller')}
+  catch(x){$('herr').textContent=x.message=='slow'?SLOW:'Firebase refused to open a room. Check that the database rules are published (README, step 4).'}finally{busy(f,false)}};
+
+/* start */
+me={...me,...store.get('me',{})};if(!okCode(me.code))me.code=newCode();if(!Array.isArray(me.marks))me.marks=[];$('nick').value=me.name||'';
+const q=new URLSearchParams(location.search),link=cleanRoom(q.get('room')),asHost=q.has('caller')||!link&&!me.room&&innerWidth>=700;
+$('jroom').value=okRoom(link)?link:'';gate(asHost);
+const cfg=window.firebaseConfig||{},V='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+for(const f of['join','host'])busy($(f),true);
+if(['apiKey','databaseURL'].some(k=>!cfg[k]||/PASTE/.test(cfg[k])))note(cfg.apiKey&&!/PASTE/.test(cfg.apiKey)?'databaseURL is missing from firebase-config.js. Copy it from the Realtime Database page (README, step 5).':'Almost there: paste your Firebase settings into firebase-config.js (README, step 5).');
+else try{
+  const [A,U,D]=await Promise.all(['app','auth','database'].map(m=>import(V+m+'.js')));
+  const app=A.initializeApp(cfg);fb={...D,db:D.getDatabase(app)};
+  uid=(await U.signInAnonymously(U.getAuth(app))).user.uid;
+  for(const f of['join','host'])busy($(f),false);
+  const mine=store.get('host','');
+  if(asHost&&okRoom(mine)){const s=await wait(fb.get(fb.ref(fb.db,'rooms/'+mine+'/callers/'+uid)));if(s.exists())enter(mine,'caller');else store.set('host','')}
+  else if(!asHost&&okRoom(me.room)&&(!link||link==me.room)){const s=await wait(fb.get(fb.ref(fb.db,'rooms/'+me.room+'/game')));if(s.exists())enter(me.room,'player');else{me.room='';keep()}}
+}catch(x){const c=x?.code||'';
+  note(/operation-not-allowed|configuration-not-found/.test(c)?'Anonymous sign-in is off. Turn it on in Firebase (README, step 3).':/api-key/.test(c)?'The apiKey in firebase-config.js is not right (README, step 5).':/too-many|quota/.test(c)?'Too many new players joined from this network at once. Try again in a little while.':"Can't reach Firebase. Check your connection and reload."+(c?' ('+c+')':''))}
+}
+</script></body></html>
