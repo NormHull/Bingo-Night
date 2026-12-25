@@ -1,6 +1,8 @@
 <!DOCTYPE html>
+<!-- Bingo night, index.html, v2.2 (last changed in v2.2) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Bingo night</title>
+<meta name="version" content="2.2">
 <meta name="description" content="Live 75-ball bingo: a caller board for the desktop and bingo cards for phones.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
@@ -42,6 +44,8 @@ header button{min-height:36px;padding:0 10px;font-size:14px;background:none}head
  <form id="join" class="paper"><h2>Join a game</h2><label>Room code<input id="jroom" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Four letters"></label><label>Your name<input id="nick" maxlength="24" autocomplete="nickname" placeholder="So the caller knows who won"></label><p class="err" id="jerr" role="alert"></p><button class="go">Join the game</button></form>
  <form id="host" class="paper" hidden><h2 id="hhead">Call a game</h2><label>Caller PIN<input id="pin" minlength="6" maxlength="20" autocomplete="off" placeholder="At least 6 letters or digits"></label><label>Room code<input id="hroom" class="code" maxlength="6" autocomplete="off" placeholder="Leave blank for a new room"></label><p class="dim" id="hhelp">The PIN lets you take over the caller board from another computer. Don't share it with players.</p><p class="err" id="herr" role="alert"></p><button class="go" id="hgo">Open the caller board</button></form>
  <button id="flip"></button>
+ <a href="trivia.html" style="color:#fff;text-align:center;padding:10px">Play Christmas trivia instead</a>
+ <p class="ver">Version 2.2</p>
 </main>
 <style>
 #caller{max-width:1320px;margin:auto;padding:20px max(16px,2vw) 32px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
@@ -58,7 +62,7 @@ label{display:flex;gap:8px;align-items:center}
 aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
 #qr svg{display:block;width:100%;height:auto}#qr{width:min(100%,190px);margin:auto}
 #plist{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}#plist li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}#plist span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dim{color:var(--dim);font-size:14px}#claims{display:grid;gap:14px}.claim{padding:16px;display:grid;gap:10px;border:5px solid var(--go)}
+.ver{text-align:center;font-size:14px;color:var(--soft)}.dim{color:var(--dim);font-size:14px}#claims{display:grid;gap:14px}.claim{padding:16px;display:grid;gap:10px;border:5px solid var(--go)}
 .claim strong{font:400 22px/1.1 var(--num);overflow-wrap:anywhere}.chk{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.chk i{font:700 15px/1 Rubik,sans-serif;display:grid;place-content:center;aspect-ratio:1.3;background:#f5e9ec;border-radius:4px}.chk i.on{background:#a5e3e0}.chk i.win{background:var(--dab);box-shadow:inset 0 0 0 2px var(--ink)}
 .paper button{background:#f0dde2;color:var(--ink)}.paper button.go{background:var(--go)}
 #vform{display:flex;gap:8px}#vcode{flex:1;width:100%;border:2px solid var(--line);text-transform:uppercase}
@@ -88,6 +92,7 @@ aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
   <section class="paper"><h2 id="phead">Players</h2><ul id="plist"></ul></section>
   <section class="paper"><h2>Check a card</h2><form id="vform"><input id="vcode" aria-label="Card code" placeholder="Card code" maxlength="8" autocomplete="off"><button>Check</button></form><p class="dim" id="vmsg">For anyone who shouts bingo and reads out their code.</p></section>
   <button id="close">Close this room</button>
+  <p class="ver">Version 2.2</p>
  </aside>
 </main>
 
@@ -127,7 +132,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#auto2{wi
 #sinfo{display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:max(14px,calc(var(--u)*2));justify-self:start}#sinfo .mini{width:calc(var(--u)*5)}
 #sbig{--s:calc(var(--u)*30)}#sprev{display:flex;gap:calc(var(--u)*1.6);min-height:calc(var(--u)*9.5)}#sprev .ball{--s:calc(var(--u)*9.5)}
 #sright{padding:calc(var(--u)*2.4);display:grid;align-content:start;gap:calc(var(--u)*1.4);overflow:hidden}
-#sright h2{font:400 calc(var(--u)*3.2)/1.1 var(--num)}#sright p{font-size:max(14px,calc(var(--u)*1.8))}
+#sright h2{font:400 calc(var(--u)*3.2)/1.1 var(--num)}#sright h2 small{font:400 calc(var(--u)*1.7)/1 Rubik,sans-serif;color:var(--dim);white-space:nowrap}#sright p{font-size:max(14px,calc(var(--u)*1.8))}
 #top{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u)*.5)}#top li{display:grid;grid-template-columns:calc(var(--u)*2.6) minmax(0,1fr) auto;align-items:center;gap:var(--u);height:calc(var(--u)*7);padding:0 calc(var(--u)*1.2);border-radius:var(--u);background:#f8edf0;font-size:calc(var(--u)*2.7)}
 #sright.busy #top li{height:calc(var(--u)*4.7)}#sright.busy #smore{display:none}
 #top li.hot{background:var(--go)}#top b{font:400 calc(var(--u)*3)/1 var(--num);color:var(--bg)}#top li.hot b{color:var(--ink)}
@@ -156,7 +161,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#auto2{wi
  <div id="sleft"><div id="sinfo"><div class="mini" id="smini"></div><span id="stext"></span></div><div class="ball" id="sbig">?</div><div id="sprev" aria-label="Previous balls"></div></div>
  <div id="sright" class="paper"><div id="sban" role="status" hidden><strong></strong><span></span></div>
   <div id="sjoin"><h2>Join the game</h2><div id="sqr" role="img" aria-label="QR code to join on a phone"></div><strong id="scode"></strong><p id="surl"></p><p id="shere"></p></div>
-  <div id="slead"><h2>Closest to bingo</h2><ol id="top"></ol><p class="dim" id="smore"></p></div></div>
+  <div id="slead"><h2>Closest to bingo <small id="slag">before this ball</small></h2><ol id="top"></ol><p class="dim" id="smore"></p></div></div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
@@ -306,22 +311,24 @@ function confetti(){
     confRun=requestAnimationFrame(step)};confRun=requestAnimationFrame(step)}
 const pinned=()=>role=='caller'||role=='screen';
 function drawScreen(){
-  const c=S.called,n=c.at(-1),has=new Set(c),old=$('sbig');
+  // the leaderboard runs one ball behind: it shows the standings before the current ball.
+  // After ball 75 there is no next ball, so it catches up. Bingo claims are always checked live.
+  const c=S.called,n=c.at(-1),has=new Set(c.length<75?c.slice(0,-1):c),live=new Set(c),old=$('sbig');
   if(old.dataset.n!=(n||'')){const b=n?ballEl(n,'pop'):el('div','ball','?');b.id='sbig';b.dataset.n=n||'';old.replaceWith(b)}
   mini($('smini'),S.pattern);$('stext').textContent='To win: '+pat(S.pattern)[0].toLowerCase()+(c.length?'. '+c.length+' called.':'.');
   $('sprev').replaceChildren(...c.slice(-5,-1).reverse().map(n=>ballEl(n)));
   const ps=peers.filter(p=>okCode(clean(p.code))).map(p=>{const code=clean(p.code),card=cardOf(code),away=best(card,has,S.pattern).away;
     // equal distance: more ways to win ranks higher
-    return{name:nameOf(p)||'Player',code,away,claim:p.claim===S.round,ways:pat(S.pattern)[1].filter(m=>m.filter(i=>card[i]&&!has.has(card[i])).length==away).length}});
+    return{name:nameOf(p)||'Player',code,away,claim:p.claim===S.round&&!best(card,live,S.pattern).away,ways:pat(S.pattern)[1].filter(m=>m.filter(i=>card[i]&&!has.has(card[i])).length==away).length}});
   const won=S.winners,left=ps.filter(p=>!won.some(w=>w.code==p.code)).sort((a,b)=>a.away-b.away||b.ways-a.ways||a.name.localeCompare(b.name)),top=left.slice(0,5);
-  $('sjoin').hidden=c.length>0;$('slead').hidden=!c.length;
+  $('sjoin').hidden=c.length>0;$('slag').hidden=c.length>74;$('slead').hidden=!c.length;
   $('shere').textContent=ps.length?ps.length+(ps.length==1?' player is in':' players are in'):'Waiting for players';
   $('top').replaceChildren(...top.map(p=>{const l=el('li',p.away<2?'hot':''),g=el('span','g');
     if(p.away)g.append(el('strong','',p.away),' to go');else g.append(el('strong','','Bingo!'));
     l.append(el('b','',1+left.filter(q=>q.away<p.away).length),el('span','n',p.name),g);return l}));
   const tied=top.length==5?left.slice(5).filter(p=>p.away==top[4].away).length:0;
   $('smore').textContent=!left.length?(won.length?'Everyone here has won.':'No players yet. Join with code '+room+'.'):tied?tied+' more also '+(tied==1?'has ':'have ')+(top[4].away?top[4].away+' to go.':'bingo.'):'';
-  const now=won.filter(w=>w.at==c.length),ask=left.filter(p=>p.claim&&!p.away),ban=ask.length?ask:now.length?now:won;celebrate(now,c);
+  const now=won.filter(w=>w.at==c.length),ask=left.filter(p=>p.claim),ban=ask.length?ask:now.length?now:won;celebrate(now,c);
   $('sban').hidden=!ban.length;$('sright').className='paper'+(ban.length?' busy':'');$('sban').firstChild.textContent=ban.map(w=>w.name).slice(0,3).join(', ')+(ban.length>3?' and '+(ban.length-3)+' more':'');
   $('sban').lastChild.textContent=ask.length?'called bingo! Checking the card…':now.length?(now.length>1?'win!':'wins!'):won.length>1?'have already won':'has already won'}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
