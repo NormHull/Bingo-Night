@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Bingo night, index.html, v2.2 (last changed in v2.2) -->
+<!-- Bingo night, index.html, v2.3 (last changed in v2.3) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Bingo night</title>
-<meta name="version" content="2.2">
+<meta name="version" content="2.3">
 <meta name="description" content="Live 75-ball bingo: a caller board for the desktop and bingo cards for phones.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
@@ -45,7 +45,7 @@ header button{min-height:36px;padding:0 10px;font-size:14px;background:none}head
  <form id="host" class="paper" hidden><h2 id="hhead">Call a game</h2><label>Caller PIN<input id="pin" minlength="6" maxlength="20" autocomplete="off" placeholder="At least 6 letters or digits"></label><label>Room code<input id="hroom" class="code" maxlength="6" autocomplete="off" placeholder="Leave blank for a new room"></label><p class="dim" id="hhelp">The PIN lets you take over the caller board from another computer. Don't share it with players.</p><p class="err" id="herr" role="alert"></p><button class="go" id="hgo">Open the caller board</button></form>
  <button id="flip"></button>
  <a href="trivia.html" style="color:#fff;text-align:center;padding:10px">Play Christmas trivia instead</a>
- <p class="ver">Version 2.2</p>
+ <p class="ver">Version 2.3</p>
 </main>
 <style>
 #caller{max-width:1320px;margin:auto;padding:20px max(16px,2vw) 32px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
@@ -57,8 +57,8 @@ header button{min-height:36px;padding:0 10px;font-size:14px;background:none}head
 label{display:flex;gap:8px;align-items:center}
 #board{display:grid;gap:5px;margin-top:22px}.br{display:grid;grid-template-columns:1.2fr repeat(15,1fr);gap:5px}
 .br b{display:grid;place-content:center;font:400 clamp(16px,2vw,28px)/1 var(--num);background:var(--c);border-radius:8px;color:#fff;text-shadow:0 1px 3px #0009}
-.br button{padding:0;min-height:0;aspect-ratio:1;font:400 clamp(12px,1.6vw,22px)/1 var(--num);color:#ffffff80;border-radius:8px}
-.br button.on{background:#fff;color:var(--ink)}.br button.last{background:var(--go)}
+.br span{display:grid;place-content:center;background:var(--deep);aspect-ratio:1;font:400 clamp(12px,1.6vw,22px)/1 var(--num);color:#ffffff80;border-radius:8px}
+.br span.on{background:#fff;color:var(--ink)}.br span.last{background:var(--go)}
 aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
 #qr svg{display:block;width:100%;height:auto}#qr{width:min(100%,190px);margin:auto}
 #plist{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}#plist li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}#plist span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -67,7 +67,7 @@ aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
 .paper button{background:#f0dde2;color:var(--ink)}.paper button.go{background:var(--go)}
 #vform{display:flex;gap:8px}#vcode{flex:1;width:100%;border:2px solid var(--line);text-transform:uppercase}
 @media(max-width:960px){#caller{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){#stage{grid-template-columns:minmax(0,1fr);justify-items:center}.ctl{width:100%}.br{grid-template-columns:repeat(8,1fr)}.br b,.br button{min-height:36px;aspect-ratio:auto}.br button{font-size:16px}}
+@media(max-width:560px){#stage{grid-template-columns:minmax(0,1fr);justify-items:center}.ctl{width:100%}.br{grid-template-columns:repeat(8,1fr)}.br b,.br span{min-height:36px;aspect-ratio:auto}.br span{font-size:16px}}
 </style>
 <main id="caller" hidden>
  <div>
@@ -83,7 +83,7 @@ aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
     <div id="recent" aria-label="Previous balls"></div>
    </div></div>
   <div id="board"></div>
-  <p style="margin-top:10px;color:var(--soft)">Space bar calls a ball. Drawing from a real cage? Click its number on the board instead.</p>
+  <p style="margin-top:10px;color:var(--soft)">Space bar calls a ball. Every ball is drawn at random.</p>
  </div>
  <aside>
   <div id="claims" aria-live="assertive"></div>
@@ -92,7 +92,7 @@ aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
   <section class="paper"><h2 id="phead">Players</h2><ul id="plist"></ul></section>
   <section class="paper"><h2>Check a card</h2><form id="vform"><input id="vcode" aria-label="Card code" placeholder="Card code" maxlength="8" autocomplete="off"><button>Check</button></form><p class="dim" id="vmsg">For anyone who shouts bingo and reads out their code.</p></section>
   <button id="close">Close this room</button>
-  <p class="ver">Version 2.2</p>
+  <p class="ver">Version 2.3</p>
  </aside>
 </main>
 
@@ -207,11 +207,10 @@ function save(next){
 const caller=()=>role=='caller',canCall=()=>caller()&&synced;
 let timer=0,voice=store.get('voice',false),dismissed=new Set(),claims=new Map(),peers=[];
 $('pat').append(...Object.entries(P).map(([k,v])=>{const o=el('option','',v[0]);o.value=k;return o}));
-$('board').append(...[...L].map((l,r)=>{const d=el('div','br '+l);d.append(el('b','',l),...Array.from({length:15},(_,i)=>{const n=r*15+i+1,b=el('button','',n);b.dataset.n=n;b.setAttribute('aria-label','Call '+l+' '+n);return b}));return d}));
-function callBall(n){
+$('board').append(...[...L].map((l,r)=>{const d=el('div','br '+l);d.append(el('b','',l),...Array.from({length:15},(_,i)=>{const n=r*15+i+1,b=el('span','',n);b.dataset.n=n;return b}));return d}));
+function callBall(){
   if(!canCall()||S.called.length>74)return stopAuto();
-  if(!n){const left=Array.from({length:75},(_,i)=>i+1).filter(x=>!S.called.includes(x));n=left[rnd(left.length)]}
-  if(S.called.includes(n))return;
+  const left=Array.from({length:75},(_,i)=>i+1).filter(x=>!S.called.includes(x)),n=left[rnd(left.length)];
   save({...S,called:[...S.called,n]});say(let_(n)+', '+n+'.');if(S.called.length>74)stopAuto()}
 function say(t){if(!voice)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch{}}
 function stopAuto(){clearInterval(timer);timer=0;$('auto').textContent='Start auto-call';$('auto').setAttribute('aria-pressed',false)}
@@ -226,7 +225,6 @@ $('undo').onclick=()=>{stopAuto();const c=S.called.slice(0,-1);save({...S,called
 let sure=0;const unsure=()=>{clearTimeout(sure);sure=0;$('fresh').textContent='New game'};
 $('fresh').onclick=()=>{if(S.called.length&&!sure){$('fresh').textContent='Clear the board?';sure=setTimeout(unsure,4000);return}
   unsure();stopAuto();claims.clear();dismissed.clear();save({pattern:S.pattern,called:[],winners:[]})};
-$('board').onclick=e=>{const n=+e.target.dataset.n;if(n){callBall(n);if(timer)startAuto()}};
 addEventListener('keydown',e=>{if(e.code=='Space'&&caller()&&!e.repeat&&!e.target.closest?.('input,select,button,summary,a')){e.preventDefault();$('call').click()}});
 $('vform').onsubmit=e=>{e.preventDefault();const c=clean($('vcode').value);if(!okCode(c)){$('vmsg').textContent='A code is three letters then three digits, such as KTR482.';return}
   $('vmsg').textContent='';stopAuto();dismissed.delete(c);const p=peers.find(p=>clean(p.code)==c);claims.set(c,{code:c,name:nameOf(p)||'Card '+c});$('vcode').value='';drawCaller()};
@@ -239,7 +237,7 @@ function drawCaller(){
   for(const i of['call','auto','pat','fresh'])$(i).disabled=!on;$('undo').disabled=!on||!c.length;if(c.length>74)$('call').disabled=$('auto').disabled=true;
   $('pat').value=S.pattern;mini($('cmini'),S.pattern);
   $('recent').replaceChildren(...c.slice(-6,-1).reverse().map(n=>ballEl(n)));
-  for(const b of $('board').querySelectorAll('button')){const k=+b.dataset.n;b.className=has.has(k)?k==n?'on last':'on':'';b.disabled=!on}
+  for(const b of $('board').querySelectorAll('span')){const k=+b.dataset.n;b.className=has.has(k)?k==n?'on last':'on':''}
   const ps=peers.filter(p=>okCode(clean(p.code))).map(p=>({name:nameOf(p)||'Player',code:clean(p.code)}));
   ps.forEach(p=>p.away=best(cardOf(p.code),has,S.pattern).away);ps.sort((a,b)=>a.away-b.away||a.name.localeCompare(b.name));
   $('phead').textContent=ps.length?ps.length+(ps.length==1?' player here':' players here'):'No players yet';
