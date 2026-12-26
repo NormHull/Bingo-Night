@@ -1,4 +1,4 @@
-// Christmas trivia, questions.js, v2.1 (last changed in v2.1)
+// Christmas trivia, questions.js, v3.1 (last changed in v2.1)
 //
 // Edit, add or remove questions here. Each line is:
 //   ["Question", "Right answer", "Wrong", "Wrong", "Wrong"],

@@ -1,12 +1,25 @@
-# Bingo night
+# Game night: bingo, Christmas trivia and Who's most likely to
 
-Live 75-ball bingo. One person calls on a desktop, and everyone else plays on a phone. Players don't need an account.
+Version 3.1 (last changed in v3.1)
+
+Three live party games on one website. One person runs the game on a computer, everyone else plays on a phone, and a projector or TV shows the big screen. Players don't need an account. They join once, and their phones follow you from game to game.
+
+- **Bingo night** is 75-ball bingo.
+- **Christmas trivia** is a timed quiz where faster right answers score more.
+- **Who's most likely to** has everyone secretly vote for the person who fits a prompt best.
 
 Allow about 15 minutes, on a computer. You need a free GitHub account and a Google account.
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The game: caller board and player cards |
+| `index.html` | The landing page: open a room, pick a game, join from a phone |
+| `bingo.html` | Bingo: caller board, player cards and big screen |
+| `trivia.html` | Christmas trivia: host screen, player phones and big screen |
+| `screen.html` | The big screen. It stays full screen while the games change |
+| `night.js` | Shared code: the room, and moving everyone between games |
+| `likely.html` | Who's most likely to: caller screen, player phones and big screen |
+| `prompts.js` | The prompts for its three editions. Edit these if you like |
+| `questions.js` | The trivia questions. Edit these if you like |
 | `firebase-config.js` | Your Firebase settings (you fill this in) |
 | `database.rules.json` | Security rules (you paste these into Firebase) |
 
@@ -37,12 +50,14 @@ This lets the game tell phones apart. Players never see a sign-in screen.
 
 ### Step 4. Publish the security rules
 
-These stop players from calling balls or seeing the caller PIN. The game won't run without them.
+These stop players from calling balls, changing scores, or seeing the PIN or trivia answers. The games won't run without them.
 
 1. Go back to **Realtime Database** and open the **Rules** tab.
 2. Delete everything in the box.
 3. Open `database.rules.json` in a text editor, copy all of it, and paste it in.
 4. Click **Publish**.
+
+The `/* … */` line near the top is only the version number. If Firebase ever objects to it, delete that line.
 
 ### Step 5. Copy your settings into the game
 
@@ -61,7 +76,7 @@ These values are safe to publish. They identify your project, and the rules from
 
 1. On <https://github.com>, create a new repository, for example `bingo`. Make it **Public**, which free accounts need for Pages.
 2. On the new repository's page, choose **uploading an existing file**.
-3. Drag in the four files themselves, not the zip or the folder. `index.html` must be at the top level.
+3. Drag in all eleven files themselves, not the zip or the folder. `index.html` must be at the top level.
 4. Click **Commit changes**.
 
 ### Step 7. Turn on Pages
@@ -69,29 +84,92 @@ These values are safe to publish. They identify your project, and the rules from
 1. In the repository, open **Settings > Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 3. Choose the `main` branch and the `/ (root)` folder, then click **Save**.
-4. Wait a few minutes and refresh. Your address appears, in the form `https://YOUR-NAME.github.io/bingo/`.
+4. Wait a few minutes and refresh. Your address appears, in the form `https://YOUR-NAME.github.io/bingo/`. That is the landing page, and the only address anyone needs.
 
-## Part 3: Play
+## Part 3: Run the night
+
+1. Open the address on a computer. Choose a PIN of at least 6 characters and click **Open the room**.
+2. Click **Open the big screen**. It opens in a new tab. Drag that tab onto the projector and click **Full screen**. Set your computer to extend its displays, not mirror them, so your own screen stays private.
+3. Players scan the QR code, or open the address and type the four-letter room code and a name.
+4. Pick a game. Every phone and the big screen open it by themselves.
+
+**Switching games**
+
+Click **Switch game** in any game, then pick another one. Phones and the big screen show "Next up" for a moment and then move. Nobody has to join again.
+
+- Nothing moves until you pick, so you can open the menu and go back.
+- Your place is kept. If you leave bingo halfway and come back, the called balls and cards are still there. Trivia scores and votes are kept too.
+- A phone that is locked or offline catches up when it wakes.
+- Leaving trivia in the middle of a question lets its clock run out. Switch between questions if you can.
+
+When you finish, click **Close this room** to delete the room's data for every game.
+
+To move to another computer, open the address there, open **I already have a room**, and enter the same room code and PIN. To run the big screen from a different computer, open your address with `screen.html` on the end, then enter the room code and PIN. Either way that computer gains caller access to the room, so use one you trust.
+
+## Part 4: Play bingo
 
 **Caller**
 
-1. Open the address on a computer. Choose a caller PIN of at least 6 characters and click **Open the caller board**.
-2. Players scan the QR code, or open the address and type the four-letter room code.
-3. Call balls with the button or space bar, or start auto-call.
-4. When someone claims bingo, their card appears already checked. Click **Confirm winner**.
-5. When you finish, click **Close this room** to delete the room's data.
+1. Call balls with the button or space bar, or start auto-call.
+2. When someone claims bingo, their card appears already checked. Click **Confirm winner**.
 
-To move to another computer, open the address there and enter the same room code and PIN.
+**Big screen**
+
+Before the first ball it shows the QR code and room code. After that it shows the current ball, the previous four, and the five players closest to bingo. When you confirm a winner, a full-screen celebration appears with their name and winning card. It stays up until you call the next ball or start a new game. Click it to hide it sooner.
+
+The leaderboard runs one ball behind. When you draw a ball, it updates to show the standings before that ball, so it never gives away a bingo before the player calls it. The player list on the caller board is always up to date.
+
+Players level with each other share a rank. Those with more ways to win are listed first. Only players joined on a phone appear.
 
 **Players**
 
-Enter a name and tap numbers as they are called, or tick **Daub my numbers for me**. The Bingo button unlocks when the card wins.
+Tap numbers as they are called, or tick **Daub my numbers for me**. The Bingo button unlocks when the card wins.
 
-Do a trial run with one phone before the real game.
+## Part 5: Play Christmas trivia
+
+**Host**
+
+1. Pick your categories, how many questions, and how long people get to answer. For a round about one country, click **Untick all**, then tick that country.
+2. Keep the host screen off the projector, because it shows the answers. Each player hangs a bauble on the big screen's tree.
+3. Click **Start the game**. The answer is revealed when time runs out or everyone has answered. Click the big yellow button, or press the space bar, to move on.
+4. After the last question, the big screen shows the winner and the top three.
+
+Keep the host screen open during the game, because it does the scoring.
+
+**Scoring**
+
+A right answer earns 500 to 1,000 points, and faster is better. Wrong answers earn nothing and cost nothing.
+
+**Your own questions**
+
+- **Kept secret:** type them under **Your own questions** on the host screen, one per line, with the right answer first: `Who burned the turkey? | Uncle Bob | Mom | Grandpa`. They are saved in that browser only.
+- **Permanent:** edit `questions.js`. The instructions are at the top of the file. Anyone who looks for that file on your site can read it, answers included.
+
+## Part 6: Play Who's most likely to
+
+**Caller**
+
+1. Pick an edition: **Family friendly**, **Adults only** or **Christmas**. The Christmas one is suitable for families. Every new room starts on Family friendly.
+2. Look over the prompts under **Coming up**. They are asked from the top. Change, delete or reorder them, or type your own, one per line. You can do this during the game too.
+3. Click **Start the game**. You need at least two players.
+4. When the votes are in, click **Reveal the results**, then **Next prompt**. The space bar does the same.
+5. After the last prompt, or when you click **Finish and show the awards**, the big screen shows who won the most prompts.
+
+Prompts you type are saved in your browser with the edition you typed them in, so adult ones never turn up in the family edition. To change the built-in ones for good, edit `prompts.js`. Anyone can read that file on your site.
+
+**Players**
+
+Tap the name that fits best. You can vote for yourself, and you can change your vote until the results come up. If people tie, they all win the prompt.
+
+**Are votes secret?**
+
+Players and the big screen only get the totals. The caller's screen shows who has voted, but not who they picked. Someone technical with your PIN or your Firebase project could look the votes up until the next prompt starts.
+
+Do a trial run of any game with one phone before the real event.
 
 ## Good to know
 
-- Firebase's free plan allows 100 connections at once, so plan for fewer than 100 people, counting the caller.
+- Firebase's free plan allows 100 connections at once, so plan for fewer than 100 people, counting the caller and the big screen.
 - Firebase limits how many new players can join from one network in a short time. A large group on the same Wi-Fi may need some phones on mobile data.
 - Use a PIN you don't use anywhere else. Anyone with access to your Firebase project can read it.
 - Anyone who finds your address can open their own room. They can't touch yours without its PIN.
@@ -103,7 +181,32 @@ Do a trial run with one phone before the real game.
 | "Paste your Firebase settings" | Finish step 5 and upload `firebase-config.js` again |
 | "databaseURL is missing" | Step 5, item 5 |
 | "Anonymous sign-in is off" | Step 3 |
-| "Firebase refused…" | Step 4. Paste the whole file and click **Publish** |
+| "Firebase refused…" | Step 4. Version 3.1 needs its own rules. Paste the whole file and click **Publish** |
 | "Can't reach Firebase" | Check the connection, then check `databaseURL` for typos |
+| "Connecting…" never goes away | Check that all eleven files were uploaded, `night.js` included |
+| "questions.js is missing or has a typing mistake" | Check your last edit for a missing quote mark or comma |
 | A 404 page on GitHub | Wait a few minutes, then check that `index.html` is at the top level |
 | An old version after a change | Wait a few minutes, then reload the page |
+
+## Updating to a new version
+
+Each file's first lines give its version and the version it last changed in. The page shows its version on the start screen and at the bottom of the caller or host screen.
+
+1. Compare those with the version history below, and replace only the files that changed since your version.
+2. Don't overwrite your filled-in `firebase-config.js`. The new copy has blank settings.
+3. If `database.rules.json` changed, publish it again in Firebase (step 4).
+
+## Version history
+
+| Version | What changed | Files to replace |
+| --- | --- | --- |
+| 3.1 | Who's most likely to, with three editions | Replace `index.html` and `night.js`, add `likely.html` and `prompts.js`, and publish `database.rules.json` again in Firebase. Replace `bingo.html` and `trivia.html` too if you want their version numbers to match |
+| 3.0 | A landing page to pick the game, one room code for the whole night, and players and the big screen move with the caller | Replace `index.html` and `trivia.html`, add `bingo.html`, `night.js` and `screen.html`, and publish `database.rules.json` again in Firebase |
+| 2.3 | The bingo caller can no longer pick a ball. Every ball is drawn at random | `index.html`. Replace `trivia.html` too if you want its version number to match |
+| 2.2 | The bingo leaderboard on the big screen updates when the next ball is drawn | `index.html`. Replace `trivia.html` too if you want its version number to match |
+| 2.1 | Seven country categories and more food questions, plus tick all and untick all | `trivia.html` and `questions.js`. Replace `index.html` too if you want its version number to match |
+| 2.0 | Christmas trivia | Add `trivia.html` and `questions.js`, replace `index.html`, and publish `database.rules.json` again in Firebase |
+| 1.3 | Version numbers in every file and on the page | `index.html` |
+| 1.2 | Full-screen winner celebration on the big screen | `index.html` |
+| 1.1 | Big screen page for a projector or TV | `index.html` |
+| 1.0 | First GitHub Pages and Firebase version | All files |

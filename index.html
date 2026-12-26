@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Game night, index.html, v3.0 (last changed in v3.0; this name was the bingo page before) -->
+<!-- Game night, index.html, v3.1 (last changed in v3.1; this name was the bingo page before) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Game night</title>
-<meta name="version" content="3.0">
+<meta name="version" content="3.1">
 <meta name="description" content="Pick a party game on the computer. Everyone else plays on a phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Lilita+One&family=Rubik:wght@400;500;700&family=Titan+One&display=swap">
 <style>
 :root{color-scheme:light;--bg:#1d2148;--deep:#12152f;--soft:#c9cdf0;--ink:#171a38;--dim:#5a5f80;--line:#d9dbea;--go:#ffd23f;--num:"Bowlby One","Arial Black",sans-serif;--big:"Lilita One","Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -27,14 +27,14 @@ header{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 16px
 .slim{width:min(480px,100%);margin:0 auto;padding:clamp(20px,6vh,70px) 16px;display:grid;gap:16px}.slim h2{font:400 26px/1.1 var(--num)}
 #lobby{text-align:center;padding-top:16vh}#lobby strong{font:400 34px/1.15 var(--num);overflow-wrap:anywhere}#lobby p{color:var(--soft);font-size:18px}
 /* the caller */
-#menu{max-width:1240px;margin:0 auto;padding:clamp(20px,4vh,44px) max(16px,2vw) 32px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+#menu{max-width:1440px;margin:0 auto;padding:clamp(20px,4vh,44px) max(16px,2vw) 32px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) 330px;align-items:start}
 #menu h2.ask{font:400 clamp(26px,3.2vw,42px)/1.1 var(--num)}#say{color:var(--soft);font-size:18px;margin:8px 0 20px}
-#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+#games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 .game{display:flex;flex-direction:column;align-items:stretch;padding:0;border-radius:18px;overflow:hidden;text-align:left;background:var(--c);transition:transform .18s;white-space:normal}
 .game:not(:disabled):hover{transform:translateY(-6px)}.game svg{display:block;width:100%;height:auto}
-.game>span{padding:18px 20px 20px;display:grid;gap:6px;flex:1;align-content:start;grid-template-rows:auto 1fr auto}.game b{font:400 32px/1.1 var(--f)}.game .d{font-weight:400;line-height:1.4}
+.game>span{padding:18px 20px 20px;display:grid;gap:6px;flex:1;align-content:start;grid-template-rows:auto 1fr auto}.game b{font:400 28px/1.1 var(--f)}.game .d{font-weight:400;line-height:1.4}
 .game .a{margin-top:12px;min-height:50px;display:grid;place-content:center;text-align:center;border-radius:10px;background:var(--go);color:var(--ink);font-weight:700;padding:6px 12px}.game.on .a{background:#fff}
-.bingo{--c:#b5123f;--f:var(--num)}.trivia{--c:#0e5140;--f:var(--big)}
+.bingo{--c:#b5123f;--f:var(--num)}.trivia{--c:#0e5140;--f:var(--big)}.likely{--c:#3b1450;--f:"Titan One","Arial Black",sans-serif}
 aside{display:grid;gap:14px}#names{overflow-wrap:anywhere}
 #toScreen{display:grid;place-content:center;min-height:52px;border-radius:10px;background:var(--go);color:var(--ink);font-weight:700;text-decoration:none}
 @media(max-width:900px){#menu{grid-template-columns:minmax(0,1fr)}#menu.new aside{order:-1}}
@@ -52,7 +52,7 @@ aside{display:grid;gap:14px}#names{overflow-wrap:anywhere}
 
 <main id="gate" class="slim" hidden>
  <form id="join" class="paper"><h2>Join the game</h2><label>Room code<input id="jroom" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Four letters"></label><label>Your name<input id="nick" maxlength="18" autocomplete="nickname" placeholder="Shown on the big screen"></label><p class="err" id="jerr" role="alert"></p><button class="go">Join</button></form>
- <button id="toHost">Running the games instead?</button><p class="ver">Version 3.0</p>
+ <button id="toHost">Running the games instead?</button><p class="ver">Version 3.1</p>
 </main>
 
 <main id="pinscreen" class="slim" hidden>
@@ -66,13 +66,14 @@ aside{display:grid;gap:14px}#names{overflow-wrap:anywhere}
   <div id="games">
    <button class="game bingo" data-g="bingo"><svg viewBox="0 0 400 210" aria-hidden="true"><rect width="400" height="210" fill="#8c0b2f"/><g transform="translate(232 28) rotate(9)"><rect width="150" height="150" rx="10" fill="#fff"/><g fill="#f3dbe1"><path d="M10 10h23v23H10zM37 10h23v23H37zM64 10h23v23H64zM91 10h23v23H91zM118 10h23v23h-23zM10 37h23v23H10zM64 37h23v23H64zM91 37h23v23H91zM118 37h23v23h-23zM10 64h23v23H10zM37 64h23v23H37zM91 64h23v23H91zM118 64h23v23h-23zM10 91h23v23H10zM37 91h23v23H37zM64 91h23v23H64zM118 91h23v23h-23zM10 118h23v23H10zM37 118h23v23H37zM64 118h23v23H64zM91 118h23v23H91z"/></g><g fill="#19b5b0"><circle cx="21" cy="21" r="13"/><circle cx="48" cy="48" r="13"/><circle cx="75" cy="75" r="13"/><circle cx="102" cy="102" r="13"/><circle cx="129" cy="129" r="13"/></g></g><g font-family="Bowlby One,Arial Black,sans-serif" text-anchor="middle" fill="#2a0a14"><circle cx="82" cy="82" r="56" fill="#2f7de1"/><circle cx="82" cy="82" r="38" fill="#fff"/><text x="82" y="94" font-size="34">7</text><circle cx="176" cy="146" r="44" fill="#ffb800"/><circle cx="176" cy="146" r="30" fill="#fff"/><text x="176" y="156" font-size="27">64</text><circle cx="52" cy="182" r="34" fill="#2aa84a"/><circle cx="52" cy="182" r="23" fill="#fff"/><text x="52" y="190" font-size="21">52</text></g></svg><span><b>Bingo</b><span class="d">Draw the balls while everyone daubs a card on their phone.</span><span class="a"></span></span></button>
    <button class="game trivia" data-g="trivia"><svg viewBox="0 0 400 210" aria-hidden="true"><rect width="400" height="210" fill="#083629"/><path d="M0 178q110-34 220-10t180-12v54H0z" fill="#f4fbf8"/><g transform="translate(110 4)"><path d="M82 160h16v30H82z" fill="#5d3a24"/><path d="M90 92l66 74q-66 14-132 0z" fill="#1d8159"/><path d="M90 54l52 66q-52 12-104 0z" fill="#259467"/><path d="M90 18l36 58q-36 10-72 0z" fill="#2fa877"/><path d="M90 0l6 14 15 1-12 10 4 15-13-8-13 8 4-15-12-10 15-1z" fill="#ffcb47"/><circle cx="76" cy="64" r="8" fill="#c81e3a"/><circle cx="104" cy="98" r="8" fill="#a6def2"/><circle cx="66" cy="106" r="8" fill="#ffcb47"/><circle cx="90" cy="144" r="8" fill="#c81e3a"/><circle cx="124" cy="150" r="8" fill="#fff"/><circle cx="52" cy="150" r="8" fill="#a6def2"/></g><g font-family="Lilita One,Arial Black,sans-serif" fill="#ffcb47"><text x="36" y="112" font-size="96" transform="rotate(-10 60 90)">?</text><text x="306" y="116" font-size="120" transform="rotate(10 330 90)">?</text></g></svg><span><b>Christmas trivia</b><span class="d">Ask the room a question. Fast right answers score more.</span><span class="a"></span></span></button>
+   <button class="game likely" data-g="likely"><svg viewBox="0 0 400 210" aria-hidden="true"><rect width="400" height="210" fill="#ffb62e"/><circle cx="200" cy="105" r="46" fill="#fff"/><g fill="#3b1450"><circle cx="200" cy="93" r="15"/><path d="M172 134q0-23 28-23t28 23q-28 20-56 0z"/></g><defs><g id="pt" stroke="#2c0f3c" stroke-width="4" stroke-linejoin="round"><rect x="34" y="10" width="13" height="56" rx="5" fill="#fff"/><path d="M47 18h34q12 0 12 12v24q0 12-12 12H60q-13 0-13-12z" fill="#fff"/><rect x="66" y="13" width="78" height="17" rx="8.500" fill="#fff"/><rect x="72" y="30" width="30" height="13" rx="6.500" fill="#fff"/><rect x="70" y="42" width="29" height="13" rx="6.500" fill="#fff"/><rect x="66" y="54" width="27" height="13" rx="6.500" fill="#fff"/><path d="M52 24q14-20 32-18 7 2 4 8-14 4-18 16" fill="#fff"/></g></defs><g stroke="#2c0f3c" stroke-width="4"><g transform="translate(6 4) rotate(20)"><path d="M-60 14h98v48h-98z" fill="#e0246e"/><use href="#pt"/></g><g transform="translate(-10 158) rotate(-18)"><path d="M-60 14h98v48h-98z" fill="#2f7de1"/><use href="#pt"/></g><g transform="translate(402 58) scale(-1 1) rotate(4)"><path d="M-60 14h98v48h-98z" fill="#12a594"/><use href="#pt"/></g></g></svg><span><b>Who’s most likely to</b><span class="d">Everyone secretly votes for the person who fits the prompt.</span><span class="a"></span></span></button>
   </div></div>
  <aside>
   <form id="host" class="paper"><h2>Open your room first</h2><label>Choose a PIN<input id="pin" maxlength="20" autocomplete="off" placeholder="At least 6 letters or digits"></label><p class="dim">The PIN lets you take over from another computer. Don't share it with players.</p><details id="have"><summary style="cursor:pointer">I already have a room</summary><label style="margin-top:8px">Room code<input id="hroom" class="code" maxlength="6" autocomplete="off" placeholder="Four letters"></label></details><p class="err" id="herr" role="alert"></p><button class="go">Open the room</button></form>
   <section class="paper" id="roombox"><h2>Get players in</h2><div class="room" id="room"></div><div id="qr" role="img" aria-label="QR code to join on a phone"></div><p class="dim">One code for the whole night. Players join once and move with you.</p><button id="copy">Copy join link</button><p id="names" aria-live="polite"></p></section>
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <button id="close">Close this room</button>
-  <button id="toJoin">Joining as a player instead?</button><p class="ver">Version 3.0</p>
+  <button id="toJoin">Joining as a player instead?</button><p class="ver">Version 3.1</p>
  </aside>
 </main>
 
@@ -96,7 +97,7 @@ function reset(as,msg=''){stop();room='';role='';current='menu';history.replaceS
 function drawMenu(){
   const on=!!room,playing=GAMES[current];$('menu').className=on?'':'new';
   $('host').hidden=on;$('roombox').hidden=$('toScreen').hidden=$('close').hidden=!on;$('toJoin').hidden=on;
-  $('say').textContent=!on?'Open a room, then pick a game. You can switch at any time.':playing?'You’re in the middle of '+playing.name+'. Pick another game and every phone moves with you. Your place here is kept.':'Pick a game to start. Players can still join after it begins.';
+  $('say').textContent=!on?'Open a room, then pick a game. You can switch at any time.':playing?'Right now: '+playing.name+'. Pick another game and every phone moves with you. Your place here is kept.':'Pick a game to start. Players can still join after it begins.';
   for(const b of document.querySelectorAll('.game')){const g=b.dataset.g,n=GAMES[g].name.replace('Bingo','bingo');b.disabled=!ready||working;b.classList.toggle('on',g==current);
     b.querySelector('.a').textContent=g==current?'Go back to '+n:playing?'Switch everyone to '+n:'Play '+n}}
 async function work(f,box){if(working||!ready)return;working=true;drawMenu();$('herr').textContent='';note('');
