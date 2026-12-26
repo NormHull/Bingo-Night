@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Who's most likely to, likely.html, v3.2 (last changed in v3.2) -->
+<!-- Who's most likely to, likely.html, v3.3 (last changed in v3.3) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Who's most likely to</title>
-<meta name="version" content="3.2">
+<meta name="version" content="3.3">
 <meta name="description" content="A prompt comes up and everyone secretly votes for the person who fits it best.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Titan+One&display=swap">
@@ -37,6 +37,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 .lead{font-size:18px;font-weight:700}.deed{font:400 32px/1.1 var(--big);overflow-wrap:anywhere}
 .picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
 .pick{min-height:62px;padding:8px 10px;background:#fff;color:var(--ink);font-size:18px;font-weight:700;overflow-wrap:anywhere;box-shadow:0 4px 0 #3b145033;touch-action:manipulation}.pick.on{background:var(--hot);color:#fff}
+.standing{display:flex;justify-content:space-between;gap:12px;background:var(--deep);color:#fff;border-radius:10px;padding:10px 16px;font-size:18px}
 .card{text-align:center;padding:26px 20px}.card strong{font:400 34px/1.1 var(--big);overflow-wrap:anywhere}.card.me{background:var(--hot);color:#fff}
 /* big screen */
 #screen{--u:min(1vw,calc((100vh - 44px)/54));height:calc(100vh - 44px);padding:calc(var(--u)*3) calc(var(--u)*4);overflow:hidden;position:relative}.fs #screen{height:100vh;--u:min(1vw,calc(100vh/54))}
@@ -45,16 +46,19 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 .lob .side{width:calc(var(--u)*34);padding:calc(var(--u)*2);justify-items:center;text-align:center;gap:calc(var(--u)*.8)}.lob .q{width:calc(var(--u)*23)}.lob .q svg{display:block;width:100%;height:auto}.lob .r{font:400 calc(var(--u)*7)/1 var(--big);letter-spacing:.07em}.lob .side p{font-size:max(14px,calc(var(--u)*1.7));overflow-wrap:anywhere}
 .ask{height:100%;display:grid;grid-template-rows:1fr auto auto;gap:calc(var(--u)*1.2);text-align:center}.ask>div:first-child{align-self:center}.ask .deed{font-size:calc(var(--u)*8.5);text-wrap:balance;margin-top:var(--u)}.ask .deed.long{font-size:calc(var(--u)*6)}.ask .deed.huge{font-size:calc(var(--u)*4.4)}
 .up{display:flex;justify-content:center;height:calc(var(--u)*13);margin-bottom:calc(var(--u)*-3)}.up svg{height:calc(var(--u)*17);width:auto;margin:0 calc(var(--u)*-.2);transform:translateY(62%);opacity:.35;transition:transform .5s cubic-bezier(.2,1.6,.5,1),opacity .3s}.up svg.in{transform:none;opacity:1}
-.rev{height:100%;display:grid;align-content:center;gap:calc(var(--u)*1.6);text-align:center}.rev .q{font-size:calc(var(--u)*3);line-height:1.2;font-weight:700;text-wrap:balance}
-.head{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*2.5);min-height:calc(var(--u)*8)}.head svg{width:calc(var(--u)*13);flex:none;animation:jab .5s 1.7s cubic-bezier(.2,1.4,.5,1) backwards}.head svg:first-child{--from:-60vw}.head svg:last-child{--from:60vw;transform:scaleX(-1)}@keyframes jab{from{translate:var(--from) 0}}
+.rev{height:100%;display:grid;align-content:center;gap:calc(var(--u)*1.2);text-align:center}.rev .q{font-size:calc(var(--u)*2.8);line-height:1.2;font-weight:700;text-wrap:balance}
+.head{display:flex;justify-content:center;align-items:center;gap:calc(var(--u)*2.5);min-height:calc(var(--u)*7)}.head svg{width:calc(var(--u)*13);flex:none;animation:jab .5s 1.7s cubic-bezier(.2,1.4,.5,1) backwards}.head svg:first-child{--from:-60vw}.head svg:last-child{--from:60vw;transform:scaleX(-1)}@keyframes jab{from{translate:var(--from) 0}}
 .head .who{font:400 calc(var(--u)*6.5)/1.05 var(--big);color:var(--hot);white-space:nowrap;-webkit-text-stroke:calc(var(--u)*.8) #fff;paint-order:stroke fill;animation:slam .5s 1.6s cubic-bezier(.2,1.6,.5,1) backwards}@keyframes slam{from{transform:scale(2.6);opacity:0}}
 /* the graph fills in from fifth place up, so the winner lands last */
-.graph{background:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.8) calc(var(--u)*2.4);width:min(100%,calc(var(--u)*84));margin:0 auto;display:grid;gap:calc(var(--u)*.9);text-align:left}.graph ol{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u)*.9)}
-.graph li{display:grid;grid-template-columns:calc(var(--u)*30) minmax(0,1fr);gap:calc(var(--u)*1.4);align-items:center;height:calc(var(--u)*4.2);font-size:calc(var(--u)*2.6);font-weight:500}.graph li.top{font-weight:700}.graph .n{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.graph{background:#fff;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.4) calc(var(--u)*2);width:100%;margin:0 auto;display:grid;gap:calc(var(--u)*.9);text-align:left}.graph ol{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u)*.6)}
+.graph li{display:grid;grid-template-columns:calc(var(--u)*21) minmax(0,1fr);gap:calc(var(--u)*1.2);align-items:center;height:calc(var(--u)*3.9);font-size:calc(var(--u)*2.1);font-weight:500}.graph li.top{font-weight:700}.graph .n{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .graph .t{display:flex;align-items:center;gap:calc(var(--u)*1);height:100%;border-left:2px solid var(--line)}.graph .t i{height:calc(var(--u)*3.2);width:var(--w);background:#a493ad;border-radius:0 4px 4px 0;transform-origin:0 50%;animation:grow .5s calc(var(--d)*.28s) cubic-bezier(.2,.9,.3,1) backwards}.graph .top .t i{background:var(--hot)}@keyframes grow{from{transform:scaleX(0)}}
 .graph .t span{white-space:nowrap;animation:seen .2s calc(var(--d)*.28s + .4s) backwards}@keyframes seen{from{opacity:0}}.graph p{font-size:max(14px,calc(var(--u)*1.7));color:var(--dim);text-align:center}
-.end{height:100%;display:grid;align-content:center;gap:calc(var(--u)*1.6);text-align:center}.end .who{font:400 calc(var(--u)*9)/1.05 var(--big);color:var(--hot);white-space:nowrap;-webkit-text-stroke:calc(var(--u)*1) #fff;paint-order:stroke fill;animation:slam .6s .3s cubic-bezier(.2,1.6,.5,1) backwards}
-.aw{display:grid;gap:calc(var(--u)*.8);width:calc(var(--u)*76);max-width:100%;margin:var(--u) auto 0}.aw div{display:grid;grid-template-columns:calc(var(--u)*22) minmax(0,1fr) auto;gap:calc(var(--u)*2);align-items:center;text-align:left;background:#fff;border-radius:var(--u);padding:calc(var(--u)*.9) calc(var(--u)*1.8);font-size:calc(var(--u)*2.1);animation:slam .4s calc(.9s + var(--i)*.2s) backwards}.aw b{font:400 calc(var(--u)*2.8)/1.1 var(--big);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.aw i{font-style:normal;font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:calc(var(--u)*2);align-items:start}.two>:only-child{grid-column:1/-1;width:min(100%,calc(var(--u)*50))}
+.graph h2{font-size:calc(var(--u)*2.4)}.board{animation:seen .4s 2s backwards}.end .board{animation:none}
+.board li,.end .aw li{grid-template-columns:calc(var(--u)*2.4) minmax(0,1fr) auto auto;gap:var(--u)}.board b{font:400 calc(var(--u)*2.3)/1 var(--big)}.board .n{text-align:left}.board em{font-style:normal;font-weight:700;color:var(--hot)}.board .p{white-space:nowrap}
+.end .who{font:400 calc(var(--u)*8)/1.05 var(--big);color:var(--hot);white-space:nowrap;-webkit-text-stroke:calc(var(--u)*1) #fff;paint-order:stroke fill;animation:slam .6s .3s cubic-bezier(.2,1.6,.5,1) backwards}.end .two{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.end .aw li{grid-template-columns:calc(var(--u)*15) minmax(0,1fr);font-size:calc(var(--u)*1.8);line-height:1.15}.end .aw b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.end .aw span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:700px){#screen{--u:1.55vw}}
 </style></head><body>
 <header><h1>Who's most likely to</h1><span id="where"></span><button id="full" hidden>Full screen</button><button id="leave" hidden>Leave</button></header>
@@ -65,7 +69,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
  <div class="main">
   <section class="paper" id="live"><p class="dim" id="hnum"></p><p id="hq"></p><p id="hstat" role="status"></p><ol id="hres"></ol></section>
   <button class="go" id="next">Start the game</button>
-  <div class="row"><button id="skip">Skip this prompt</button><button id="stop">Finish and show the awards</button><span>Space bar works too.</span></div>
+  <div class="row"><button id="skip">Skip this prompt</button><button id="stop">Finish and show the winner</button><span>Space bar works too.</span></div>
   <section class="paper"><h2>Coming up</h2>
    <div id="eds" role="radiogroup" aria-label="Edition"></div>
    <div class="row"><label for="num">Prompts <select id="num"><option>5</option><option selected>10</option><option>15</option><option>20</option><option value="999">All</option></select></label><button id="redraw">Pick different ones</button></div>
@@ -77,7 +81,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.2</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.3</p>
  </aside>
 </main>
 <main id="play" hidden aria-live="polite"></main>
@@ -97,16 +101,20 @@ const COL=['#e0246e','#2f7de1','#12a594','#7a3fc0','#f0532d'];
 const hand=(c,up)=>{const t=document.createElement('template');t.innerHTML=`<svg viewBox="${up?'0 0 74 150':'0 0 150 74'}" aria-hidden="true"><g ${up?'transform="translate(0 150) rotate(-90)"':''} stroke="#2c0f3c" stroke-width="4" stroke-linejoin="round"><path d="M-6 14h44v48H-6z" fill="${c}"/><rect x="34" y="10" width="13" height="56" rx="5" fill="#fff"/><path d="M47 18h34q12 0 12 12v24q0 12-12 12H60q-13 0-13-12z" fill="#fff"/><rect x="66" y="13" width="78" height="17" rx="8.500" fill="#fff"/><rect x="72" y="30" width="30" height="13" rx="6.500" fill="#fff"/><rect x="70" y="42" width="29" height="13" rx="6.500" fill="#fff"/><rect x="66" y="54" width="27" height="13" rx="6.500" fill="#fff"/><path d="M52 24q14-20 32-18 7 2 4 8-14 4-18 16" fill="#fff"/></g></svg>`;return t.content.firstElementChild};
 
 /* shared state. Votes can only be read by the caller; the results show names and counts, never who voted for whom. */
-let fb=null,uid='',room='',role='',synced=false,stops=[],G={phase:'lobby',o:{},res:[],aw:[]},players={},votes={},deck={ed:'',rest:[],hist:[]},deckIn=false,mine=null,vKey='',vStop=null,vReady=false,sig='',busyNow=false;
+let fb=null,uid='',room='',role='',synced=false,stops=[],G={phase:'lobby',o:{},res:[],aw:[],sc:[]},players={},votes={},deck={ed:'',rest:[],hist:[],pts:{}},deckIn=false,mine=null,vKey='',vStop=null,vReady=false,sig='',busyNow=false;
 const at=(...p)=>fb.ref(fb.db,['likely',room,...p].join('/'));
 const note=t=>{$('note').hidden=!t;$('note').textContent=t||''},fail=()=>note(night.RULES);
 const list=x=>Array.isArray(x)?x:Object.values(x||{}),plural=(n,w)=>n+' '+w+(n==1?'':'s');
 const both=(a,max=3)=>a.length>max?a.slice(0,max).join(', ')+' and '+(a.length-max)+' more':a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]||'';
-function norm(d){d=d||{};return{phase:['ask','reveal','end'].includes(d.phase)?d.phase:'lobby',key:String(d.key||''),n:+d.n||0,q:String(d.q||''),o:d.o&&typeof d.o=='object'?d.o:{},res:list(d.res).map(r=>({u:String(r.u),n:String(r.n),v:+r.v||0})),aw:list(d.aw).map(r=>({u:String(r.u),n:String(r.n),c:+r.c||0,q:String(r.q||'')}))}}
+function norm(d){d=d||{};return{phase:['ask','reveal','end'].includes(d.phase)?d.phase:'lobby',key:String(d.key||''),n:+d.n||0,q:String(d.q||''),o:d.o&&typeof d.o=='object'?d.o:{},res:list(d.res).map(r=>({u:String(r.u),n:String(r.n),v:+r.v||0})),sc:list(d.sc).map(r=>({u:String(r.u),n:String(r.n),s:+r.s||0,g:+r.g||0,r:+r.r||0})),aw:list(d.aw).map(r=>({u:String(r.u),n:String(r.n),c:+r.c||0,q:String(r.q||'')}))}}
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
 // two people with the same name become "Sam" and "Sam 2"
 function names(){const seen={},out={};for(const u of Object.keys(players).sort()){const n=nameOf(u),k=n.toLowerCase(),i=seen[k]=(seen[k]||0)+1;out[u]=i>1?n+' '+i:n}return out}
 const top=r=>r.filter(x=>x.v==r[0]?.v),LEAD='Who’s most likely to…';
+const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),tiedAt=x=>G.sc.filter(y=>y.r==x.r).length>1,placeOf=x=>(tiedAt(x)?'tied for ':'')+nth(x.r);
+const headline=a=>a.length>2?'It’s a '+a.length+'-way tie!':a.length>1&&(a[0]+a[1]).length>22?'It’s a tie!':both(a);
+// everyone here, best first. Equal points share a place
+function standings(gain={}){const nm=names(),a=Object.keys(players).map(u=>({u,n:nm[u],s:+deck.pts[u]||0,g:gain[u]||0})).sort((x,y)=>y.s-x.s||x.n.localeCompare(y.n));for(const x of a)x.r=1+a.filter(y=>y.s>x.s).length;return a}
 
 /* caller: the prompts */
 const bank=Object.fromEntries(Object.entries(window.likelyPrompts||{}).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,v.filter(x=>typeof x=='string'&&x.trim())])),EDS=Object.keys(bank);
@@ -131,20 +139,23 @@ function ask(){const rest=typed(),q=rest.shift();if(!q)return finish();
   const used=store.get('used',[]).filter(x=>x!=q&&known.has(x));if(known.has(q))used.push(q);store.set('used',used.slice(-Math.floor(known.size*.7)));
   if(!known.has(q))store.set('own.'+deck.ed,own().filter(x=>x!=q));
   deck={...deck,rest};$('list').value=rest.join('\n');
-  put({deck:JSON.stringify(deck),votes:null,game:{phase:'ask',key:(G.n+1)+'-'+Date.now().toString(36),n:G.n+1,q,o:names()}})}
+  put({deck:JSON.stringify(deck),votes:null,game:{phase:'ask',key:(G.n+1)+'-'+Date.now().toString(36),n:G.n+1,q,o:names(),sc:deck.hist.length?standings():[]}})}
 function reveal(){if(G.phase!='ask'||busyNow||!vReady||!deckIn)return;const c={};for(const v of Object.values(votes))if(G.o[v])c[v]=(c[v]||0)+1;
   const res=Object.entries(c).map(([u,v])=>({u,n:G.o[u],v})).sort((a,b)=>b.v-a.v||a.n.localeCompare(b.n));
-  deck={...deck,rest:typed(),hist:[...deck.hist,{q:G.q,w:top(res).map(r=>({u:r.u,n:r.n}))}]};
-  put({deck:JSON.stringify(deck),game:{phase:'reveal',key:G.key,n:G.n,q:G.q,res}})}
+  // a point for everyone whose pick got the most votes. If names tie for the most, a vote for any of them scores
+  const win=new Set(top(res).map(r=>r.u)),pts={...deck.pts},gain={};for(const[u,v]of Object.entries(votes))if(players[u]&&win.has(v)){gain[u]=1;pts[u]=(+pts[u]||0)+1}
+  deck={...deck,pts,rest:typed(),hist:[...deck.hist,{q:G.q,w:top(res).map(r=>({u:r.u,n:r.n}))}]};
+  put({deck:JSON.stringify(deck),game:{phase:'reveal',key:G.key,n:G.n,q:G.q,res,sc:standings(gain)}})}
 function finish(){const a={};for(const h of deck.hist)for(const w of h.w){const x=a[w.u]=a[w.u]||{u:w.u,n:w.n,c:0,q:h.q,solo:false};x.c++;x.n=w.n;if(h.w.length==1||!x.solo){x.q=h.q;x.solo=h.w.length==1}}
-  put({game:{phase:'end',n:deck.hist.length,aw:Object.values(a).sort((x,y)=>y.c-x.c||x.n.localeCompare(y.n))}})}
-function again(){deck={...deck,hist:[]};deck.rest=pickNew(deck.ed,own());$('list').value=deck.rest.join('\n');put({deck:JSON.stringify(deck),votes:null,game:{phase:'lobby'}})}
+  put({game:{phase:'end',n:deck.hist.length,sc:standings(),aw:Object.values(a).sort((x,y)=>y.c-x.c||x.n.localeCompare(y.n))}})}
+function again(){deck={...deck,hist:[],pts:{}};deck.rest=pickNew(deck.ed,own());$('list').value=deck.rest.join('\n');put({deck:JSON.stringify(deck),votes:null,game:{phase:'lobby'}})}
 $('next').onclick=()=>{if(!synced||busyNow||!deckIn)return;const p=G.phase;p=='ask'?reveal():p=='end'?again():ask()};
 $('skip').onclick=()=>{if(G.phase=='ask'&&!busyNow){G={...G,n:G.n-1};ask()}};$('stop').onclick=()=>!busyNow&&finish();
 function twice(b,q,f){let t=0;const txt=b.textContent;b.onclick=()=>{if(!t){b.textContent=q;t=setTimeout(()=>{t=0;b.textContent=txt},4000);return}clearTimeout(t);t=0;b.textContent=txt;f()}}
 twice($('close'),'Close it for everyone?',()=>night.closeRoom(room).catch(()=>note("The room couldn't be closed. Try again.")));
 addEventListener('keydown',e=>{if(e.code=='Space'&&caller()&&!e.repeat&&!e.target.closest?.('input,select,textarea,button,summary,a')){e.preventDefault();$('next').click()}});
 const voted=()=>Object.keys(votes).filter(u=>players[u]).length,active=()=>Object.keys(players).filter(u=>players[u].on||votes[u]).length;
+const champs=()=>G.sc.filter(x=>x.r==1&&x.s);
 const lateSent=new Set();
 function drawHost(){
   const p=G.phase,ids=Object.keys(players),left=typed(),nm=names(),few=ids.length<2,done=p=='ask'&&voted()&&voted()>=active();
@@ -152,29 +163,31 @@ function drawHost(){
   if(p=='ask'&&synced)for(const u of ids)if(!G.o[u]&&!lateSent.has(G.key+u)){lateSent.add(G.key+u);let n=nm[u];while(Object.values(G.o).includes(n))n+=' 2';fb.set(at('game','o',u),n).catch(()=>{})}
   $('skip').hidden=p!='ask';$('stop').hidden=p=='lobby'||p=='end'||!deck.hist.length;
   $('next').disabled=!synced||!deckIn||busyNow||p=='lobby'&&(few||!left.length);
-  $('next').textContent=!synced||!deckIn?'Connecting…':p=='lobby'?(few?'Waiting for two players to join':left.length?'Start the game':'Add a prompt first'):p=='ask'?'Reveal the results':p=='reveal'?(left.length?'Next prompt':'Show the awards'):'Play again';
+  $('next').textContent=!synced||!deckIn?'Connecting…':p=='lobby'?(few?'Waiting for two players to join':left.length?'Start the game':'Add a prompt first'):p=='ask'?'Reveal the results':p=='reveal'?(left.length?'Next prompt':'Show the winner'):'Play again';
   $('hnum').textContent=p=='ask'||p=='reveal'?'Prompt '+G.n+', '+left.length+' to go. Who’s most likely to…':'';
-  $('hq').textContent=p=='lobby'?(left[0]?'First up: '+left[0]+'?':'No prompts yet'):p=='end'?(G.aw[0]?both(G.aw.filter(a=>a.c==G.aw[0].c).map(a=>a.n))+' won the most prompts':'Game over'):G.q+'?';
-  $('hstat').textContent=p=='ask'?(done?'Everyone has voted.':voted()+' of '+active()+' have voted.'):p=='reveal'?(G.res.length?'':'Nobody voted.'):p=='end'?'The awards are on the big screen.':'Votes are secret. You’ll see totals, not who picked whom.';
+  $('hq').textContent=p=='lobby'?(left[0]?'First up: '+left[0]+'?':'No prompts yet'):p=='end'?(champs().length?both(champs().map(a=>a.n))+(champs().length>1?' win':' wins')+' with '+plural(champs()[0].s,'point'):'Nobody scored'):G.q+'?';
+  $('hstat').textContent=p=='ask'?(done?'Everyone has voted.':voted()+' of '+active()+' have voted.'):p=='reveal'?(G.res.length?'':'Nobody voted.'):p=='end'?'The final scores are on the big screen.':'Votes are secret. You’ll see totals, not who picked whom.';
   $('hres').replaceChildren(...(p=='reveal'?G.res:[]).map(r=>el('li','',el('span','',r.n),el('b','',plural(r.v,'vote')))));
   for(const i of document.getElementsByName('ed')){i.checked=i.value==deck.ed;i.disabled=!deckIn}$('redraw').disabled=$('num').disabled=$('list').disabled=!deckIn;
   $('linfo').textContent=plural(left.length,'prompt')+' lined up.';
   $('phead').textContent=ids.length?plural(ids.length,'player'):'No players yet';
   $('plist').replaceChildren(...ids.sort((a,b)=>nm[a].localeCompare(nm[b])).map(u=>{const b=el('button','','Remove');b.setAttribute('aria-label','Remove '+nm[u]);b.onclick=()=>fb.remove(at('players',u)).catch(fail);
-    return el('li',players[u].on?'':'off',el('span','n',nm[u]),el('span','dim',p=='ask'&&votes[u]?'voted':!players[u].on?'away':p=='ask'?'thinking':''),b)}))}
+    return el('li',players[u].on?'':'off',el('span','n',nm[u]),el('span','dim',p!='lobby'&&deck.hist.length?plural(+deck.pts[u]||0,'point'):''),el('span','dim',p=='ask'&&votes[u]?'voted':!players[u].on?'away':p=='ask'?'thinking':''),b)}))}
 
 /* phone */
 function drawPlay(){
-  const p=G.phase,m=$('play'),my=mine&&mine.key==G.key?mine.u:'',s=JSON.stringify([p,G.key,p=='ask'?G.o:p=='lobby'?0:G,my,mine?.err,synced]);if(s==sig)return;sig=s;
-  const card=(c,...k)=>m.replaceChildren(el('div','paper card '+c,...k));
+  const p=G.phase,m=$('play'),my=mine&&mine.key==G.key?mine.u:'',x=G.sc.find(r=>r.u==uid),s=JSON.stringify([p,G.key,p=='ask'?[G.o,x,x&&tiedAt(x)]:p=='lobby'?0:G,my,mine?.err,synced]);if(s==sig)return;sig=s;
+  const place=x?placeOf(x):'',bar=el('div','standing',el('b','',place?place[0].toUpperCase()+place.slice(1)+(tiedAt(x)?'':' place'):'No scores yet'),el('span','',plural(x?.s||0,'point')));
+  const card=(c,...k)=>m.replaceChildren(...(p=='lobby'||!synced?[]:[bar]),el('div','paper card '+c,...k));
   if(!synced)return card('',el('strong','','Connecting…'));
-  if(p=='lobby')return card('',el('strong','','You’re in!'),el('p','','A prompt comes up, and you pick the person who fits it best. Your vote stays secret.'));
+  if(p=='lobby')return card('',el('strong','','You’re in!'),el('p','','A prompt comes up, and you pick the person who fits it best. You score a point if your pick gets the most votes.'));
   if(p=='ask'){const o=Object.entries(G.o).sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
-    return m.replaceChildren(el('div','',el('p','lead',LEAD),el('p','deed',G.q+'?')),el('div','picks',...o.map(([u,n])=>{const b=el('button','pick'+(u==my?' on':''),n+(u==uid?' (you)':''));b.setAttribute('aria-pressed',u==my);b.onclick=()=>vote(u);return b})),el('p','',mine?.err||(my?'Got it. Tap another name to change your mind.':'Tap a name. Nobody sees who you picked.')))}
-  if(p=='reveal'){const w=top(G.res),me=G.res.find(r=>r.u==uid),won=w.some(r=>r.u==uid);
-    return card(won?'me':'',el('p','','Most likely to '+G.q),el('strong','',!w.length?'Nobody voted':won?(w.length>1?'You tied for it!':'It’s you!'):both(w.map(r=>r.n))),w.length?el('p','',me?'You got '+plural(me.v,'vote')+'.':'With '+plural(w[0].v,'vote')+(w.length>1?' each.':'.')):null)}
-  const a=G.aw.find(r=>r.u==uid),best=!!a&&a.c==G.aw[0].c;
-  card(best?'me':'',el('strong','',best?'You won the most prompts!':a?'You won '+plural(a.c,'prompt'):'You got away with it'),el('p','',a?'Most likely to '+a.q+'.':'The room never picked you.'))}
+    return m.replaceChildren(bar,el('div','',el('p','lead',LEAD),el('p','deed',G.q+'?')),el('div','picks',...o.map(([u,n])=>{const b=el('button','pick'+(u==my?' on':''),n+(u==uid?' (you)':''));b.setAttribute('aria-pressed',u==my);b.onclick=()=>vote(u);return b})),el('p','',mine?.err||(my?'Got it. Tap another name to change your mind.':'Tap the name you think most people will pick.')))}
+  if(p=='reveal'){const w=top(G.res),me=G.res.find(r=>r.u==uid),won=w.some(r=>r.u==uid),hit=w.some(r=>r.u==my);
+    return card(hit?'me':'',el('strong','',!w.length?'Nobody voted':hit?'+1 point!':'No point this time'),w.length?el('p','',hit?'You voted with the majority.':my?'You weren’t with the majority on this one.':'You didn’t vote on this one.'):null,
+      w.length?el('p','',(won?w.length>1?'You tied for':'The room picked you as':both(w.map(r=>r.n))+(w.length>1?' tied for':' is'))+' most likely to '+G.q+'.'):null,me?el('p','','You got '+plural(me.v,'vote')+'.'):null)}
+  const a=G.aw.find(r=>r.u==uid),best=x&&x.r==1&&x.s;
+  card(best?'me':'',el('strong','',best?(tiedAt(x)?'You tied for the win!':'You won!'):x?'You finished '+placeOf(x):'Game over'),el('p','',plural(x?.s||0,'point')+' from '+plural(G.n,'prompt')+'.'),a?el('p','','The room says you’re most likely to '+a.q+'.'):null)}
 async function vote(u){const key=G.key,was=mine;mine={key,u};drawPlay();try{await fb.set(at('votes',key,uid),u)}catch{if(G.key==key){mine={...was,err:'That vote didn’t count. Voting may have closed.'};drawPlay()}}}
 
 /* big screen */
@@ -184,14 +197,19 @@ function drawScreen(){
     if(p=='lobby'){const q=el('div','q');q.append($('qr').firstElementChild?.cloneNode(true)||'');const n=Object.values(names());
       st.replaceChildren(el('div','lob',el('div','',el('p','deed','Who’s most likely to?'),el('p','say',n.length?both(n,16)+(n.length==1?' is in!':' are in!'):'Join in, then point the finger'),deck.ed?el('p','say',deck.ed+' edition'):null),el('div','side paper',el('h2','','Join on your phone'),q,el('div','r',room),el('p','',night.siteText()))))}
     else if(p=='ask')st.replaceChildren(el('div','ask',el('div','',el('p','lead',LEAD),el('p','deed'+(G.q.length>85?' huge':G.q.length>42?' long':''),G.q+'?')),Object.assign(el('p','say'),{id:'say'}),el('div','up')));
-    else if(p=='reveal'){const w=top(G.res),five=G.res.slice(0,5),more=G.res.length-5,who=el('div','who',!w.length?'Nobody voted!':w.length>2?'It’s a '+w.length+'-way tie!':w.length>1&&(w[0].n+w[1].n).length>22?'It’s a tie!':both(w.map(r=>r.n)));fit(who,6.5,56);
-      const rows=five.map((r,i)=>{const x=el('li',r.v==w[0].v?'top':'',el('span','n',r.n),el('div','t',el('i',''),el('span','',plural(r.v,'vote'))));x.style.setProperty('--w',r.v/w[0].v*78+'%');x.style.setProperty('--d',five.length-1-i);return x});
+    else if(p=='reveal'){const w=top(G.res),five=G.res.slice(0,5),more=G.res.length-5,who=el('div','who',w.length?headline(w.map(r=>r.n)):'Nobody voted!');fit(who,6.5,56);
+      const rows=five.map((r,i)=>{const x=el('li',r.v==w[0].v?'top':'',el('span','n',r.n),el('div','t',el('i',''),el('span','',plural(r.v,'vote'))));x.style.setProperty('--w',r.v/w[0].v*66+'%');x.style.setProperty('--d',five.length-1-i);return x});
       st.replaceChildren(el('div','rev',el('p','q','Most likely to '+G.q),el('div','head',...(w.length?[hand(COL[0]),who,hand(COL[1])]:[who])),
-        rows.length?el('div','graph',el('ol','',...rows),more>0?el('p','',plural(more,'other')+' got votes too'):null):null))}
-    else{const b=G.aw.filter(a=>a.c==G.aw[0].c),who=el('div','who',b.length?both(b.map(a=>a.n),2):'Nobody!');fit(who,9,88);
-      st.replaceChildren(el('div','end',el('p','lead','The room has spoken'),who,b.length?el('p','say','won '+b[0].c+' of '+plural(G.n,'prompt')+(b.length>1?' each':'')):null,el('div','aw',...G.aw.slice(0,5).map((a,i)=>{const x=el('div','',el('b','',a.n),el('span','','Most likely to '+a.q),el('i','',a.c+(a.c==1?' win':' wins')));x.style.setProperty('--i',i);return x}))))}}
+        el('div','two',rows.length?el('div','graph',el('h2','','Votes'),el('ol','',...rows),more>0?el('p','',plural(more,'other')+' got votes too'):null):null,board('Leaderboard'))))}
+    else{const b=champs(),who=el('div','who',b.length?headline(b.map(a=>a.n)):'Nobody scored!');fit(who,8,88);
+      const aw=G.aw.slice(0,5).map(a=>el('li','',el('b','',a.n),el('span','','Most likely to '+a.q)));
+      st.replaceChildren(el('div','rev end',el('p','q',b.length>1?'Our champions':'Our champion'),who,b.length?el('p','q',plural(b[0].s,'point')+(b.length>1?' each':'')+' after '+plural(G.n,'prompt')):null,
+        el('div','two',board('Final scores'),aw.length?el('div','graph aw',el('h2','','The room’s picks'),el('ol','',...aw)):null)))}}
   if(p=='ask'){const n=active(),v=voted(),up=st.querySelector('.up'),k=Math.min(n,14);if(up){while(up.children.length>k)up.lastChild.remove();while(up.children.length<k)up.append(hand(COL[up.children.length%5],true));
     const show=n?Math.round(v/n*k):0;[...up.children].forEach((h,i)=>h.classList.toggle('in',i<show));$('say').textContent=n&&v>=n?'Everyone has voted!':v+' of '+n+' have voted'}}}
+// top five on points. Says so when more people are level with fifth place
+function board(title){const a=G.sc,five=a.slice(0,5),level=a.length>5&&a[4].s?a.slice(5).filter(x=>x.s==a[4].s).length:0;
+  return el('div','graph board',el('h2','',title),el('ol','',...five.map(x=>el('li',x.r==1&&x.s?'top':'',el('b','',x.r),el('span','n',x.n),el('em','',x.g?'+'+x.g:''),el('span','p',plural(x.s,'point'))))),level?el('p','',plural(level,'more player')+' on '+plural(a[4].s,'point')):null)}
 // biggest size, in screen units, that keeps the longest line inside the given width
 function fit(e,max,width){const n=Math.max(...[...e.childNodes].map(x=>[...x.textContent].length));const z=Math.min(max,width/n/.68);e.style.fontSize='calc(var(--u)*'+z+')';return z}
 $('full').onclick=night.toggleFull;
@@ -213,7 +231,7 @@ let myName='';const here=()=>fb.set(at('players',uid),{name:myName,on:true}).cat
 function enter(r,as){room=r;role=as;show(as=='player'?'play':as);history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
   if(as!='player'){$('room').textContent=r;$('qr').innerHTML=night.qrSvg(r);
     stops.push(fb.onValue(at('players'),s=>{players=s.val()||{};draw()},fail),fb.onValue(at('deck'),s=>{let d=null;try{d=JSON.parse(s.val())}catch{}const first=!deckIn;deckIn=true;
-      if(d?.ed!=null){deck={ed:String(d.ed),rest:list(d.rest).map(String),hist:list(d.hist)};if(as=='caller'&&document.activeElement!=$('list'))$('list').value=deck.rest.join('\n')}
+      if(d?.ed!=null){deck={ed:String(d.ed),rest:list(d.rest).map(String),hist:list(d.hist),pts:d.pts||{}};if(as=='caller'&&document.activeElement!=$('list'))$('list').value=deck.rest.join('\n')}
       // every new room starts on the first edition in prompts.js, the family friendly one
       else if(first&&as=='caller'&&EDS.length)return edition(EDS[0]);draw()},fail))}
   else{let seen=false;stops.push(fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player')exit('The caller removed you from the game.',true)},300)},()=>{}))}
