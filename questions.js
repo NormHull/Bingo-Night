@@ -1,4 +1,4 @@
-// Christmas trivia, questions.js, v3.8 (last changed in v2.1)
+// Christmas trivia, questions.js, v3.9 (last changed in v3.9)
 //
 // Edit, add or remove questions here. Each line is:
 //   ["Question", "Right answer", "Wrong", "Wrong", "Wrong"],
@@ -8,6 +8,29 @@
 // Anyone can read this file on the web. To keep questions secret, type them
 // into "Your own questions" on the host screen instead.
 window.triviaQuestions = {
+  "The birth of Christ": [
+    // The verse after each question is where the answer is in the Bible.
+    ["In which town was Jesus born?", "Bethlehem", "Nazareth", "Jerusalem", "Jericho"], // Matthew 2:1
+    ["Which angel told Mary she would have a son?", "Gabriel", "Michael", "Raphael", "Uriel"], // Luke 1:26-31
+    ["In which town did Mary live when the angel visited her?", "Nazareth", "Bethlehem", "Jerusalem", "Capernaum"], // Luke 1:26-27
+    ["Which relative of Mary's was also expecting a baby?", "Elizabeth", "Martha", "Ruth", "Naomi"], // Luke 1:36
+    ["How did an angel tell Joseph not to be afraid to marry Mary?", "In a dream", "In a letter", "In a burning bush", "Through a prophet"], // Matthew 1:20
+    ["What does the name Emmanuel mean?", "God with us", "Prince of Peace", "Light of the world", "Son of David"], // Matthew 1:23
+    ["Which Roman ruler's decree sent Joseph and Mary to Bethlehem?", "Caesar Augustus", "Julius Caesar", "Nero", "Pontius Pilate"], // Luke 2:1-5
+    ["Joseph went to Bethlehem because he was descended from whom?", "David", "Moses", "Elijah", "Samuel"], // Luke 2:4
+    ["Where did Mary lay Jesus after he was born?", "In a manger", "In a basket", "In a cradle", "On a sheepskin"], // Luke 2:7
+    ["Why was Jesus laid in a manger?", "There was no room at the inn", "They were hiding from Herod", "The shepherds asked for it", "A storm was coming"], // Luke 2:7
+    ["What was baby Jesus wrapped in?", "Swaddling clothes", "A purple robe", "A lambskin", "A prayer shawl"], // Luke 2:7
+    ["Who first heard from an angel that Jesus had been born?", "Shepherds", "Wise men", "Innkeepers", "Fishermen"], // Luke 2:8-11
+    ["What did the angel tell the shepherds not to do?", "Be afraid", "Tell anyone", "Fall asleep", "Leave their sheep"], // Luke 2:10
+    ["How many wise men does the Bible say visited Jesus?", "It doesn't say", "Three", "Four", "Twelve"], // Matthew 2:1-12
+    ["Which of these was not a gift from the wise men?", "Silver", "Gold", "Frankincense", "Myrrh"], // Matthew 2:11
+    ["In Matthew's Gospel, where did the wise men find the young Jesus?", "In a house", "In the temple", "In a palace", "In a field"], // Matthew 2:11
+    ["Which king asked the wise men to report back on where Jesus was?", "Herod", "Solomon", "Saul", "Nebuchadnezzar"], // Matthew 2:7-8
+    ["To which country did Joseph, Mary and Jesus escape?", "Egypt", "Syria", "Persia", "Greece"], // Matthew 2:13-14
+    ["Which prophet foretold that a ruler would come from Bethlehem?", "Micah", "Jonah", "Daniel", "Hosea"], // Micah 5:2
+    ["Who held baby Jesus in the temple and praised God?", "Simeon", "Nicodemus", "Caiaphas", "Zacchaeus"] // Luke 2:25-28
+  ],
   "Movies and TV": [
     ["In Home Alone, which city is the McCallister family flying to for Christmas?", "Paris", "London", "Rome", "Miami"],
     ["In Home Alone 2, which city does Kevin end up in?", "New York", "Chicago", "Boston", "Los Angeles"],
