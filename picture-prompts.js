@@ -1,4 +1,4 @@
-// Picture Bingo, picture-prompts.js, v3.4 (last changed in v3.4)
+// Picture Bingo, picture-prompts.js, v3.8 (last changed in v3.4)
 //
 // Edit, add or remove things to photograph here. Keep them short, because they
 // have to fit in a small square on a phone. Each edition needs at least 25.

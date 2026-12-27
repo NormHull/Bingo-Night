@@ -1,4 +1,4 @@
-// Who's most likely to, prompts.js, v3.5 (last changed in v3.1)
+// Who's most likely to, prompts.js, v3.8 (last changed in v3.7)
 //
 // Edit, add or remove prompts here. Each one finishes the sentence
 // "Who's most likely to ...?", so write "burn the turkey", not a whole question.

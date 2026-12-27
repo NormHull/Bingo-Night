@@ -1,4 +1,4 @@
-// Game night, night.js, v3.4 (last changed in v3.4)
+// Game night, night.js, v3.8 (last changed in v3.4)
 // Shared by every page: the Firebase connection, the room, and moving everyone between games.
 // The room's current game is kept at nights/ROOM/now. Every page watches it and follows.
 

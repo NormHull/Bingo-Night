@@ -1,12 +1,13 @@
-# Game night: bingo, Christmas trivia and Who's most likely to
+# Game night: bingo, Christmas trivia, Who's most likely to and Picture Bingo
 
-Version 3.1 (last changed in v3.1)
+Version 3.8 (last changed in v3.8)
 
-Three live party games on one website. One person runs the game on a computer, everyone else plays on a phone, and a projector or TV shows the big screen. Players don't need an account. They join once, and their phones follow you from game to game.
+Four live party games on one website. One person runs the game on a computer, everyone else plays on a phone, and a projector or TV shows the big screen. Players don't need an account. They join once, and their phones follow you from game to game.
 
 - **Bingo night** is 75-ball bingo.
 - **Christmas trivia** is a timed quiz where faster right answers score more.
 - **Who's most likely to** has everyone secretly vote for the person who fits a prompt best.
+- **Picture Bingo** gives everyone a 5x5 sheet of things to photograph.
 
 Allow about 15 minutes, on a computer. You need a free GitHub account and a Google account.
 
@@ -19,6 +20,8 @@ Allow about 15 minutes, on a computer. You need a free GitHub account and a Goog
 | `night.js` | Shared code: the room, and moving everyone between games |
 | `likely.html` | Who's most likely to: caller screen, player phones and big screen |
 | `prompts.js` | The prompts for its three editions. Edit these if you like |
+| `picture.html` | Picture Bingo: caller screen, player phones and big screen |
+| `picture-prompts.js` | The things to photograph in its two editions. Edit these if you like |
 | `questions.js` | The trivia questions. Edit these if you like |
 | `firebase-config.js` | Your Firebase settings (you fill this in) |
 | `database.rules.json` | Security rules (you paste these into Firebase) |
@@ -50,7 +53,7 @@ This lets the game tell phones apart. Players never see a sign-in screen.
 
 ### Step 4. Publish the security rules
 
-These stop players from calling balls, changing scores, or seeing the PIN or trivia answers. The games won't run without them.
+These stop players from calling balls, changing scores, or seeing the PIN, the trivia answers or other people's photos. The games won't run without them.
 
 1. Go back to **Realtime Database** and open the **Rules** tab.
 2. Delete everything in the box.
@@ -76,7 +79,7 @@ These values are safe to publish. They identify your project, and the rules from
 
 1. On <https://github.com>, create a new repository, for example `bingo`. Make it **Public**, which free accounts need for Pages.
 2. On the new repository's page, choose **uploading an existing file**.
-3. Drag in all eleven files themselves, not the zip or the folder. `index.html` must be at the top level.
+3. Drag in all thirteen files themselves, not the zip or the folder. `index.html` must be at the top level.
 4. Click **Commit changes**.
 
 ### Step 7. Turn on Pages
@@ -98,7 +101,7 @@ These values are safe to publish. They identify your project, and the rules from
 Click **Switch game** in any game, then pick another one. Phones and the big screen show "Next up" for a moment and then move. Nobody has to join again.
 
 - Nothing moves until you pick, so you can open the menu and go back.
-- Your place is kept. If you leave bingo halfway and come back, the called balls and cards are still there. Trivia scores and votes are kept too.
+- Your place is kept. If you leave bingo halfway and come back, the called balls and cards are still there. Trivia scores, votes and photos are kept too.
 - A phone that is locked or offline catches up when it wakes.
 - Leaving trivia in the middle of a question lets its clock run out. Switch between questions if you can.
 
@@ -149,27 +152,57 @@ A right answer earns 500 to 1,000 points, and faster is better. Wrong answers ea
 
 **Caller**
 
-1. Pick an edition: **Family friendly**, **Adults only** or **Christmas**. The Christmas one is suitable for families. Every new room starts on Family friendly.
+1. Pick an edition: **Family friendly**, **Adults only** or **Christmas**. The Christmas one is suitable for families. Every new room starts on Family friendly. Picking Christmas turns the caller screen, the phones and the big screen red, green and gold.
 2. Look over the prompts under **Coming up**. They are asked from the top. Change, delete or reorder them, or type your own, one per line. You can do this during the game too.
 3. Click **Start the game**. You need at least two players.
-4. When the votes are in, click **Reveal the results**, then **Next prompt**. The space bar does the same.
-5. After the last prompt, or when you click **Finish and show the awards**, the big screen shows who won the most prompts.
+4. When the votes are in, click **Reveal the results**, then **Next prompt**. The space bar does the same. The big screen shows the winner a graph of the five people with the most votes, and the top five players on points.
+5. After the last prompt, or when you click **Finish and show the winner**, the big screen counts down third and second place, then reveals the champion with the final scores and what the room picked people for. Phones wait for the reveal, but your caller screen shows the winner straight away.
 
 Prompts you type are saved in your browser with the edition you typed them in, so adult ones never turn up in the family edition. To change the built-in ones for good, edit `prompts.js`. Anyone can read that file on your site.
 
 **Players**
 
-Tap the name that fits best. You can vote for yourself, and you can change your vote until the results come up. If people tie, they all win the prompt.
+Tap the name that fits best. You can vote for yourself, and you can change your vote until the results come up. Your phone always shows your points and your place.
+
+**Scoring**
+
+You score a point when the person you picked gets the most votes, even if that is less than half the room. If people tie for the most votes, a vote for any of them scores. Being picked earns nothing by itself. Players level on points share a place. Going to another game and back keeps the scores; **Play again** clears them.
 
 **Are votes secret?**
 
-Players and the big screen only get the totals. The caller's screen shows who has voted, but not who they picked. Someone technical with your PIN or your Firebase project could look the votes up until the next prompt starts.
+Players and the big screen only get the totals. The caller's screen shows who has voted, but not who they picked. Points do give a hint: anyone who scores must have picked the winner. Someone technical with your PIN or your Firebase project could look the votes up until the next prompt starts.
+
+## Part 7: Play Picture Bingo
+
+**Caller**
+
+1. Choose what wins: the **Full sheet** (all 25 photos), **One line** (across, down or diagonal) or **Four corners**. A full sheet takes much longer, so start with a line if time is short.
+2. Pick an edition: **Indoor party** or **Christmas party**.
+3. Look over the list. Each round picks 25 of them at random, and everyone gets the same 25 in a different order. Delete anything that won't work in your room, or add your own. It needs at least 25, and your changes are saved in your browser. To choose the 25 yourself, cut the list down to exactly those.
+4. Click **Start the round**. People can still join after that.
+5. When someone finishes, their sheet opens with the winning photos outlined. Click a photo to see it bigger. **Turn down** any that don't count, which reopens that square on their phone. If they're all good, click **Confirm**.
+6. Then start a **New round**, or **Keep playing** for second place.
+
+If two people finish close together, whoever's last photo reached Firebase first is checked first.
+
+**Big screen**
+
+It shows the six latest photos and the players closest to winning. When you confirm a winner, their sheet fills the screen. Photos appear there as soon as they arrive. To take one off, click **Hide** on your screen. A hidden photo still counts.
+
+**Players**
+
+Tap a square, then **Take the photo**. You can take it again or delete it until your sheet is finished. If the camera asks for permission, allow it. Keep the page open until the dots on a square turn into a tick.
+
+**Where the photos go**
+
+Phones shrink each photo before sending it, and the location saved inside it is left out. Only the caller, the big screen and the person who took it can load it from your database. You can also see the photos in your Firebase project. They're deleted when you start a new round, end the round or close the room, so remember to **close the room** at the end of the night. Tell people their photos may appear on the big screen.
 
 Do a trial run of any game with one phone before the real event.
 
 ## Good to know
 
 - Firebase's free plan allows 100 connections at once, so plan for fewer than 100 people, counting the caller and the big screen.
+- The free plan also includes 1 GB of storage and 10 GB of downloads a month. A Picture Bingo photo is at most about 0.1 MB and is usually downloaded twice, so 40 people filling whole sheets would use up to about 0.1 GB of storage and 0.3 GB of downloads.
 - Firebase limits how many new players can join from one network in a short time. A large group on the same Wi-Fi may need some phones on mobile data.
 - Use a PIN you don't use anywhere else. Anyone with access to your Firebase project can read it.
 - Anyone who finds your address can open their own room. They can't touch yours without its PIN.
@@ -181,11 +214,13 @@ Do a trial run of any game with one phone before the real event.
 | "Paste your Firebase settings" | Finish step 5 and upload `firebase-config.js` again |
 | "databaseURL is missing" | Step 5, item 5 |
 | "Anonymous sign-in is off" | Step 3 |
-| "Firebase refused…" | Step 4. Version 3.1 needs its own rules. Paste the whole file and click **Publish** |
+| "Firebase refused…" | Step 4. Version 3.4 needs its own rules. Paste the whole file and click **Publish** |
 | "Can't reach Firebase" | Check the connection, then check `databaseURL` for typos |
-| "Connecting…" never goes away | Check that all eleven files were uploaded, `night.js` included |
+| "Connecting…" never goes away | Check that all thirteen files were uploaded, `night.js` included |
 | "questions.js is missing or has a typing mistake" | Check your last edit for a missing quote mark or comma |
 | A 404 page on GitHub | Wait a few minutes, then check that `index.html` is at the top level |
+| A photo won't send | Check the phone's connection, then take it again |
+| The game reloads when the camera opens | The phone is short of memory. Close other apps and try again. Photos already sent are kept |
 | An old version after a change | Wait a few minutes, then reload the page |
 
 ## Updating to a new version
@@ -200,6 +235,13 @@ Each file's first lines give its version and the version it last changed in. The
 
 | Version | What changed | Files to replace |
 | --- | --- | --- |
+| 3.8 | Who's most likely to: festive colors for the Christmas edition, and a countdown to the champion on the big screen | `likely.html`. Replace the other pages too if you want their version numbers to match |
+| 3.7 | More Christmas prompts in Who's most likely to | `prompts.js`. Replace the other pages too if you want their version numbers to match |
+| 3.6 | Updated Christmas prompts in Who's most likely to | `prompts.js`. Replace the other pages too if you want their version numbers to match |
+| 3.5 | In Picture Bingo, everyone gets the same 25 things each round, in a different order | `picture.html`. Replace the other pages too if you want their version numbers to match |
+| 3.4 | Picture Bingo, with an indoor party edition and a Christmas party edition | Replace `index.html` and `night.js`, add `picture.html` and `picture-prompts.js`, and publish `database.rules.json` again in Firebase. Replace the other pages too if you want their version numbers to match |
+| 3.3 | In Who's most likely to, players score by voting with the majority, with a leaderboard on the big screen and each player's place on their phone | `likely.html`. Replace the other pages too if you want their version numbers to match |
+| 3.2 | The big screen shows a graph of the top five after each prompt in Who's most likely to | `likely.html`. Replace the other pages too if you want their version numbers to match |
 | 3.1 | Who's most likely to, with three editions | Replace `index.html` and `night.js`, add `likely.html` and `prompts.js`, and publish `database.rules.json` again in Firebase. Replace `bingo.html` and `trivia.html` too if you want their version numbers to match |
 | 3.0 | A landing page to pick the game, one room code for the whole night, and players and the big screen move with the caller | Replace `index.html` and `trivia.html`, add `bingo.html`, `night.js` and `screen.html`, and publish `database.rules.json` again in Firebase |
 | 2.3 | The bingo caller can no longer pick a ball. Every ball is drawn at random | `index.html`. Replace `trivia.html` too if you want its version number to match |
