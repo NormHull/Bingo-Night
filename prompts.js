@@ -1,4 +1,4 @@
-// Who's most likely to, prompts.js, v3.1 (new in v3.1)
+// Who's most likely to, prompts.js, v3.5 (last changed in v3.1)
 //
 // Edit, add or remove prompts here. Each one finishes the sentence
 // "Who's most likely to ...?", so write "burn the turkey", not a whole question.
@@ -120,7 +120,6 @@ window.likelyPrompts = {
     "eat all the chocolates out of the advent calendar on day one",
     "fall asleep right after Christmas dinner",
     "cry at a Christmas movie",
-    "get stuck in the chimney",
     "be on the naughty list",
     "bribe the elves to change the list",
     "knock over the Christmas tree",
@@ -138,7 +137,7 @@ window.likelyPrompts = {
     "have the best reaction to a terrible gift",
     "be a terrible liar about liking their gift",
     "go back for a fourth plate",
-    "steal the last roast potato",
+    "not adhere to the spending limit"
     "wear pajamas all day on Christmas",
     "wake everyone up at 5 a.m. on Christmas morning",
     "dress up as Santa",
@@ -154,7 +153,6 @@ window.likelyPrompts = {
     "make a snow angel in their best clothes",
     "get a job at the North Pole",
     "become the next Grinch",
-    "be home alone and defend the house",
     "start an argument over how to load the dishwasher after dinner",
     "drink all the hot chocolate",
     "peek inside their stocking on Christmas Eve",
