@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Picture Bingo, picture.html, v3.4 (last changed in v3.4) -->
+<!-- Picture Bingo, picture.html, v3.5 (last changed in v3.5) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Picture Bingo</title>
-<meta name="version" content="3.4">
+<meta name="version" content="3.5">
 <meta name="description" content="A bingo card of things to find. Photograph them on your phone before anyone else does.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;700&display=swap">
@@ -81,7 +81,7 @@ dialog>div{display:grid;gap:12px}dialog .shot{border-radius:10px;overflow:hidden
   <section class="paper" id="feedbox" hidden><h2>Latest photos</h2><p class="dim">Hiding a photo takes it off the big screen, and it still counts. Turning one down reopens the square.</p><div id="feed"></div></section>
   <section class="paper" id="setup"><h2>What wins?</h2><div id="wins" class="opts" role="radiogroup" aria-label="What wins"></div>
    <h2>Edition</h2><div id="eds" class="opts" role="radiogroup" aria-label="Edition"></div>
-   <h2>Things to photograph</h2><p class="dim">One per line. Every card is a random 25 from this list, so change or delete anything that won't work in your room, or add your own.</p>
+   <h2>Things to photograph</h2><p class="dim">One per line. Each round picks 25 at random, and everyone gets the same ones in a different order. Change or delete anything that won't work in your room, or add your own.</p>
    <textarea id="list" aria-label="Things to photograph" spellcheck="true"></textarea><div class="row"><button id="reset">Go back to the original list</button><span class="dim" id="linfo"></span></div></section>
   <button id="stop" hidden>End this round without a winner</button>
  </div>
@@ -90,7 +90,7 @@ dialog>div{display:grid;gap:12px}dialog .shot{border-radius:10px;overflow:hidden
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.4</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.5</p>
  </aside>
 </main>
 <main id="play" hidden></main>
@@ -105,6 +105,7 @@ dialog>div{display:grid;gap:12px}dialog .shot{border-radius:10px;overflow:hidden
 import * as night from './night.js';
 {
 const $=i=>document.getElementById(i),el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null).map(x=>x instanceof Node?x:String(x)));return e};
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=crypto.getRandomValues(new Uint32Array(1))[0]%i--;[a[i],a[j]]=[a[j],a[i]]}return a};
 const btn=(c,t,f)=>{const b=el('button',c,t);b.type='button';b.onclick=f;return b};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('picture.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('picture.'+k,JSON.stringify(v))}catch{}}};
 const plural=(n,w)=>n+' '+w+(n==1?'':'s'),list=x=>Array.isArray(x)?x:Object.values(x||{});
@@ -123,7 +124,7 @@ function norm(d){d=d||{};return{phase:['play','end'].includes(d.phase)?d.phase:'
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
 // two people with the same name become "Sam" and "Sam 2"
 function names(){const seen={},out={};for(const u of Object.keys(players).sort()){const n=nameOf(u),k=n.toLowerCase(),i=seen[k]=(seen[k]||0)+1;out[u]=i>1?n+' '+i:n}return out}
-// each card is worked out from the player and the round, so the phone, the caller and the big screen all agree on it
+// everyone gets the round's 25 things, each in their own order. Each card is worked out from the player and the round, so the phone, the caller and the big screen all agree on it
 const cardMemo=new Map();
 function card(u){const id=G.key+'/'+u;if(!cardMemo.has(id)){let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
   const rnd=()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},a=[...G.list];
@@ -162,7 +163,7 @@ $('reset').onclick=()=>{store.set('list.'+G.ed,null);shownEd=null;drawHost()};
 async function put(u){if(busyNow)return;busyNow=true;drawHost();try{await fb.update(at(),u);note('')}catch{fail()}finally{busyNow=false;draw()}}
 const wipe={pics:null,marks:null,verdicts:null},core=()=>({key:G.key,win:G.win,ed:G.ed,list:G.list});
 let view='',lastClaim='';
-function start(){const l=typed();if(l.length<25)return;view='';put({...wipe,game:{phase:'play',key:room+Date.now().toString(36),win:G.win,ed:G.ed,list:l}})}
+function start(){const l=typed();if(l.length<25)return;view='';put({...wipe,game:{phase:'play',key:room+Date.now().toString(36),win:G.win,ed:G.ed,list:mix(l).slice(0,25)}})}
 const fresh=()=>{view='';put({...wipe,game:{phase:'lobby',win:G.win,ed:G.ed}})};
 function confirm(){const c=claims()[0];if(!c||c.u!=$('next').dataset.u)return;view='';put({game:{...core(),phase:'end',won:[...G.won,{u:c.u,n:names()[c.u]}]}})}
 $('next').onclick=()=>{if(!synced||busyNow)return;G.phase=='lobby'?start():G.phase=='end'?fresh():confirm()};
