@@ -1,9 +1,9 @@
-// Game night, night.js, v3.1 (last changed in v3.1)
+// Game night, night.js, v3.4 (last changed in v3.4)
 // Shared by every page: the Firebase connection, the room, and moving everyone between games.
 // The room's current game is kept at nights/ROOM/now. Every page watches it and follows.
 
-export const GAMES={bingo:{name:'Bingo',page:'bingo.html'},trivia:{name:'Christmas trivia',page:'trivia.html'},likely:{name:'Who’s most likely to',page:'likely.html'}};
-const NODES={bingo:'rooms',trivia:'trivia',likely:'likely'},V='https://www.gstatic.com/firebasejs/13.5.1/firebase-',HOLD=2600;
+export const GAMES={bingo:{name:'Bingo',page:'bingo.html'},trivia:{name:'Christmas trivia',page:'trivia.html'},likely:{name:'Who’s most likely to',page:'likely.html'},picture:{name:'Picture Bingo',page:'picture.html'}};
+const NODES={bingo:'rooms',trivia:'trivia',likely:'likely',picture:'picture'},V='https://www.gstatic.com/firebasejs/13.5.1/firebase-',HOLD=2600;
 
 /* saved in this browser */
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -23,7 +23,7 @@ export function qrSvg(room){const q=qrcode(0,'M');q.addData(joinUrl(room));q.mak
 export let fb=null,uid='';
 export const wait=p=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error('slow')),12000))]);
 export const SLOW="Can't reach Firebase. Check your connection, and databaseURL in firebase-config.js.";
-export const RULES='Firebase refused that. Publish the version 3.1 database rules (README, step 4).';
+export const RULES='Firebase refused that. Publish the version 3.4 database rules (README, step 4).';
 export async function connect(){
   const cfg=window.firebaseConfig||{},blank=k=>!cfg[k]||/PASTE/.test(cfg[k]);
   if(blank('apiKey'))throw Error('Almost there: paste your Firebase settings into firebase-config.js (README, step 5).');
@@ -38,7 +38,7 @@ const putAll=u=>wait(fb.update(ref('/'),u));
 export async function createRoom(pin){
   for(let i=0;;i++){const r=newRoom();try{await putAll(every(r,'/pin',pin))}catch(x){if(i>2||x.message=='slow')throw x;continue}
     await claimRoom(r,pin);
-    await putAll({['rooms/'+r+'/game']:{round:r+Date.now().toString(36),pattern:'line'},['trivia/'+r+'/game']:{phase:'lobby'},['likely/'+r+'/game']:{phase:'lobby'},['nights/'+r+'/now']:{game:'menu'}});return r}}
+    await putAll({['rooms/'+r+'/game']:{round:r+Date.now().toString(36),pattern:'line'},['trivia/'+r+'/game']:{phase:'lobby'},['likely/'+r+'/game']:{phase:'lobby'},['picture/'+r+'/game']:{phase:'lobby'},['nights/'+r+'/now']:{game:'menu'}});return r}}
 export const claimRoom=(room,pin)=>putAll(every(room,'/callers/'+uid,pin));
 export const closeRoom=room=>putAll(every(room,'',null));
 export const isHost=async room=>(await wait(fb.get(ref('nights/'+room+'/callers/'+uid)))).exists();
@@ -57,7 +57,7 @@ let curtainEl=null;
 function curtain(game){curtainEl?.remove();curtainEl=null;if(!game)return;
   const d=curtainEl=document.createElement('div'),s=document.createElement('small'),b=document.createElement('strong');s.textContent='Next up';b.textContent=GAMES[game].name;d.append(s,b);d.className='curtain '+game;d.setAttribute('role','alert');document.body.append(d)}
 const css=document.createElement('style');css.textContent=`.curtain{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:.3em;padding:24px;text-align:center;color:#fff;font:400 clamp(40px,9vmin,130px)/1.05 "Bowlby One","Arial Black",sans-serif;background:#b5123f;animation:curtain .45s cubic-bezier(.2,.8,.2,1)}
-.curtain.trivia{background:#0e5140;font-family:"Lilita One","Arial Black",sans-serif}.curtain.likely{background:#3b1450;font-family:"Titan One","Arial Black",sans-serif}.curtain small{font:700 .4em/1.2 Rubik,system-ui,sans-serif;color:#ffd23f}.curtain strong{font-weight:400}
+.curtain.trivia{background:#0e5140;font-family:"Lilita One","Arial Black",sans-serif}.curtain.likely{background:#3b1450;font-family:"Titan One","Arial Black",sans-serif}.curtain.picture{background:#0f2a47;font-family:"Bagel Fat One","Arial Black",sans-serif}.curtain small{font:700 .4em/1.2 Rubik,system-ui,sans-serif;color:#ffd23f}.curtain strong{font-weight:400}
 @keyframes curtain{from{transform:translateY(100%)}}.fs header{display:none!important}@media(prefers-reduced-motion:reduce){.curtain{animation:none}}`;document.head.append(css);
 
 /* watch the room, and follow it when the caller picks another game. here is this page's game, or "menu" */
