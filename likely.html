@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Who's most likely to, likely.html, v3.8 (last changed in v3.8) -->
+<!-- Who's most likely to, likely.html, v3.12 (last changed in v3.12) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Who's most likely to</title>
-<meta name="version" content="3.8">
+<meta name="version" content="3.12">
 <meta name="description" content="A prompt comes up and everyone secretly votes for the person who fits it best.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Titan+One&display=swap">
@@ -102,7 +102,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.8</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.12</p>
  </aside>
 </main>
 <main id="play" hidden aria-live="polite"></main>
@@ -113,6 +113,8 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 <script src="prompts.js"></script>
 <script type="module">
 import * as night from './night.js';
+// sound is an extra: without sound.js the game still runs, silently
+const sound=await import('./sound.js').catch(()=>null);
 {
 const $=i=>document.getElementById(i),el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null).map(x=>x instanceof Node?x:String(x)));return e};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('likely.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('likely.'+k,JSON.stringify(v))}catch{}}};
@@ -220,7 +222,11 @@ function drawPlay(){
 async function vote(u){const key=G.key,was=mine;mine={key,u};drawPlay();try{await fb.set(at('votes',key,uid),u)}catch{if(G.key==key){mine={...was,err:'That vote didn’t count. Voting may have closed.'};drawPlay()}}}
 
 /* big screen */
+// sounds: a ta-da as the name lands. The champion's drumroll starts in finale(), in step with the countdown
+function cue(){const p=G.phase;if(!synced||!sound||!sound.moved(p+'~'+G.key,p=='lobby'))return;
+  if(p=='reveal'&&G.res.length)sound.play('result',calm?0:1.6);else if(p=='end'&&calm&&champs().length)sound.play('champion',0,true)}
 function drawScreen(){
+  cue();
   const p=G.phase,ids=Object.keys(players),s=JSON.stringify([p,G.key,p=='lobby'?[names(),deck.ed]:p=='ask'?0:{...G,ed:0},synced]),st=$('st');
   if(s!=sig){sig=s;introT.forEach(clearTimeout);introT=[];party=false;$('screen').classList.remove('won');if(p!='end')played='';
     if(p=='lobby'){const q=el('div','q');q.append($('qr').firstElementChild?.cloneNode(true)||'');const n=Object.values(names());
@@ -251,6 +257,7 @@ function finale(st){
   const step=(ms,c,...k)=>{introT.push(setTimeout(()=>{const n=el('div','x '+c,...k);stage.lastChild.replaceWith(n);const w=n.querySelector('strong');if(w)fit(w,7.5,84)},t));t+=ms};
   step(OPEN,'',el('strong','','The votes are in…'));
   for(const a of runners())step(PLACE,'',el('small','',a.length>1?'Tied for '+nth(a[0].r):a[0].r==3?'Third place':'Second place'),el('strong','',both(a.map(x=>x.n),2)),el('span','',plural(a[0].s,'point')+(a.length>1?' each':'')));
+  introT.push(setTimeout(()=>sound?.play('champion',ROLL/1000-2.7),t));
   step(ROLL,'last',el('strong','',b.length>1?'And the winners are…':'And the winner is…'));
   introT.push(setTimeout(crown,t));st.replaceChildren(stage)}
 /* snow for the Christmas edition, confetti for the champion */
@@ -292,6 +299,7 @@ function watchVotes(){if(G.key==vKey)return;vStop?.();vStop=null;vKey=G.key;vote
     :fb.onValue(at('votes',k),s=>{if(k==G.key){votes=s.val()||{};vReady=true;draw()}},fail)}
 let myName='';const here=()=>fb.set(at('players',uid),{name:myName,on:true}).catch(()=>note("The caller can't see you. Leave and join again."));
 function enter(r,as){room=r;role=as;show(as=='player'?'play':as);history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
+  if(as=='caller')sound?.hostControls();else if(as=='screen')sound?.start(night.framed(),'result');
   if(as!='player'){$('room').textContent=r;$('qr').innerHTML=night.qrSvg(r);
     stops.push(fb.onValue(at('players'),s=>{players=s.val()||{};draw()},fail),fb.onValue(at('deck'),s=>{let d=null;try{d=JSON.parse(s.val())}catch{}const first=!deckIn;deckIn=true;
       if(d?.ed!=null){deck={ed:String(d.ed),rest:list(d.rest).map(String),hist:list(d.hist),pts:d.pts||{}};if(as=='caller'&&document.activeElement!=$('list'))$('list').value=deck.rest.join('\n')}

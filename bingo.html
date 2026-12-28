@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Bingo night, bingo.html, v3.8 (last changed in v3.0; was index.html before) -->
+<!-- Bingo night, bingo.html, v3.12 (last changed in v3.12) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Bingo night</title>
-<meta name="version" content="3.8">
+<meta name="version" content="3.12">
 <meta name="description" content="Live 75-ball bingo: a caller board for the desktop and bingo cards for phones.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
@@ -81,7 +81,7 @@ aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
   <section class="paper"><h2>Check a card</h2><form id="vform"><input id="vcode" aria-label="Card code" placeholder="Card code" maxlength="8" autocomplete="off"><button>Check</button></form><p class="dim" id="vmsg">For anyone who shouts bingo and reads out their code.</p></section>
   <button id="swapGame">Switch game</button>
   <button id="close">Close this room</button>
-  <p class="ver">Version 3.8</p>
+  <p class="ver">Version 3.12</p>
  </aside>
 </main>
 
@@ -157,6 +157,8 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#auto2{wi
 <script src="firebase-config.js"></script>
 <script type="module">
 import * as night from "./night.js";
+// sound is an extra: without sound.js the game still runs, silently
+const sound=await import('./sound.js').catch(()=>null);
 {
 const $=i=>document.getElementById(i),L='BINGO',let_=n=>L[Math.floor((n-1)/15)];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -200,8 +202,10 @@ $('board').append(...[...L].map((l,r)=>{const d=el('div','br '+l);d.append(el('b
 function callBall(){
   if(!canCall()||S.called.length>74)return stopAuto();
   const left=Array.from({length:75},(_,i)=>i+1).filter(x=>!S.called.includes(x)),n=left[rnd(left.length)];
-  save({...S,called:[...S.called,n]});say(let_(n)+', '+n+'.');if(S.called.length>74)stopAuto()}
-function say(t){if(!voice)return;try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch{}}
+  save({...S,called:[...S.called,n]});say(let_(n)+', '+n+'.',450);if(S.called.length>74)stopAuto()}
+// after is how long the big screen's sound effect needs before the voice starts, in milliseconds
+let sayT=0;
+function say(t,after=0){clearTimeout(sayT);if(!voice)return;const go=()=>{if(voice)try{speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch{}};try{speechSynthesis.cancel()}catch{}after&&sound?.isOn()?sayT=setTimeout(go,after):go()}
 function stopAuto(){clearInterval(timer);timer=0;$('auto').textContent='Start auto-call';$('auto').setAttribute('aria-pressed',false)}
 function startAuto(){clearInterval(timer);timer=setInterval(()=>callBall(),$('every').value*1000);$('auto').textContent='Pause auto-call';$('auto').setAttribute('aria-pressed',true)}
 $('call').onclick=()=>{callBall();if(timer)startAuto()};
@@ -234,7 +238,7 @@ function drawCaller(){
   $('claims').replaceChildren(...[...claims.values()].filter(x=>!dismissed.has(x.code)&&!S.winners.some(w=>w.code==x.code)).map(x=>{
     const card=cardOf(x.code),b=best(card,has,S.pattern),d=el('section','paper claim'),g=el('div','chk'),r=el('div','row');
     g.append(...card.map((v,i)=>el('i',(!v||has.has(v)?'on':'')+(!b.away&&b.mask.includes(i)?' win':''),v||'★')));
-    if(!b.away){const y=el('button','go','Confirm winner');y.onclick=()=>{save({...S,winners:[...S.winners,{name:x.name,code:x.code,at:S.called.length}]});say('Bingo! '+x.name+' wins.')};r.append(y)}
+    if(!b.away){const y=el('button','go','Confirm winner');y.onclick=()=>{save({...S,winners:[...S.winners,{name:x.name,code:x.code,at:S.called.length}]});say('Bingo! '+x.name+' wins.',3300)};r.append(y)}
     const no=el('button','','Dismiss');no.onclick=()=>{dismissed.add(x.code);drawCaller()};r.append(no);
     d.append(el('strong','',x.name),el('span','',b.away?'Not a bingo: '+b.away+' to go':'Valid bingo on card '+x.code),g,r);return d}),
     ...(S.winners.length?[(()=>{const d=el('section','paper claim');d.append(el('h2','',S.winners.length>1?'Winners':'Winner'),...S.winners.map(w=>el('strong','',w.name)),el('span','dim','Keep calling for more winners, or start a new game.'));return d})()]:[]))}
@@ -297,7 +301,13 @@ function confetti(){
       x.save();x.translate(b.x,b.y);x.rotate(b.a);x.scale(1,.35+.65*Math.abs(Math.cos(b.p*2)));x.fillStyle=b.c;if(b.d){x.beginPath();x.arc(0,0,b.w*.5,0,7);x.fill()}else x.fillRect(-b.w/2,-b.h/2,b.w,b.h);x.restore()}
     confRun=requestAnimationFrame(step)};confRun=requestAnimationFrame(step)}
 const pinned=()=>role=='caller'||role=='screen';
+// sounds: a pop for a new ball and a cheer for a confirmed winner. Undo is silent
+let had={};
+function cue(){if(!synced||!sound)return;const now={round:S.round,balls:S.called.length,wins:S.winners.length},was=had;had=now;
+  if(!sound.moved(Object.values(now).join('~'),!now.balls)||now.round!=was.round)return;
+  if(now.wins>was.wins)sound.play('bingo');else if(now.balls>was.balls)sound.play('ball')}
 function drawScreen(){
+  cue();
   // the leaderboard runs one ball behind: it shows the standings before the current ball.
   // After ball 75 there is no next ball, so it catches up. Bingo claims are always checked live.
   const c=S.called,n=c.at(-1),has=new Set(c.length<75?c.slice(0,-1):c),live=new Set(c),old=$('sbig');
@@ -332,6 +342,7 @@ $('leave').onclick=()=>exit();
 $('swapGame').onclick=()=>{stopAuto();location.href='index.html?caller'};
 function enter(r,as){room=r;role=as;S=norm({});synced=false;show(as=='player'?'play':as);
   history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
+  if(as=='caller')sound?.hostControls();else if(as=='screen')sound?.start(night.framed(),'ball');
   if(as!='player'){$('room').textContent=$('scode').textContent=r;$('surl').textContent=night.siteText();$('qr').innerHTML=$('sqr').innerHTML=night.qrSvg(r);
     stops.push(fb.onValue(at('players'),s=>{peers=Object.values(s.val()||{}).filter(x=>x&&typeof x=='object');
       claimsIn();draw()},()=>note("Can't read the player list. Check the database rules (README, step 4).")))}

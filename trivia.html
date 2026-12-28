@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Christmas trivia, trivia.html, v3.11 (last changed in v3.11) -->
+<!-- Christmas trivia, trivia.html, v3.12 (last changed in v3.12) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Christmas trivia</title>
-<meta name="version" content="3.11">
+<meta name="version" content="3.12">
 <meta name="description" content="Live Christmas trivia: a host screen, a big screen for the room, and answers from everyone's phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
@@ -14,7 +14,6 @@ h1,h2,p{margin:0}h2{font:400 22px/1.15 var(--big)}
 button,input,select,textarea{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 14px}
 button{cursor:pointer;background:var(--deep);color:#fff;font-weight:500}button:disabled{opacity:.5;cursor:default}
 input,select,textarea{background:#fff;color:var(--ink);border:2px solid var(--line)}textarea{padding:10px 12px;resize:vertical}
-input[type=range]{padding:0;background:none;border:0;accent-color:var(--go)}
 input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--red);flex:none}
 .go{background:var(--go);color:var(--ink);font-weight:700}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}.paper :focus-visible{outline-color:var(--ink)}
@@ -69,10 +68,9 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
  <aside>
   <section class="paper"><h2>Get players in</h2><div id="room"></div><div id="qr" role="img" aria-label="QR code to join on a phone"></div><button id="copy">Copy join link</button></section>
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
-  <section class="paper"><h2>Big screen sound</h2><div class="row" style="flex-wrap:nowrap"><button id="hmute" style="flex:none">Sound on</button><input type="range" id="hvol" min="0" max="100" step="5" aria-label="Big screen volume" style="flex:1;accent-color:var(--red)"></div><p class="dim">Works when the big screen is open in this browser. On another computer, use the controls there.</p></section>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.11</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.12</p>
  </aside>
 </main>
 
@@ -116,17 +114,17 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 .pod .n{font-size:calc(var(--u)*2.6);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:calc(var(--u)*.8)}
 .gift{height:var(--h);background:linear-gradient(90deg,transparent 43%,var(--r) 43% 57%,transparent 57%),var(--c);border-radius:calc(var(--u)*.8) calc(var(--u)*.8) 0 0;position:relative;color:var(--t);display:grid;align-content:start;justify-items:center;padding-top:calc(var(--u)*4.6);gap:calc(var(--u)*.6)}.gift::before{content:"";position:absolute;left:-3%;right:-3%;top:0;height:calc(var(--u)*3.4);background:linear-gradient(90deg,transparent 43.5%,var(--r) 43.5% 56.5%,transparent 56.5%),var(--c);border-radius:calc(var(--u)*.6);box-shadow:0 calc(var(--u)*.4) 0 #0003}
 .gift span{background:var(--c);padding:0 calc(var(--u)*1.2);border-radius:calc(var(--u)*.6);z-index:1}.gift .k{font:400 calc(var(--u)*6)/1.1 var(--big)}.gift .p{font-size:calc(var(--u)*2.2);font-weight:700}
-#sound{position:fixed;left:14px;bottom:14px;z-index:5;display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:14px;background:var(--deep);opacity:0;pointer-events:none;transition:opacity .3s}#sound.wait,#sound.stir,#sound:has(:focus-visible),html:not(.fs) #sound.inlobby{opacity:1;pointer-events:auto}
-#sound input{width:130px}#sound.wait{padding:6px}#sound.wait input{display:none}
 @media(max-width:700px){#screen{--u:1.55vw}.res{grid-template-columns:minmax(0,1fr);align-content:center}}
 </style>
-<main id="screen" hidden><canvas id="snow"></canvas><svg id="shill" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#2f7260" d="M0 120c260-60 520-30 800 0s560 20 800-40v120H0z"/><path fill="#f4fbf8" d="M0 172c300-40 600-16 860-10s500 4 740-30v70H0z"/></svg><div id="st"></div><div id="sound" hidden><button id="smute">Sound on</button><input type="range" id="svol" min="0" max="100" step="5" aria-label="Volume"></div></main>
+<main id="screen" hidden><canvas id="snow"></canvas><svg id="shill" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#2f7260" d="M0 120c260-60 520-30 800 0s560 20 800-40v120H0z"/><path fill="#f4fbf8" d="M0 172c300-40 600-16 860-10s500 4 740-30v70H0z"/></svg><div id="st"></div></main>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="firebase-config.js"></script>
 <script src="questions.js"></script>
 <script type="module">
 import * as night from "./night.js";
+// sound is an extra: without sound.js the game still runs, silently
+const sound=await import('./sound.js').catch(()=>null);
 {
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('trivia.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('trivia.'+k,JSON.stringify(v))}catch{}}};
@@ -224,50 +222,6 @@ function drawPlay(){
 async function send(a){const key=G.key;if(mine?.key==key)return;mine={key,a};drawPlay();
   try{await fb.set(at('answers',key,uid),{a,t:fb.serverTimestamp()})}catch{if(G.key==key){mine={key:'',err:"That answer didn't count. Time may have run out."};drawPlay()}}}
 
-/* sounds, all made here so there are no audio files. c is the AudioContext, o where the sound goes, t when it starts */
-function tone(c,o,t,f,d,{type='sine',v=.3,a=.004,to=0,cut=0,det=0}={}){const n=c.createOscillator(),g=c.createGain();n.type=type;n.detune.value=det;n.frequency.setValueAtTime(f,t);if(to)n.frequency.exponentialRampToValueAtTime(to,t+d);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-  if(cut){const l=c.createBiquadFilter();l.type='lowpass';l.frequency.setValueAtTime(cut*.35,t);l.frequency.linearRampToValueAtTime(cut,t+.06);l.frequency.exponentialRampToValueAtTime(cut*.4,t+d);n.connect(l).connect(g)}else n.connect(g);
-  g.connect(o);n.start(t);n.stop(t+d+.05)}
-function hiss(c,o,t,d,f,v){const b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length)**3;
-  const n=c.createBufferSource(),h=c.createBiquadFilter(),g=c.createGain();n.buffer=b;h.type='highpass';h.frequency.value=f;g.gain.value=v;n.connect(h).connect(g).connect(o);n.start(t)}
-const bell=(c,o,t,f,v,d=1.6)=>{tone(c,o,t,f,d,{v});tone(c,o,t,f*2.76,d*.45,{v:v*.35});tone(c,o,t,f*5.4,d*.2,{v:v*.18})};
-const brass=(c,o,t,f,d,v)=>{for(const det of[-7,7])tone(c,o,t,f,d,{type:'sawtooth',v,a:.03,cut:3200,det})};
-const SOUNDS={
-  // left is the seconds to go, 5 to 1. It climbs and gets louder
-  tick(c,o,t,left){const f=left%2?1250:1000,v=.34+.05*(5-left);tone(c,o,t,f*(left==1?1.25:1),.09,{type:'triangle',v,a:.001});tone(c,o,t,f*2.6,.035,{v:v*.5,a:.001});hiss(c,o,t,.03,3000,.2)},
-  chime(c,o,t){[783.99,1046.5,1318.51,1567.98].forEach((f,i)=>bell(c,o,t+i*.09,f,.24+(i==3?.06:0),i==3?2:1.3));for(const i of[0,1,2])hiss(c,o,t+.27+i*.11,.14,6500,.1)},
-  // one note as each present rises, then the chord as the winner's name lands
-  fanfare(c,o,t){[[0,392],[.45,523.25],[.9,659.25],[1.35,783.99],[1.5,783.99],[1.65,783.99]].forEach(([s,f])=>{const d=s<1.3?.42:.16;brass(c,o,t+s,f,d,.12);brass(c,o,t+s,f/2,d,.07)});
-    const h=t+1.85;for(const f of[130.81,261.63,392,523.25,659.25,1046.5])brass(c,o,h,f,2.6,.085);
-    tone(c,o,h,110,.9,{to:55,v:.38});hiss(c,o,h,1.8,4500,.2);[1046.5,1318.51,1567.98,2093].forEach((f,i)=>bell(c,o,h+.25+i*.12,f,.13,1.8))}};
-
-/* only the big screen plays sound. The setting is shared by every tab of this browser, so the host screen can change it too */
-const snd={on:true,vol:70};
-const sndRead=()=>{try{const s=JSON.parse(localStorage.getItem('night.sound'))||{};snd.on=s.on!==false;snd.vol=Math.min(100,Math.max(0,+(s.vol??70)||0))}catch{}};sndRead();
-let ac=null,master=null,bus=null,heard='',ticked='',idle=0;
-const blocked=()=>ac&&ac.state!='running';
-function sndShow(){for(const p of['s','h']){const b=$(p+'mute'),wait=p=='s'&&snd.on&&blocked();b.textContent=wait?'Click for sound':snd.on?'Sound on':'Sound off';b.setAttribute('aria-pressed',snd.on);b.classList.toggle('go',!!wait);$(p+'vol').value=snd.vol}
-  $('sound').classList.toggle('wait',!!(snd.on&&blocked()));
-  if(master)master.gain.setTargetAtTime(snd.on?(snd.vol/70)**2*.72:0,ac.currentTime,.02)}
-const sndSave=()=>{try{localStorage.setItem('night.sound',JSON.stringify(snd))}catch{}sndShow()};
-function play(name,when=0,arg){if(!ac||blocked())return;if(name!='tick')hush();if(!bus){bus=ac.createGain();bus.connect(master)}SOUNDS[name](ac,bus,ac.currentTime+.02+when,arg)}
-function hush(){if(!bus)return;const b=bus;bus=null;b.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>b.disconnect(),500)}
-const sample=()=>{if(role=='screen'&&snd.on&&G.phase=='lobby')play('chime')};
-for(const p of['s','h']){$(p+'mute').onclick=()=>{if(p=='s'&&snd.on&&blocked())return;snd.on=!snd.on;sndSave();sample()};
-  $(p+'vol').oninput=e=>{snd.vol=+e.target.value;snd.on=true;sndSave()};$(p+'vol').onchange=sample}
-let sampleT=0;addEventListener('storage',e=>{if(e.key!='night.sound')return;sndRead();sndShow();clearTimeout(sampleT);sampleT=setTimeout(sample,250)});
-// the audio belongs to screen.html, which stays open between games, so one click lasts all night
-function soundOn(){try{const w=night.framed()?top:window;ac=w.nightAudio??=new w.AudioContext();const squash=ac.createDynamicsCompressor();master=ac.createGain();master.gain.value=0;squash.connect(ac.destination);master.connect(squash)}catch{ac=null;return}
-  $('sound').hidden=false;ac.addEventListener('statechange',sndShow);setTimeout(sndShow,400);
-  const wake=()=>{if(blocked())ac.resume().then(()=>{sndShow();sample()}).catch(()=>{})};addEventListener('click',wake,true);addEventListener('keydown',wake,true);
-  const stir=()=>{$('sound').classList.add('stir');clearTimeout(idle);idle=setTimeout(()=>$('sound').classList.remove('stir'),3000)};addEventListener('pointermove',stir);addEventListener('pointerdown',stir);
-  addEventListener('pagehide',()=>{ac.removeEventListener('statechange',sndShow);master.disconnect()})}
-// a sound plays when the game moves on, never for where it already was when this page opened
-function cue(){if(!synced)return;const p=G.phase,k=p+'~'+G.key;$('sound').classList.toggle('inlobby',p=='lobby');
-  if(k!=heard){const first=!heard;heard=k;if(!first){hush();if(p=='reveal')play('chime');else if(p=='end'&&G.win)play('fanfare')}}
-  if(p=='ask')for(let n=5;n;n--){const due=G.end-n*1000-now(),id=G.key+n;if(due<250&&due>-400&&ticked!=id){ticked=id;play('tick',Math.max(0,due)/1000,n);break}}}
-
 /* big screen */
 const SPOT=[[50,28],[42,40],[58,42],[50,52],[37,57],[63,58],[44,67],[56,69],[31,73],[69,74],[50,80],[39,84],[61,85],[26,90],[74,91],[50,94],[35,97],[65,97],[45,44],[55,58],[47,60],[42,76],[58,78],[30,83],[70,83],[44,91],[56,90],[50,68]];
 const COL=['#c81e3a','#ffcb47','#a6def2','#ffffff'];
@@ -281,6 +235,11 @@ function lobby(){
   const s=el('div','side paper'),q=el('div','q');q.append($('qr').firstElementChild?.cloneNode(true)||'');const names=ps.map(nameOf);
   s.append(el('h2','','Join on your phone'),q,el('div','r',room),el('p','',night.siteText()),el('p','',ps.length?names.slice(-8).join(', ')+(ps.length>8?' and '+(ps.length-8)+' more':'')+(ps.length==1?' is in!':' are in!'):'Every player hangs a bauble on the tree'));
   d.append(v,s);return d}
+// sounds: a tick for each of the last five seconds, a chime for the answer and a fanfare for the winner
+let ticked='';
+function cue(){const p=G.phase;if(!synced||!sound)return;
+  if(sound.moved(p+'~'+G.key,p=='lobby')){if(p=='reveal')sound.play('chime');else if(p=='end'&&G.win)sound.play('fanfare')}
+  if(p=='ask')for(let n=5;n;n--){const due=G.end-n*1000-now(),id=G.key+n;if(due<250&&due>-400&&ticked!=id){ticked=id;sound.play('tick',Math.max(0,due)/1000,n);break}}}
 function drawScreen(){
   cue();
   const p=G.phase,lead=p=='ask'&&now()<G.start,s=[p,G.key,lead,G.right,p=='lobby'?Object.keys(players).map(u=>u+nameOf(u)).join():'',p=='board'||p=='end'?JSON.stringify([scores,Object.keys(players).map(nameOf)]):'',synced].join('~');
@@ -335,10 +294,11 @@ function watchAnswers(){if(G.key==ansKey)return;ansStop?.();ansStop=null;ansKey=
 const here=()=>fb.set(at('players',uid),{name:me.name,on:true}).catch(()=>note("The host can't see you. Leave and join again."));
 function enter(r,as){room=r;role=as;G=norm();synced=false;sig='';show(as=='player'?'play':as);
   history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
+  if(as=='caller')sound?.hostControls();else if(as=='screen')sound?.start(night.framed(),'chime');
   if(as!='player'){$('room').textContent=r;$('qr').innerHTML=night.qrSvg(r);
     stops.push(fb.onValue(at('players'),s=>{players=s.val()||{};draw()},fail),fb.onValue(at('scores'),s=>{scores=s.val()||{};draw()},fail));
     if(as=='caller')stops.push(fb.onValue(at('deck'),s=>{try{deck=JSON.parse(s.val())}catch{deck=null}draw()},fail));
-    else{soundOn();if(!raf){last=performance.now();raf=requestAnimationFrame(snow)}}sndShow()}
+    else if(!raf){last=performance.now();raf=requestAnimationFrame(snow)}}
   else{let seen=false;
     stops.push(fb.onValue(at('scores',uid),s=>{my=s.val()||{};draw()},()=>{}),fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player'&&synced)exit('The host removed you from the game.',true)},300)},()=>{}))}
   draw();

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Picture Bingo, picture.html, v3.8 (last changed in v3.5) -->
+<!-- Picture Bingo, picture.html, v3.12 (last changed in v3.12) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Picture Bingo</title>
-<meta name="version" content="3.8">
+<meta name="version" content="3.12">
 <meta name="description" content="A bingo card of things to find. Photograph them on your phone before anyone else does.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;700&display=swap">
@@ -90,7 +90,7 @@ dialog>div{display:grid;gap:12px}dialog .shot{border-radius:10px;overflow:hidden
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.8</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.12</p>
  </aside>
 </main>
 <main id="play" hidden></main>
@@ -103,6 +103,8 @@ dialog>div{display:grid;gap:12px}dialog .shot{border-radius:10px;overflow:hidden
 <script src="picture-prompts.js"></script>
 <script type="module">
 import * as night from './night.js';
+// sound is an extra: without sound.js the game still runs, silently
+const sound=await import('./sound.js').catch(()=>null);
 {
 const $=i=>document.getElementById(i),el=(t,c,...k)=>{const e=document.createElement(t);if(c)e.className=c;e.append(...k.filter(x=>x!=null).map(x=>x instanceof Node?x:String(x)));return e};
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=crypto.getRandomValues(new Uint32Array(1))[0]%i--;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -245,9 +247,14 @@ function mineBack(){const k=G.key;for(let i=0;i<25;i++){if(!marks[uid]?.[i]){if(
 
 /* big screen */
 let seenPics=new Set(),scrKind='';
+// a camera click for new photos, at most one every 0.7 seconds. Photos from before this page opened are silent
+let clickKey='',newest=0,clicked=0;
+function photoSound(){const t=Math.max(0,...Object.values(marks).flatMap(m=>Object.values(m||{})).map(Number).filter(Boolean));
+  if(clickKey!=G.key){clickKey=G.key;newest=t}else if(t>newest){newest=t;if(G.phase=='play'&&Date.now()-clicked>700){clicked=Date.now();sound?.play('photo')}}}
 function drawScreen(){
   const p=G.phase,nm=names(),st=$('st');
   if(!synced)return;
+  if(sound?.moved([p,G.key,G.won.length].join('~'),p=='lobby')&&p=='end'&&G.won.length)sound.play('sheet');
   if(p=='lobby'){const s=JSON.stringify([nm,G.win,G.ed]);if(s==sig)return;sig=s;scrKind='lobby';seenPics=new Set();const q=el('div','q');q.append($('qr').firstElementChild?.cloneNode(true)||'');const n=Object.values(nm);
     return st.replaceChildren(el('div','lob',el('div','',el('p','deed','Picture Bingo'),el('p','say','Find it, snap it, fill your sheet.'),el('p','say',n.length?both(n)+(n.length==1?' is in!':' are in!'):'Scan the code to get a sheet.'),el('p','say',[G.ed&&G.ed+' edition',WINS[G.win].name+' wins.'].filter(Boolean).join('. '))),el('div','side paper',el('h2','','Join on your phone'),q,el('div','r',room),el('p','',night.siteText()))))}
   if(p=='end'){const w=G.won.at(-1)||{u:'',n:'Nobody'},s=JSON.stringify([G,marks[w.u],verdicts[w.u]]);if(s==sig)return;const quiet=scrKind=='end'+G.won.length;sig=s;scrKind='end'+G.won.length;const x=status(w.u),who=el('div','who',w.n);
@@ -277,9 +284,10 @@ $('leave').onclick=()=>exit();$('swapGame').onclick=()=>location.href='index.htm
 // marks and verdicts for this round: everyone's for the caller and big screen, only your own on a phone
 function watchRound(){if(G.key==wKey)return;wStops.forEach(f=>f());wStops=[];wKey=G.key;marks={};verdicts={};shot={};sending={};picMemo.clear();cardMemo.clear();shut();if(!wKey)return;
   const k=wKey,own=role=='player'?[uid]:[],on=(n,f)=>wStops.push(fb.onValue(at(n,k,...own),s=>{if(k!=G.key)return;const v=s.val()||{};f(own.length?{[uid]:v}:v);draw()},role=='player'?()=>{}:fail));
-  on('marks',v=>{marks=v;if(role=='player')mineBack()});on('verdicts',v=>verdicts=v)}
+  on('marks',v=>{marks=v;if(role=='player')mineBack();else if(role=='screen')photoSound()});on('verdicts',v=>verdicts=v)}
 let myName='';const here=()=>fb.set(at('players',uid),{name:myName,on:true}).catch(()=>note("The caller can't see you. Leave and join again."));
 function enter(r,as){room=r;role=as;show(as=='player'?'play':as);history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
+  if(as=='caller')sound?.hostControls();else if(as=='screen')sound?.start(night.framed(),'photo');
   if(as!='player'){$('room').textContent=r;$('qr').innerHTML=night.qrSvg(r);stops.push(fb.onValue(at('players'),s=>{players=s.val()||{};draw()},fail))}
   else{let seen=false;stops.push(fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player')exit('The caller removed you from the game.',true)},300)},()=>{}))}
   draw();const closed=()=>exit(as!='player'?'That room was closed.':'The caller closed the room.',true),denied=()=>exit(night.RULES,true);
