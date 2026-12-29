@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Whose Eyes?, eyes.html, v3.13 (new in v3.13) -->
+<!-- Whose Eyes?, eyes.html, v3.14 (last changed in v3.14) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Whose Eyes?</title>
-<meta name="version" content="3.13">
+<meta name="version" content="3.14">
 <meta name="description" content="A pair of eyes comes up on the big screen. The first person to tap the right name scores.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
@@ -36,10 +36,12 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 #plist{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}#plist li{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:4px 0}#plist .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#plist .off{opacity:.55}#plist button{min-height:34px;font-size:14px;padding:0 10px}
 @media(max-width:900px){#caller{grid-template-columns:minmax(0,1fr)}}
 /* the photo editor */
-dialog{border:0;border-radius:16px;padding:20px;width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}dialog::backdrop{background:#0a0d3acc}
+/* pinned to the top, so the photo never moves between one eye and the next */
+dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(1200px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}dialog::backdrop{background:#0a0d3acc}
 #edit form{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px;align-items:start}#edit .side{display:grid;gap:14px}#edit label{display:grid;gap:4px;font-weight:500}
-.hold{display:grid;justify-items:center;background:var(--ink);border-radius:10px;padding:10px}#pic{position:relative;touch-action:none;cursor:crosshair;line-height:0;user-select:none;overflow:hidden}#pic img{max-width:100%;max-height:min(64vh,600px);pointer-events:none}
-#box{position:absolute;outline:200vmax solid #0a0d3a99;border:3px solid var(--go);cursor:move}#box i{position:absolute;width:26px;height:26px;margin:-14px;border-radius:50%;background:var(--go);border:3px solid var(--ink)}#box i[data-c=nw]{left:0;top:0;cursor:nwse-resize}#box i[data-c=ne]{left:100%;top:0;cursor:nesw-resize}#box i[data-c=sw]{left:0;top:100%;cursor:nesw-resize}#box i[data-c=se]{left:100%;top:100%;cursor:nwse-resize}
+.hold{display:grid;justify-items:center;background:var(--ink);border-radius:10px;padding:10px}#pic{position:relative;touch-action:none;cursor:crosshair;line-height:0;user-select:none;overflow:hidden}#pic img{max-width:100%;max-height:min(78vh,820px);pointer-events:none}
+#dim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.oval{position:absolute;border:2px solid var(--go);border-radius:50%;cursor:move}.oval i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--go);border:2px solid var(--ink)}.oval i::after{content:"";position:absolute;inset:-5px}.oval i[data-c=nw]{left:14.6%;top:14.6%;cursor:nwse-resize}.oval i[data-c=ne]{left:85.4%;top:14.6%;cursor:nesw-resize}.oval i[data-c=sw]{left:14.6%;top:85.4%;cursor:nesw-resize}.oval i[data-c=se]{left:85.4%;top:85.4%;cursor:nwse-resize}#pic .oval:focus-visible{outline-color:#fff}
 #peek{display:block;width:100%;height:96px;object-fit:contain;background:var(--ink);border-radius:10px}
 @media(max-width:760px){#edit form{grid-template-columns:minmax(0,1fr)}#pic img{max-height:46vh}}
 /* phone */
@@ -58,12 +60,16 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(1000px,calc(100vw - 24
 .head{position:absolute;inset:0 0 auto;text-align:center;font:400 calc(var(--u)*4.6)/1.2 var(--big)}.foot{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;font-size:max(14px,calc(var(--u)*2.2));font-weight:700}
 .wait{position:absolute;left:50%;top:calc(var(--u)*24);width:calc(var(--u)*40);transform:translate(-50%,-50%);text-align:center}.wait b{display:block;font:400 calc(var(--u)*9)/1 var(--big);color:var(--go);margin-top:calc(var(--u)*3)}
 .frame{position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*24);translate:-50% -50%;width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0));overflow:hidden;border-radius:calc(var(--u)*1.4);box-shadow:0 0 0 calc(var(--u)*.9) #fff;background:var(--ink)}
-.frame img{position:absolute;left:0;top:0;display:block;max-width:none;width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));transform-origin:0 0;transform:translate(calc(var(--u)*var(--x0)),calc(var(--u)*var(--y0))) scale(var(--s0))}
-.frame.peep{animation:peep .4s cubic-bezier(.2,.8,.3,1)}@keyframes peep{from{height:0}}.frame.peep img{animation:peepin .4s cubic-bezier(.2,.8,.3,1)}@keyframes peepin{from{transform:translate(calc(var(--u)*var(--x0)),calc(var(--u)*(var(--y0) - var(--h0)/2))) scale(var(--s0))}}
+.frame img,.lens img{position:absolute;left:0;top:0;display:block;max-width:none;width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));transform-origin:0 0;transform:translate(calc(var(--u)*var(--x0)),calc(var(--u)*var(--y0))) scale(var(--s0))}
+/* the eyes: two ovals that open like eyelids */
+.lenses{position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*24);translate:-50% -50%;width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}
+.lens{position:absolute;left:calc(var(--u)*(var(--l) - .7));top:calc(var(--u)*(var(--t) - .7));width:calc(var(--u)*(var(--w) + 1.4));height:calc(var(--u)*(var(--h) + 1.4));border-radius:50%;background:#fff;animation:lid .4s cubic-bezier(.2,.8,.3,1)}@keyframes lid{from{clip-path:ellipse(50% 0 at 50% 50%)}to{clip-path:ellipse(50% 50% at 50% 50%)}}
+.lens div{position:absolute;inset:calc(var(--u)*.7);border-radius:50%;overflow:hidden;background:var(--ink)}
+.lenses.gone{opacity:0;animation:gone .4s .25s backwards}.gone .lens{animation:none}@keyframes gone{from{opacity:1}}
 /* the reveal: the frame opens from the eyes to the whole photo */
-.frame.open{left:calc(var(--u)*24);width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));animation:open 1.3s .3s cubic-bezier(.5,0,.2,1) backwards}@keyframes open{from{left:calc(var(--u)*46);width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}}
-.frame.open img{transform:none;animation:pull 1.3s .3s cubic-bezier(.5,0,.2,1) backwards}@keyframes pull{from{transform:translate(calc(var(--u)*var(--x0)),calc(var(--u)*var(--y0))) scale(var(--s0))}to{transform:translate(0px,0px) scale(1)}}
-.told{position:absolute;left:calc(var(--u)*51);right:0;top:0;bottom:0;display:grid;align-content:center;gap:calc(var(--u)*1.6);animation:rise .5s 1.5s cubic-bezier(.2,1.3,.5,1) backwards}@keyframes rise{from{transform:translateY(calc(var(--u)*4));opacity:0}}
+.frame.open{left:calc(var(--u)*24);width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));animation:open 1.3s .55s cubic-bezier(.5,0,.2,1) backwards,appear .3s backwards}@keyframes appear{from{opacity:0}}@keyframes open{from{left:calc(var(--u)*46);width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}}
+.frame.open img{transform:none;animation:pull 1.3s .55s cubic-bezier(.5,0,.2,1) backwards}@keyframes pull{from{transform:translate(calc(var(--u)*var(--x0)),calc(var(--u)*var(--y0))) scale(var(--s0))}to{transform:translate(0px,0px) scale(1)}}
+.told{position:absolute;left:calc(var(--u)*51);right:0;top:0;bottom:0;display:grid;align-content:center;gap:calc(var(--u)*1.6);animation:rise .5s 1.75s cubic-bezier(.2,1.3,.5,1) backwards}@keyframes rise{from{transform:translateY(calc(var(--u)*4));opacity:0}}
 .told .lab{font-size:calc(var(--u)*2.4);font-weight:700}.told .who{font:400 calc(var(--u)*var(--f))/1.05 var(--big);color:var(--go);white-space:nowrap}.told .first{font-size:calc(var(--u)*2.5);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .board{list-style:none;margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*1.8);background:#fff;color:var(--ink);border-radius:calc(var(--u)*1.4);display:grid}.board li{display:grid;grid-template-columns:calc(var(--u)*3.4) minmax(0,1fr) auto;gap:var(--u);align-items:center;height:calc(var(--u)*3.9);font-size:calc(var(--u)*2.1);font-weight:500;border-top:1px solid var(--line)}.board li:first-child{border:0}.board b{font-weight:700}.board .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .hit{font-weight:700}.board .hit .p::before{content:"+1";background:var(--go);border-radius:99px;padding:.1em .5em;margin-right:.6em}
 .fin{height:100%;display:grid;align-content:center;justify-items:center;gap:calc(var(--u)*1.6);text-align:center}.fin .pair{width:calc(var(--u)*24)}.fin h2{font-size:calc(var(--u)*2.8)}.fin .who{font:400 calc(var(--u)*var(--f))/1.05 var(--big);color:var(--go);white-space:nowrap;animation:slam .6s .5s cubic-bezier(.2,1.5,.5,1) backwards}@keyframes slam{from{transform:scale(3);opacity:0}}.fin .board{width:calc(var(--u)*46);text-align:left}
@@ -90,14 +96,14 @@ dialog{border:0;border-radius:16px;padding:20px;width:min(1000px,calc(100vw - 24
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.13</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.14</p>
  </aside>
 </main>
 <dialog id="edit" aria-labelledby="etitle"><form method="dialog">
- <div class="hold"><div id="pic" tabindex="0" role="group" aria-label="Photo. Drag a box over the eyes. Arrow keys move the box, and Shift with arrow keys resizes it."><img id="eimg" alt=""><div id="box" hidden><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div></div></div>
- <div class="side"><h2 id="etitle">Drag a box over the eyes</h2><canvas id="peek" role="img" aria-label="What the big screen will show"></canvas><p class="dim">This is what the big screen will show.</p>
+ <div class="hold"><div id="pic" tabindex="0" role="group" aria-label="Photo. Draw an oval around each eye, or press Enter to add one."><img id="eimg" alt="" draggable="false"><svg id="dim" aria-hidden="true"><mask id="dimm"><rect width="100%" height="100%" fill="#fff"/><ellipse fill="#000"/><ellipse fill="#000"/></mask><rect width="100%" height="100%" fill="#0a0d3a" fill-opacity=".55" mask="url(#dimm)"/></svg></div></div>
+ <div class="side"><h2 id="etitle"></h2><p id="ehint"></p><canvas id="peek" role="img" aria-label="What the big screen will show"></canvas><p class="dim">This is what the big screen will show.</p>
   <label>Whose eyes are they?<input id="ename" maxlength="18" autocomplete="off" list="who"></label><datalist id="who"></datalist><p class="err" id="eerr" role="alert"></p>
-  <button class="go" id="esave">Save</button><button type="button" id="edel">Delete this photo</button><button type="button" id="ecancel">Close without saving</button></div>
+  <button class="go" id="esave">Save</button><button type="button" id="eclear">Start the ovals again</button><button type="button" id="edel">Delete this photo</button><button type="button" id="ecancel">Close without saving</button></div>
 </form></dialog>
 <main id="play" hidden aria-live="polite"></main>
 <main id="screen" hidden><div id="st"></div></main>
@@ -118,11 +124,12 @@ const IRIS=['#3a47f0','#1d9a5b','#8a4b1f','#e0246e','#0e93b8','#7a3fc0'];
 function pair(i=0,c=''){const t=document.createElement('template');if(c=='shut'){t.innerHTML='<svg class="pair" viewBox="0 0 120 64" aria-hidden="true"><path d="M5 28q26 26 52 0M63 28q26 26 52 0M12 38l-6 8M31 42v10M50 38l6 8M70 38l-6 8M89 42v10M108 38l6 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';return t.content.firstElementChild}t.innerHTML=`<svg class="pair ${c}" viewBox="0 0 120 64" aria-hidden="true" style="--b:${-(i*1.37%5)}s"><g class="lids"><g fill="#fff"><ellipse cx="31" cy="32" rx="28" ry="30"/><ellipse cx="89" cy="32" rx="28" ry="30"/></g><g class="pup"><g fill="${IRIS[i%6]}"><circle cx="31" cy="33" r="15"/><circle cx="89" cy="33" r="15"/></g><g fill="#10133f"><circle cx="31" cy="33" r="8"/><circle cx="89" cy="33" r="8"/></g><g fill="#fff"><circle cx="36" cy="27" r="4"/><circle cx="94" cy="27" r="4"/></g></g></g></svg>`;return t.content.firstElementChild}
 
 /* the photos. They live in this browser's own database (IndexedDB) and nothing here ever sends them anywhere.
-   A photo is {id, name, box, blob, eye, w, h, seen}. box is in fractions of the photo, eye is a small picture of what is inside it */
+   A photo is {id, name, ovals, blob, eye, w, h, seen}. ovals are in fractions of the photo, eye is a small picture of what is inside them.
+   Photos added in version 3.13 have a box instead, and need their ovals before they can be played */
 let dbp=null;const db=()=>dbp??=new Promise((y,n)=>{const r=indexedDB.open('whose-eyes',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>y(r.result);r.onerror=()=>{dbp=null;n(r.error)}});
 const tx=async(mode,f)=>{const d=await db();return new Promise((y,n)=>{const t=d.transaction('photos',mode),r=f(t.objectStore('photos'));t.oncomplete=()=>y(r.result);t.onerror=t.onabort=()=>n(t.error)})};
 const pics={all:()=>tx('readonly',s=>s.getAll()),get:id=>tx('readonly',s=>s.get(id)),put:p=>tx('readwrite',s=>s.put(p)),del:id=>tx('readwrite',s=>s.delete(id)),clear:()=>tx('readwrite',s=>s.clear())};
-const okPic=p=>!!(p.name&&p.box);
+const okPic=p=>!!(p.name&&p.ovals?.length==2);
 const urls=new Map(),urlOf=(k,b)=>{if(!urls.has(k))urls.set(k,URL.createObjectURL(b));return urls.get(k)},drop=k=>{if(urls.has(k)){URL.revokeObjectURL(urls.get(k));urls.delete(k)}};
 const toBlob=c=>new Promise((y,n)=>c.toBlob(b=>b?y(b):n(Error('blob')),'image/jpeg',.9));
 
@@ -148,7 +155,7 @@ let adding=false;
 async function addFiles(fs){fs=[...fs];if(!fs.length||adding)return;adding=true;$('serr').textContent='';$('sinfo').textContent='Adding '+plural(fs.length,'photo')+'…';const bad=[],added=[];let full=false;
   navigator.storage?.persist?.().catch(()=>{});
   for(const[i,f]of fs.entries()){let s;try{s=await shrink(f)}catch{bad.push(f.name);continue}
-    const p={id:crypto.randomUUID(),name:guess(f),box:null,eye:null,seen:0,at:Date.now()+i/1000,...s};try{await pics.put(p);added.push(p.id)}catch{full=true;break}}
+    const p={id:crypto.randomUUID(),name:guess(f),ovals:null,eye:null,seen:0,at:Date.now()+i/1000,...s};try{await pics.put(p);added.push(p.id)}catch{full=true;break}}
   adding=false;await load();
   $('serr').textContent=[full?"This browser is out of space for photos, so some weren't added.":'',bad.length?"Couldn't open "+both(bad)+'. '+(bad.some(n=>/\.hei[cf]$/i.test(n))?'HEIC photos from an iPhone need saving as JPG first.':'Try a JPG or PNG.'):''].filter(Boolean).join(' ');
   if(added.length)edit(added[0])}
@@ -157,28 +164,49 @@ for(const t of['dragover','dragleave','drop'])$('add').addEventListener(t,e=>{e.
 const optionsFor=l=>{const m=new Map();for(const p of l){const k=p.name.toLowerCase();if(!m.has(k))m.set(k,p.name)}return[...m.values()].sort((a,b)=>a.localeCompare(b))};
 function drawSet(){const ok=photos.filter(okPic),n=optionsFor(ok).length,todo=photos.length-ok.length;
   $('sinfo').textContent=photos.length?plural(ok.length,'pair')+' of eyes ready'+(todo?', '+todo+' still to finish':'')+'. '+(n<2?'You need at least two different people.':'Every phone will show all '+n+' names.'):'';
-  $('set').replaceChildren(...photos.map(p=>{const i=el('img');i.alt='';i.src=p.eye?urlOf(p.id+'e',p.eye):urlOf(p.id,p.blob);const b=el('button','shot'+(okPic(p)?'':' todo'),i,el('span','',okPic(p)?p.name:!p.box?'Mark the eyes':'Add a name'));b.type='button';b.setAttribute('aria-label',(okPic(p)?'Edit '+p.name:'Finish this photo'));b.onclick=()=>edit(p.id);return b}));$('wipe').hidden=!photos.length}
+  $('set').replaceChildren(...photos.map(p=>{const i=el('img');i.alt='';i.src=p.eye?urlOf(p.id+'e',p.eye):urlOf(p.id,p.blob);const b=el('button','shot'+(okPic(p)?'':' todo'),i,el('span','',okPic(p)?p.name:p.ovals?'Add a name':p.box?p.name+': add ovals':'Mark the eyes'));b.type='button';b.setAttribute('aria-label',(okPic(p)?'Edit '+p.name:'Finish this photo'));b.onclick=()=>edit(p.id);return b}));$('wipe').hidden=!photos.length}
 
 /* host: the photo editor */
-let ed=null,box=null,drag=null;
-function edit(id){const p=photos.find(x=>x.id==id);if(!p)return;ed=p;box=p.box?{...p.box}:null;drag=null;$('eimg').src=urlOf(p.id,p.blob);$('eimg').onload=drawBox;$('ename').value=p.name;$('eerr').textContent='';
+let ed=null,ovals=[],drag=null;
+// photos marked with a box in version 3.13 open with two ovals inside it, ready to adjust
+const fromBox=b=>b?[.05,.55].map(k=>({x:b.x+b.w*k,y:b.y+b.h*.2,w:b.w*.4,h:b.h*.6})):[];
+function edit(id){const p=photos.find(x=>x.id==id);if(!p)return;ed=p;ovals=(p.ovals||fromBox(p.box)).map(o=>({...o}));drag=null;$('eimg').src=urlOf(p.id,p.blob);$('eimg').onload=drawOvals;$('ename').value=p.name;$('eerr').textContent='';
   const left=photos.filter(x=>!okPic(x)&&x!=p).length;$('esave').textContent=left?'Save and do the next one':'Save';
-  $('who').replaceChildren(...Object.values(names()).map(n=>{const o=el('option');o.value=n;return o}));drawBox();if(!$('edit').open)$('edit').showModal();$('pic').focus()}
-const paint=(c,max)=>{const p=ed,W=box.w*p.w,H=box.h*p.h,k=Math.min(1,max/W);c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));c.getContext('2d').drawImage($('eimg'),box.x*p.w,box.y*p.h,W,H,0,0,c.width,c.height)};
-function drawBox(){$('box').hidden=!box;if(!box){$('peek').width=$('peek').width;return}for(const[k,v]of[['left',box.x],['top',box.y],['width',box.w],['height',box.h]])$('box').style[k]=v*100+'%';if($('eimg').complete)paint($('peek'),540)}
+  $('who').replaceChildren(...Object.values(names()).map(n=>{const o=el('option');o.value=n;return o}));drawOvals();if(!$('edit').open)$('edit').showModal();$('pic').focus()}
+const around=os=>{const x=Math.min(...os.map(o=>o.x)),y=Math.min(...os.map(o=>o.y));return{x,y,w:Math.max(...os.map(o=>o.x+o.w))-x,h:Math.max(...os.map(o=>o.y+o.h))-y}};
+// a small picture of just what is inside the ovals
+function paint(c,max){const p=ed,b=around(ovals),W=b.w*p.w,H=b.h*p.h,k=Math.min(1,max/W),x=c.getContext('2d');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));x.fillStyle='#10133f';x.fillRect(0,0,c.width,c.height);
+  x.beginPath();for(const o of ovals){const rx=o.w*p.w*k/2,ry=o.h*p.h*k/2,cx=(o.x-b.x)*p.w*k+rx,cy=(o.y-b.y)*p.h*k+ry;x.moveTo(cx+rx,cy);x.ellipse(cx,cy,rx,ry,0,0,7)}x.clip();x.drawImage($('eimg'),b.x*p.w,b.y*p.h,W,H,0,0,c.width,c.height)}
+function drawOvals(){
+  while($('pic').querySelectorAll('.oval').length>ovals.length)$('pic').lastElementChild.remove();
+  while($('pic').querySelectorAll('.oval').length<ovals.length){const d=el('div','oval',...['nw','ne','sw','se'].map(c=>{const i=el('i');i.dataset.c=c;return i}));d.tabIndex=0;d.setAttribute('role','group');$('pic').append(d)}
+  $('pic').querySelectorAll('.oval').forEach((d,i)=>{const o=ovals[i];d.setAttribute('aria-label','Oval '+(i+1)+'. Arrow keys move it, Shift with arrow keys resizes it, Delete removes it.');for(const[k,v]of[['left',o.x],['top',o.y],['width',o.w],['height',o.h]])d.style[k]=v*100+'%'});
+  document.querySelectorAll('#dimm ellipse').forEach((e,i)=>{const o=ovals[i]||{x:0,y:0,w:0,h:0};for(const[k,v]of[['cx',o.x+o.w/2],['cy',o.y+o.h/2],['rx',o.w/2],['ry',o.h/2]])e.setAttribute(k,v*100+'%')});
+  $('etitle').textContent=['Draw an oval around one eye','Now the other eye','Check both eyes'][ovals.length];$('ehint').textContent=['Drag across the eye, from one corner to the opposite one.','Drag across it, or click its middle to get an oval the same size.','Drag an oval to move it, or its dots to resize it.'][ovals.length];$('eclear').disabled=!ovals.length;
+  if(!ovals.length){$('peek').width=$('peek').width;return}if($('eimg').complete&&$('eimg').naturalWidth)paint($('peek'),540)}
 const spot=e=>{const r=$('pic').getBoundingClientRect();return{x:clamp((e.clientX-r.left)/r.width,0,1),y:clamp((e.clientY-r.top)/r.height,0,1)}};
-$('pic').onpointerdown=e=>{if(e.button)return;const s=spot(e),c=e.target.dataset?.c;$('pic').setPointerCapture(e.pointerId);
-  drag=c?{x:c.includes('w')?box.x+box.w:box.x,y:c.includes('n')?box.y+box.h:box.y,old:box}:e.target==$('box')?{move:s,old:box}:{x:s.x,y:s.y,old:box}};
-$('pic').onpointermove=e=>{if(!drag)return;const s=spot(e);box=drag.move?{...drag.old,x:clamp(drag.old.x+s.x-drag.move.x,0,1-drag.old.w),y:clamp(drag.old.y+s.y-drag.move.y,0,1-drag.old.h)}:{x:Math.min(s.x,drag.x),y:Math.min(s.y,drag.y),w:Math.abs(s.x-drag.x),h:Math.abs(s.y-drag.y)};
-  if(box.w&&box.h)drawBox()};
-// a tap or a tiny slip is not a box
-const small=b=>!b||b.w*ed.w<16||b.h*ed.h<8;
-$('pic').onpointerup=$('pic').onpointercancel=()=>{if(!drag)return;if(small(box))box=drag.old;else $('eerr').textContent='';drag=null;drawBox()};
-$('pic').onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();if(!box)box={x:.25,y:.3,w:.5,h:.14};
-  else if(e.shiftKey)box={...box,w:clamp(box.w+d[0]*.01,.03,1-box.x),h:clamp(box.h+d[1]*.01,.02,1-box.y)};else box={...box,x:clamp(box.x+d[0]*.01,0,1-box.w),y:clamp(box.y+d[1]*.01,0,1-box.h)};drawBox()};
+$('pic').onpointerdown=e=>{if(e.button||drag)return;const s=spot(e),d=e.target.closest('.oval'),c=e.target.dataset?.c;let i=d?[...$('pic').querySelectorAll('.oval')].indexOf(d):-1;
+  if(i<0){if(ovals.length>1)return;i=ovals.length}$('pic').setPointerCapture(e.pointerId);const o=ovals[i];
+  drag={i,s,old:o,how:!o?'new':c||'move'}};
+$('pic').onpointermove=e=>{if(!drag)return;const p=spot(e),{s,old:o,how}=drag,dx=p.x-s.x,dy=p.y-s.y;let n;
+  if(how=='new')n={x:Math.min(s.x,p.x),y:Math.min(s.y,p.y),w:Math.abs(dx),h:Math.abs(dy)};
+  else if(how=='move')n={...o,x:clamp(o.x+dx,0,1-o.w),y:clamp(o.y+dy,0,1-o.h)};
+  else{const W=how.includes('w'),N=how.includes('n'),x0=W?o.x+o.w:o.x,y0=N?o.y+o.h:o.y,x1=clamp((W?o.x:o.x+o.w)+dx,0,1),y1=clamp((N?o.y:o.y+o.h)+dy,0,1);n={x:Math.min(x0,x1),y:Math.min(y0,y1),w:Math.abs(x1-x0),h:Math.abs(y1-y0)}}
+  if(n.w&&n.h){ovals[drag.i]=n;drawOvals()}};
+// a tap or a tiny slip is not an oval
+const small=b=>!b||b.w*ed.w<8||b.h*ed.h<5;
+$('pic').onpointerup=$('pic').onpointercancel=()=>{if(!drag)return;const{i,s,old}=drag;drag=null;
+  if(small(ovals[i])){if(old)ovals[i]=old;else{ovals.length=i;const f=ovals[0];if(f)ovals.push({w:f.w,h:f.h,x:clamp(s.x-f.w/2,0,1-f.w),y:clamp(s.y-f.h/2,0,1-f.h)})}}
+  $('eerr').textContent='';drawOvals()};
+$('pic').onkeydown=e=>{const i=[...$('pic').querySelectorAll('.oval')].indexOf(e.target),o=ovals[i];
+  if(!o){if(e.key=='Enter'&&ovals.length<2){e.preventDefault();const f=ovals[0];ovals.push(f?{...f,x:clamp(f.x+f.w*1.6,0,1-f.w)}:{x:.3,y:.36,w:.15,h:.07});drawOvals();$('pic').lastElementChild.focus()}return}
+  if(e.key=='Delete'||e.key=='Backspace'){e.preventDefault();ovals.splice(i,1);drawOvals();$('pic').focus();return}
+  const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();const[x,y]=d.map(v=>v*.005);
+  ovals[i]=e.shiftKey?{...o,w:clamp(o.w+x,.01,1-o.x),h:clamp(o.h+y,.01,1-o.y)}:{...o,x:clamp(o.x+x,0,1-o.w),y:clamp(o.y+y,0,1-o.h)};drawOvals()};
+$('eclear').onclick=()=>{ovals=[];drawOvals()};
 $('edit').firstElementChild.onsubmit=async e=>{e.preventDefault();const n=$('ename').value.trim().replace(/\s+/g,' ').slice(0,18);
-  if(small(box)){$('eerr').textContent='Drag a box over the eyes on the photo first.';return}if(!n){$('eerr').textContent='Type whose eyes they are.';$('ename').focus();return}
-  const c=el('canvas');paint(c,480);const p={...ed,name:n,box,eye:await toBlob(c)};try{await pics.put(p)}catch{$('eerr').textContent="That couldn't be saved. This browser may be out of space.";return}
+  if(ovals.length<2){$('eerr').textContent=ovals.length?'Draw an oval around the other eye too.':'Draw an oval around each eye on the photo first.';return}if(!n){$('eerr').textContent='Type whose eyes they are.';$('ename').focus();return}
+  const c=el('canvas');paint(c,480);const p={...ed,name:n,box:null,ovals:ovals.map(o=>({...o})),eye:await toBlob(c)};try{await pics.put(p)}catch{$('eerr').textContent="That couldn't be saved. This browser may be out of space.";return}
   drop(p.id+'e');await load();const next=photos.find(x=>!okPic(x));next?edit(next.id):$('edit').close()};
 $('edel').onclick=async()=>{const id=ed.id;await pics.del(id).catch(()=>{});$('edit').close();drop(id);drop(id+'e');load()};
 $('ecancel').onclick=()=>$('edit').close();
@@ -227,7 +255,7 @@ function drawHost(){
 /* phone */
 // phones wait for the photo to open on the big screen before they say who it was
 let holding=false,held='',holdT=0;
-function hold(){const k=G.phase+G.key;if(k==held)return;const live=held=='ask'+G.key;held=k;clearTimeout(holdT);holding=G.phase=='reveal'&&live;if(holding)holdT=setTimeout(()=>{holding=false;drawPlay()},1800)}
+function hold(){const k=G.phase+G.key;if(k==held)return;const live=held=='ask'+G.key;held=k;clearTimeout(holdT);holding=G.phase=='reveal'&&live;if(holding)holdT=setTimeout(()=>{holding=false;drawPlay()},2000)}
 function drawPlay(){if(synced)hold();
   const p=G.phase,m=$('play'),lead=p=='ask'&&now()<G.start,has=mine?.key==G.key,x=G.sc.find(r=>r.u==uid),s=JSON.stringify([p,G.key,lead,has?mine.a:'',mine?.err||'',p=='ask'?0:G,holding,synced]);if(s==sig)return;sig=s;
   const bar=()=>el('div','standing',el('b','',x?.s?(tied(x)?'Tied for '+nth(x.r):nth(x.r)+' place'):'No points yet'),el('span','',plural(x?.s||0,'point')));
@@ -248,15 +276,18 @@ let here_=new Set(),local=null,shown=null,want='';
 async function checkLocal(){if(role!='screen'||G.phase!='lobby')return;try{const n=(await pics.all()).filter(okPic).length;if(n!==local){local=n;draw()}}catch{local=0}}
 // the photo for this round, loaded and decoded before the eyes appear
 async function fetchPic(){const q=deck?.list[G.n-1];if(!q||want==G.key||!['ask','reveal'].includes(G.phase))return;const k=want=G.key;let r={key:k,p:null};
-  try{const p=await pics.get(q.p);if(p?.box){if(shown?.p&&shown.p.id!=p.id)drop(shown.p.id);const i=new Image();i.src=urlOf(p.id,p.blob);await i.decode().catch(()=>{});r={key:k,p}}}catch{}
+  try{const p=await pics.get(q.p);if(p?.ovals){if(shown?.p&&shown.p.id!=p.id)drop(shown.p.id);const i=new Image();i.src=urlOf(p.id,p.blob);await i.decode().catch(()=>{});r={key:k,p}}}catch{}
   if(want==k){shown=r;draw()}}
-function frame(p,cls){const W=p.box.w*p.w,H=p.box.h*p.h,k=Math.min(84/W,31/H),w0=W*k,h0=H*k,f=Math.min(46/p.w,44/p.h),iw=p.w*f,ih=p.h*f,s0=k/f,i=el('img'),d=el('div','frame '+cls,i);i.alt='';i.src=urlOf(p.id,p.blob);
-  for(const[a,b]of Object.entries({w0,h0,iw,ih,s0,x0:-p.box.x*iw*s0,y0:-p.box.y*ih*s0}))d.style.setProperty('--'+a,b.toFixed(4));return d}
+// the two ovals and the photo behind them are drawn to the same scale, so the reveal lines up exactly
+function show2(p,open){const b=around(p.ovals),k=Math.min(82/(b.w*p.w),30/(b.h*p.h)),f=Math.min(46/p.w,44/p.h),iw=p.w*f,ih=p.h*f,s0=k/f,W=iw*s0,H=ih*s0;
+  const vars=(d,o)=>{for(const[a,v]of Object.entries(o))d.style.setProperty('--'+a,v.toFixed(4));return d},img=()=>{const i=el('img');i.alt='';i.src=urlOf(p.id,p.blob);return i},base={w0:b.w*W,h0:b.h*H,iw,ih,s0};
+  const eyes=vars(el('div','lenses'+(open?' gone':''),...p.ovals.map(o=>vars(el('div','lens',el('div','',img())),{l:(o.x-b.x)*W,t:(o.y-b.y)*H,w:o.w*W,h:o.h*H,x0:-o.x*W,y0:-o.y*H}))),base);
+  return open?[vars(el('div','frame open',img()),{...base,x0:-b.x*W,y0:-b.y*H}),eyes]:[eyes]}
 const fit=(t,max,wide)=>Math.min(max,wide/([...t].length*.86)).toFixed(2);
 const board=(l,hit)=>el('ol','board',...l.map(x=>el('li',x.u==hit?'hit':'',el('b','',x.r),el('span','n',x.n),el('span','p',plural(x.s,'point')))));
 const colors=['#c9f24b','#fff','#ff7ab0','#5fe0e6'];
 let beeped='';
-function cue(){const p=G.phase;if(!sound)return;if(sound.moved(p+'~'+G.key,p=='lobby')){if(p=='reveal'&&G.win)sound.play('result',1.5);else if(p=='end'&&champs().length)sound.play('champion',.4,true)}
+function cue(){const p=G.phase;if(!sound)return;if(sound.moved(p+'~'+G.key,p=='lobby')){if(p=='reveal'&&G.win)sound.play('result',1.75);else if(p=='end'&&champs().length)sound.play('champion',.4,true)}
   if(p=='ask')for(const n of[3,2,1,0]){const due=G.start-n*1000-now(),id=G.key+n;if(due<250&&due>-400&&beeped!=id){beeped=id;n?sound.play('tick',Math.max(0,due)/1000,n):sound.play('ball',Math.max(0,due)/1000);break}}}
 function drawScreen(){if(!synced||!deckIn)return;cue();fetchPic();
   const p=G.phase,left=p=='ask'?Math.ceil((G.start-now())/1000):0,ready=shown?.key==G.key,s=JSON.stringify([p,G.key,p=='ask'&&left>0?left:0,ready,p=='lobby'?[names(),local]:0,p=='end'?G.sc:0]);
@@ -271,9 +302,9 @@ function drawScreen(){if(!synced||!deckIn)return;cue();fetchPic();
       if(c.length){const b=el('div','bits',...Array.from({length:70},(_,i)=>{const x=el('i');x.style.cssText=`left:${rnd(100)}%;--c:${colors[i%4]};--t:${3+rnd(30)/10}s;--d:${rnd(40)/10}s`;return x}));$('screen').prepend(b)}}
     else{const miss=ready&&!shown.p?el('p','miss','This photo is saved in the browser where it was added. Open the big screen from the host screen, on that same computer.'):null;
       if(p=='ask'){const f=el('div','foot',el('span','','Eyes '+G.n+' of '+G.of),el('span'));f.lastChild.id='say';
-        st.replaceChildren(el('div','head',left>0?'Get ready…':'Whose eyes are they?'),miss||(left>0||!ready?el('div','wait',pair(0,'shut'),left>0?el('b','',left):null):frame(shown.p,'peep')),f)}
+        st.replaceChildren(el('div','head',left>0?'Get ready…':'Whose eyes are they?'),miss||(left>0||!ready?el('div','wait',pair(0,'shut'),left>0?el('b','',left):null):show2(shown.p,false)[0]),f)}
       else{const n=G.o[G.right]??'',t=eyesOf(n),i=t.lastIndexOf(' '),w=el('div','who',t.slice(0,i));w.style.setProperty('--f',fit(t.slice(0,i),6.5,40));const l=G.sc.filter(x=>x.s).slice(0,5);
-        st.replaceChildren(miss?'':ready?frame(shown.p,'open'):'',el('div','told',el('div','',el('p','lab','They were'),w,el('p','lab','eyes!')),el('p','first',G.win?G.win.n+' was first, in '+secs(G.win.ms)+'!':'Nobody got that one!'),l.length?board(l,G.win?.u):null))}}}
+        st.replaceChildren(...(!miss&&ready?show2(shown.p,true):[]),el('div','told',el('div','',el('p','lab','They were'),w,el('p','lab','eyes!')),el('p','first',G.win?G.win.n+' was first, in '+secs(G.win.ms)+'!':'Nobody got that one!'),l.length?board(l,G.win?.u):null))}}}
   if(p=='ask'&&left<=0&&$('say'))$('say').textContent=guessed()+' of '+active().length+' have guessed'}
 $('full').onclick=night.toggleFull;
 
