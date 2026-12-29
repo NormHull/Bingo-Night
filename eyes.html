@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Whose Eyes?, eyes.html, v3.14 (last changed in v3.14) -->
+<!-- Whose Eyes?, eyes.html, v3.16 (last changed in v3.16) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Whose Eyes?</title>
-<meta name="version" content="3.14">
+<meta name="version" content="3.16">
 <meta name="description" content="A pair of eyes comes up on the big screen. The first person to tap the right name scores.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
@@ -21,6 +21,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 .paper{color:var(--ink);background:#fff;border-radius:14px;padding:18px;display:grid;gap:12px}.paper button:not(.go),dialog button:not(.go){background:var(--tint);color:var(--ink)}
 .dim{color:var(--dim);font-size:14px}.err{color:#b3001e;font-weight:500}.err:empty{display:none}.ver{text-align:center;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.btn{position:relative;display:inline-grid;place-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--tint);font-weight:500;overflow:hidden;cursor:pointer}.btn input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.btn:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 /* cartoon eyes */
 .pair{display:block;width:100%;height:auto;overflow:visible}.pair .lids{transform-box:fill-box;transform-origin:center;animation:blink 5s var(--b,0s) infinite}@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.06)}}
 .pair .pup{animation:look 7s var(--b,0s) infinite}@keyframes look{0%,20%,100%{transform:none}28%,46%{transform:translate(8px,2px)}54%,74%{transform:translate(-8px,-3px)}82%{transform:none}}
@@ -42,6 +43,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
 .hold{display:grid;justify-items:center;background:var(--ink);border-radius:10px;padding:10px}#pic{position:relative;touch-action:none;cursor:crosshair;line-height:0;user-select:none;overflow:hidden}#pic img{max-width:100%;max-height:min(78vh,820px);pointer-events:none}
 #dim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .oval{position:absolute;border:2px solid var(--go);border-radius:50%;cursor:move}.oval i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--go);border:2px solid var(--ink)}.oval i::after{content:"";position:absolute;inset:-5px}.oval i[data-c=nw]{left:14.6%;top:14.6%;cursor:nwse-resize}.oval i[data-c=ne]{left:85.4%;top:14.6%;cursor:nesw-resize}.oval i[data-c=sw]{left:14.6%;top:85.4%;cursor:nesw-resize}.oval i[data-c=se]{left:85.4%;top:85.4%;cursor:nwse-resize}#pic .oval:focus-visible{outline-color:#fff}
+#edit .tilt{display:grid;gap:8px}#edit .tilt label{display:flex;justify-content:space-between}#turn{padding:0;border:0;min-height:28px;accent-color:var(--bg)}
 #peek{display:block;width:100%;height:96px;object-fit:contain;background:var(--ink);border-radius:10px}
 @media(max-width:760px){#edit form{grid-template-columns:minmax(0,1fr)}#pic img{max-height:46vh}}
 /* phone */
@@ -60,15 +62,15 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
 .head{position:absolute;inset:0 0 auto;text-align:center;font:400 calc(var(--u)*4.6)/1.2 var(--big)}.foot{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;font-size:max(14px,calc(var(--u)*2.2));font-weight:700}
 .wait{position:absolute;left:50%;top:calc(var(--u)*24);width:calc(var(--u)*40);transform:translate(-50%,-50%);text-align:center}.wait b{display:block;font:400 calc(var(--u)*9)/1 var(--big);color:var(--go);margin-top:calc(var(--u)*3)}
 .frame{position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*24);translate:-50% -50%;width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0));overflow:hidden;border-radius:calc(var(--u)*1.4);box-shadow:0 0 0 calc(var(--u)*.9) #fff;background:var(--ink)}
-.frame img,.lens img{position:absolute;left:0;top:0;display:block;max-width:none;width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));transform-origin:0 0;transform:translate(calc(var(--u)*var(--x0)),calc(var(--u)*var(--y0))) scale(var(--s0))}
+.frame img,.lens img{position:absolute;left:0;top:0;display:block;max-width:none;width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));transform-origin:0 0;transform:translate(calc(var(--u)*var(--cx)),calc(var(--u)*var(--cy))) rotate(calc(var(--r)*1deg)) scale(var(--s0)) translate(calc(var(--u)*var(--px)*-1),calc(var(--u)*var(--py)*-1))}
 /* the eyes: two ovals that open like eyelids */
 .lenses{position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*24);translate:-50% -50%;width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}
 .lens{position:absolute;left:calc(var(--u)*(var(--l) - .7));top:calc(var(--u)*(var(--t) - .7));width:calc(var(--u)*(var(--w) + 1.4));height:calc(var(--u)*(var(--h) + 1.4));border-radius:50%;background:#fff;animation:lid .4s cubic-bezier(.2,.8,.3,1)}@keyframes lid{from{clip-path:ellipse(50% 0 at 50% 50%)}to{clip-path:ellipse(50% 50% at 50% 50%)}}
 .lens div{position:absolute;inset:calc(var(--u)*.7);border-radius:50%;overflow:hidden;background:var(--ink)}
 .lenses.gone{opacity:0;animation:gone .4s .25s backwards}.gone .lens{animation:none}@keyframes gone{from{opacity:1}}
-/* the reveal: the frame opens from the eyes to the whole photo */
+/* the reveal: the frame opens from the eyes to the whole photo, which turns back to the way it was taken */
 .frame.open{left:calc(var(--u)*24);width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));animation:open 1.3s .55s cubic-bezier(.5,0,.2,1) backwards,appear .3s backwards}@keyframes appear{from{opacity:0}}@keyframes open{from{left:calc(var(--u)*46);width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}}
-.frame.open img{transform:none;animation:pull 1.3s .55s cubic-bezier(.5,0,.2,1) backwards}@keyframes pull{from{transform:translate(calc(var(--u)*var(--x0)),calc(var(--u)*var(--y0))) scale(var(--s0))}to{transform:translate(0px,0px) scale(1)}}
+.frame.open img{transform:none;animation:pull 1.3s .55s cubic-bezier(.5,0,.2,1) backwards}@keyframes pull{from{transform:translate(calc(var(--u)*var(--cx)),calc(var(--u)*var(--cy))) rotate(calc(var(--r)*1deg)) scale(var(--s0)) translate(calc(var(--u)*var(--px)*-1),calc(var(--u)*var(--py)*-1))}to{transform:translate(calc(var(--u)*var(--iw)/2),calc(var(--u)*var(--ih)/2)) rotate(0deg) scale(1) translate(calc(var(--u)*var(--iw)/-2),calc(var(--u)*var(--ih)/-2))}}
 .told{position:absolute;left:calc(var(--u)*51);right:0;top:0;bottom:0;display:grid;align-content:center;gap:calc(var(--u)*1.6);animation:rise .5s 1.75s cubic-bezier(.2,1.3,.5,1) backwards}@keyframes rise{from{transform:translateY(calc(var(--u)*4));opacity:0}}
 .told .lab{font-size:calc(var(--u)*2.4);font-weight:700}.told .who{font:400 calc(var(--u)*var(--f))/1.05 var(--big);color:var(--go);white-space:nowrap}.told .first{font-size:calc(var(--u)*2.5);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .board{list-style:none;margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*1.8);background:#fff;color:var(--ink);border-radius:calc(var(--u)*1.4);display:grid}.board li{display:grid;grid-template-columns:calc(var(--u)*3.4) minmax(0,1fr) auto;gap:var(--u);align-items:center;height:calc(var(--u)*3.9);font-size:calc(var(--u)*2.1);font-weight:500;border-top:1px solid var(--line)}.board li:first-child{border:0}.board b{font-weight:700}.board .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .hit{font-weight:700}.board .hit .p::before{content:"+1";background:var(--go);border-radius:99px;padding:.1em .5em;margin-right:.6em}
@@ -89,19 +91,22 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
   <section class="paper" id="setup"><h2>Whose eyes are in the game?</h2>
    <p class="dim">Photos are saved in this browser on this computer and are never uploaded. Phones only get the names. Keep this screen off the projector while you set up.</p>
    <label id="add"><b>Add photos</b><span class="dim">Choose several at once, or drop them here</span><input type="file" id="files" accept="image/*" multiple></label>
-   <p class="err" id="serr" role="alert"></p><p id="sinfo"></p><div id="set"></div><button id="wipe" hidden>Delete every photo</button></section>
+   <p class="err" id="serr" role="alert"></p><p id="sinfo"></p><div id="set"></div>
+   <div class="row"><button id="save">Save all to a file</button><label id="loadl" class="btn">Load from a file<input type="file" id="load"></label><button id="wipe">Delete every photo</button></div>
+   <p class="dim">To use these photos in another browser or on another computer, save them to a file here and load it there. The file holds the photos themselves, so keep it private and don't put it on GitHub.</p></section>
  </div>
  <aside>
   <section class="paper"><h2>Get players in</h2><div id="room"></div><div id="qr" role="img" aria-label="QR code to join on a phone"></div><button id="copy">Copy join link</button></section>
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.14</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.16</p>
  </aside>
 </main>
 <dialog id="edit" aria-labelledby="etitle"><form method="dialog">
  <div class="hold"><div id="pic" tabindex="0" role="group" aria-label="Photo. Draw an oval around each eye, or press Enter to add one."><img id="eimg" alt="" draggable="false"><svg id="dim" aria-hidden="true"><mask id="dimm"><rect width="100%" height="100%" fill="#fff"/><ellipse fill="#000"/><ellipse fill="#000"/></mask><rect width="100%" height="100%" fill="#0a0d3a" fill-opacity=".55" mask="url(#dimm)"/></svg></div></div>
  <div class="side"><h2 id="etitle"></h2><p id="ehint"></p><canvas id="peek" role="img" aria-label="What the big screen will show"></canvas><p class="dim">This is what the big screen will show.</p>
+  <div class="tilt"><label for="turn">Turn the photo <output id="deg" for="turn"></output></label><input type="range" id="turn" min="-180" max="180" step="1"><button type="button" id="level">Level the eyes</button></div>
   <label>Whose eyes are they?<input id="ename" maxlength="18" autocomplete="off" list="who"></label><datalist id="who"></datalist><p class="err" id="eerr" role="alert"></p>
   <button class="go" id="esave">Save</button><button type="button" id="eclear">Start the ovals again</button><button type="button" id="edel">Delete this photo</button><button type="button" id="ecancel">Close without saving</button></div>
 </form></dialog>
@@ -124,7 +129,8 @@ const IRIS=['#3a47f0','#1d9a5b','#8a4b1f','#e0246e','#0e93b8','#7a3fc0'];
 function pair(i=0,c=''){const t=document.createElement('template');if(c=='shut'){t.innerHTML='<svg class="pair" viewBox="0 0 120 64" aria-hidden="true"><path d="M5 28q26 26 52 0M63 28q26 26 52 0M12 38l-6 8M31 42v10M50 38l6 8M70 38l-6 8M89 42v10M108 38l6 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>';return t.content.firstElementChild}t.innerHTML=`<svg class="pair ${c}" viewBox="0 0 120 64" aria-hidden="true" style="--b:${-(i*1.37%5)}s"><g class="lids"><g fill="#fff"><ellipse cx="31" cy="32" rx="28" ry="30"/><ellipse cx="89" cy="32" rx="28" ry="30"/></g><g class="pup"><g fill="${IRIS[i%6]}"><circle cx="31" cy="33" r="15"/><circle cx="89" cy="33" r="15"/></g><g fill="#10133f"><circle cx="31" cy="33" r="8"/><circle cx="89" cy="33" r="8"/></g><g fill="#fff"><circle cx="36" cy="27" r="4"/><circle cx="94" cy="27" r="4"/></g></g></g></svg>`;return t.content.firstElementChild}
 
 /* the photos. They live in this browser's own database (IndexedDB) and nothing here ever sends them anywhere.
-   A photo is {id, name, ovals, blob, eye, w, h, seen}. ovals are in fractions of the photo, eye is a small picture of what is inside them.
+   A photo is {id, name, ovals, rot, blob, eye, w, h, seen}. rot is how many degrees the photo is turned to level the eyes.
+   ovals are in fractions of the photo. Their middles turn with the photo, and the ovals themselves stay upright.  eye is a small picture of what is inside them.
    Photos added in version 3.13 have a box instead, and need their ovals before they can be played */
 let dbp=null;const db=()=>dbp??=new Promise((y,n)=>{const r=indexedDB.open('whose-eyes',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>y(r.result);r.onerror=()=>{dbp=null;n(r.error)}});
 const tx=async(mode,f)=>{const d=await db();return new Promise((y,n)=>{const t=d.transaction('photos',mode),r=f(t.objectStore('photos'));t.oncomplete=()=>y(r.result);t.onerror=t.onabort=()=>n(t.error)})};
@@ -152,7 +158,7 @@ async function shrink(f){const b=await createImageBitmap(f,{imageOrientation:'fr
 // "Sam.jpg" is probably Sam, "IMG_2041.jpg" is nobody
 const guess=f=>{const s=f.name.replace(/\.[^.]*$/,'').replace(/[_-]+/g,' ').replace(/\s*\(\d+\)$/,'').trim();return/\d|^(img|image|photo|picture|screenshot|dsc|pxl|untitled|download|whatsapp)\b/i.test(s)||s.length>18?'':s.replace(/\b\p{Ll}/u,x=>x.toUpperCase())};
 let adding=false;
-async function addFiles(fs){fs=[...fs];if(!fs.length||adding)return;adding=true;$('serr').textContent='';$('sinfo').textContent='Adding '+plural(fs.length,'photo')+'…';const bad=[],added=[];let full=false;
+async function addFiles(fs){fs=[...fs];const set=fs.find(f=>/\.eyes$/i.test(f.name));if(set)return loadSet(set);if(!fs.length||adding)return;adding=true;$('serr').textContent='';$('sinfo').textContent='Adding '+plural(fs.length,'photo')+'…';const bad=[],added=[];let full=false;
   navigator.storage?.persist?.().catch(()=>{});
   for(const[i,f]of fs.entries()){let s;try{s=await shrink(f)}catch{bad.push(f.name);continue}
     const p={id:crypto.randomUUID(),name:guess(f),ovals:null,eye:null,seen:0,at:Date.now()+i/1000,...s};try{await pics.put(p);added.push(p.id)}catch{full=true;break}}
@@ -164,20 +170,51 @@ for(const t of['dragover','dragleave','drop'])$('add').addEventListener(t,e=>{e.
 const optionsFor=l=>{const m=new Map();for(const p of l){const k=p.name.toLowerCase();if(!m.has(k))m.set(k,p.name)}return[...m.values()].sort((a,b)=>a.localeCompare(b))};
 function drawSet(){const ok=photos.filter(okPic),n=optionsFor(ok).length,todo=photos.length-ok.length;
   $('sinfo').textContent=photos.length?plural(ok.length,'pair')+' of eyes ready'+(todo?', '+todo+' still to finish':'')+'. '+(n<2?'You need at least two different people.':'Every phone will show all '+n+' names.'):'';
-  $('set').replaceChildren(...photos.map(p=>{const i=el('img');i.alt='';i.src=p.eye?urlOf(p.id+'e',p.eye):urlOf(p.id,p.blob);const b=el('button','shot'+(okPic(p)?'':' todo'),i,el('span','',okPic(p)?p.name:p.ovals?'Add a name':p.box?p.name+': add ovals':'Mark the eyes'));b.type='button';b.setAttribute('aria-label',(okPic(p)?'Edit '+p.name:'Finish this photo'));b.onclick=()=>edit(p.id);return b}));$('wipe').hidden=!photos.length}
+  $('set').replaceChildren(...photos.map(p=>{const i=el('img');i.alt='';i.src=p.eye?urlOf(p.id+'e',p.eye):urlOf(p.id,p.blob);const b=el('button','shot'+(okPic(p)?'':' todo'),i,el('span','',okPic(p)?p.name:p.ovals?'Add a name':p.box?p.name+': add ovals':'Mark the eyes'));b.type='button';b.setAttribute('aria-label',(okPic(p)?'Edit '+p.name:'Finish this photo'));b.onclick=()=>edit(p.id);return b}));$('wipe').hidden=$('save').hidden=!photos.length}
+
+/* host: moving the whole set to another browser. The file is MARK, the length of the list, the list as JSON, then every photo's two pictures in turn */
+const MARK='WHOSE-EYES-1\n';
+function setFile(){const head=new TextEncoder().encode(JSON.stringify(photos.map(p=>({id:p.id,name:p.name,ovals:p.ovals||null,rot:p.rot||0,box:p.box||null,w:p.w,h:p.h,at:p.at,blob:p.blob.size,eye:p.eye?.size||0})))),n=new DataView(new ArrayBuffer(4));n.setUint32(0,head.length);
+  return new Blob([MARK,n.buffer,head,...photos.flatMap(p=>p.eye?[p.blob,p.eye]:[p.blob])],{type:'application/octet-stream'})}
+$('save').onclick=()=>{const d=new Date(),a=el('a'),u=URL.createObjectURL(setFile());a.href=u;a.download='whose-eyes-'+[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')+'.eyes';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+const num=(v,lo,hi)=>typeof v=='number'&&v>=lo&&v<=hi,okOval=o=>!!o&&num(o.x,-1,2)&&num(o.y,-1,2)&&num(o.w,0,1)&&num(o.h,0,1)&&o.w>0&&o.h>0,shape=({x,y,w,h})=>({x,y,w,h});
+async function readSet(f){const bad=()=>Error('bad'),m=MARK.length;if(await f.slice(0,m).text()!=MARK)throw bad();
+  const n=new DataView(await f.slice(m,m+4).arrayBuffer()).getUint32(0);let at=m+4+n;const head=JSON.parse(await f.slice(m+4,at).text()),out=[];if(!Array.isArray(head))throw bad();
+  const cut=s=>{const b=f.slice(at,at+=s,'image/jpeg');if(b.size!=s)throw bad();return b};
+  for(const p of head){if(!/^[\w-]{1,40}$/.test(p.id)||!num(p.blob,1,5e7)||!num(p.eye,0,5e7)||!num(p.w,1,1e4)||!num(p.h,1,1e4))throw bad();
+    // copied out of the file, so the photos stay after it is moved or deleted
+    const blob=new Blob([await cut(p.blob).arrayBuffer()],{type:'image/jpeg'}),eye=p.eye?new Blob([await cut(p.eye).arrayBuffer()],{type:'image/jpeg'}):null;(await createImageBitmap(blob)).close();
+    out.push({id:p.id,name:String(p.name||'').slice(0,18),ovals:eye&&Array.isArray(p.ovals)&&p.ovals.length==2&&p.ovals.every(okOval)?p.ovals.map(shape):null,rot:num(p.rot,-180,180)?p.rot:0,box:okOval(p.box)?shape(p.box):null,w:p.w,h:p.h,at:+p.at||Date.now(),seen:0,blob,eye})}
+  if(!out.length||at!=f.size)throw bad();return out}
+async function loadSet(f){if(!f||adding)return;adding=true;$('serr').textContent='';$('sinfo').textContent='Loading '+f.name+'…';navigator.storage?.persist?.().catch(()=>{});let l=null,err='',n=0;
+  try{l=await readSet(f)}catch{err="That file couldn't be read. Choose a .eyes file made with “Save all to a file”, and copy it across again if it still fails."}
+  // a photo that is already here is replaced, not doubled
+  if(l)for(const p of l){try{await pics.put(p);drop(p.id);drop(p.id+'e');n++}catch{err='This browser ran out of space after '+plural(n,'photo')+'.';break}}
+  adding=false;await load();$('serr').textContent=err;if(n&&!err)$('sinfo').textContent='Loaded '+plural(n,'photo')+'. '+$('sinfo').textContent}
+$('load').onchange=e=>{const f=e.target.files[0];loadSet(f).finally(()=>e.target.value='')};
 
 /* host: the photo editor */
-let ed=null,ovals=[],drag=null;
+let ed=null,ovals=[],rot=0,drag=null;
+function spin(x,y,deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c]}
+// in the editor the turned photo is shrunk so that all of it stays in view, and "ovals" are in fractions of that view
+const shrinkBy=r=>{const a=r*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a)),W=ed.w,H=ed.h;return Math.min(1,W/(W*c+H*s),H/(W*s+H*c))};
+const moved=(o,turn,k)=>{const[x,y]=spin((o.x+o.w/2-.5)*ed.w,(o.y+o.h/2-.5)*ed.h,turn),w=o.w*k,h=o.h*k;return{x:x*k/ed.w+.5-w/2,y:y*k/ed.h+.5-h/2,w,h}};
+const toView=(o,r)=>moved(o,r,shrinkBy(r)),toPhoto=(o,r)=>moved(o,-r,1/shrinkBy(r));
+function turn(r){const os=ovals.map(o=>toPhoto(o,rot));rot=r;ovals=os.map(o=>toView(o,rot));drawOvals()}
+$('turn').oninput=()=>turn(+$('turn').value);
+// turn the photo until the line between the eyes is flat, the shorter way round
+$('level').onclick=()=>{const[a,b]=ovals.map(o=>toPhoto(o,rot)),d=Math.atan2((b.y+b.h/2-a.y-a.h/2)*ed.h,(b.x+b.w/2-a.x-a.w/2)*ed.w)*180/Math.PI,wrap=v=>((v+180)%360+360)%360-180;turn(Math.round((rot+[wrap(-d-rot),wrap(180-d-rot)].sort((x,y)=>Math.abs(x)-Math.abs(y))[0])*10)/10);if(Math.abs(rot)>180)turn(wrap(rot))};
 // photos marked with a box in version 3.13 open with two ovals inside it, ready to adjust
 const fromBox=b=>b?[.05,.55].map(k=>({x:b.x+b.w*k,y:b.y+b.h*.2,w:b.w*.4,h:b.h*.6})):[];
-function edit(id){const p=photos.find(x=>x.id==id);if(!p)return;ed=p;ovals=(p.ovals||fromBox(p.box)).map(o=>({...o}));drag=null;$('eimg').src=urlOf(p.id,p.blob);$('eimg').onload=drawOvals;$('ename').value=p.name;$('eerr').textContent='';
+function edit(id){const p=photos.find(x=>x.id==id);if(!p)return;ed=p;rot=p.rot||0;ovals=(p.ovals||fromBox(p.box)).map(o=>toView(o,rot));drag=null;$('eimg').src=urlOf(p.id,p.blob);$('eimg').onload=drawOvals;$('ename').value=p.name;$('eerr').textContent='';
   const left=photos.filter(x=>!okPic(x)&&x!=p).length;$('esave').textContent=left?'Save and do the next one':'Save';
   $('who').replaceChildren(...Object.values(names()).map(n=>{const o=el('option');o.value=n;return o}));drawOvals();if(!$('edit').open)$('edit').showModal();$('pic').focus()}
 const around=os=>{const x=Math.min(...os.map(o=>o.x)),y=Math.min(...os.map(o=>o.y));return{x,y,w:Math.max(...os.map(o=>o.x+o.w))-x,h:Math.max(...os.map(o=>o.y+o.h))-y}};
 // a small picture of just what is inside the ovals
-function paint(c,max){const p=ed,b=around(ovals),W=b.w*p.w,H=b.h*p.h,k=Math.min(1,max/W),x=c.getContext('2d');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));x.fillStyle='#10133f';x.fillRect(0,0,c.width,c.height);
-  x.beginPath();for(const o of ovals){const rx=o.w*p.w*k/2,ry=o.h*p.h*k/2,cx=(o.x-b.x)*p.w*k+rx,cy=(o.y-b.y)*p.h*k+ry;x.moveTo(cx+rx,cy);x.ellipse(cx,cy,rx,ry,0,0,7)}x.clip();x.drawImage($('eimg'),b.x*p.w,b.y*p.h,W,H,0,0,c.width,c.height)}
+function paint(c,max){const p=ed,b=around(ovals),f=shrinkBy(rot),W=b.w*p.w,H=b.h*p.h,k=Math.min(1/f,max/W),x=c.getContext('2d');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));x.fillStyle='#10133f';x.fillRect(0,0,c.width,c.height);
+  x.beginPath();for(const o of ovals){const rx=o.w*p.w*k/2,ry=o.h*p.h*k/2,cx=(o.x-b.x)*p.w*k+rx,cy=(o.y-b.y)*p.h*k+ry;x.moveTo(cx+rx,cy);x.ellipse(cx,cy,rx,ry,0,0,7)}x.clip();x.scale(k,k);x.translate((.5-b.x)*p.w,(.5-b.y)*p.h);x.rotate(rot*Math.PI/180);x.scale(f,f);x.drawImage($('eimg'),-p.w/2,-p.h/2,p.w,p.h)}
 function drawOvals(){
+  $('eimg').style.transform=`rotate(${rot}deg) scale(${shrinkBy(rot)})`;$('turn').value=rot;$('deg').textContent=Math.round(rot)+'°';$('level').disabled=ovals.length<2;
   while($('pic').querySelectorAll('.oval').length>ovals.length)$('pic').lastElementChild.remove();
   while($('pic').querySelectorAll('.oval').length<ovals.length){const d=el('div','oval',...['nw','ne','sw','se'].map(c=>{const i=el('i');i.dataset.c=c;return i}));d.tabIndex=0;d.setAttribute('role','group');$('pic').append(d)}
   $('pic').querySelectorAll('.oval').forEach((d,i)=>{const o=ovals[i];d.setAttribute('aria-label','Oval '+(i+1)+'. Arrow keys move it, Shift with arrow keys resizes it, Delete removes it.');for(const[k,v]of[['left',o.x],['top',o.y],['width',o.w],['height',o.h]])d.style[k]=v*100+'%'});
@@ -206,7 +243,7 @@ $('pic').onkeydown=e=>{const i=[...$('pic').querySelectorAll('.oval')].indexOf(e
 $('eclear').onclick=()=>{ovals=[];drawOvals()};
 $('edit').firstElementChild.onsubmit=async e=>{e.preventDefault();const n=$('ename').value.trim().replace(/\s+/g,' ').slice(0,18);
   if(ovals.length<2){$('eerr').textContent=ovals.length?'Draw an oval around the other eye too.':'Draw an oval around each eye on the photo first.';return}if(!n){$('eerr').textContent='Type whose eyes they are.';$('ename').focus();return}
-  const c=el('canvas');paint(c,480);const p={...ed,name:n,box:null,ovals:ovals.map(o=>({...o})),eye:await toBlob(c)};try{await pics.put(p)}catch{$('eerr').textContent="That couldn't be saved. This browser may be out of space.";return}
+  const c=el('canvas');paint(c,480);const p={...ed,name:n,box:null,rot,ovals:ovals.map(o=>toPhoto(o,rot)),eye:await toBlob(c)};try{await pics.put(p)}catch{$('eerr').textContent="That couldn't be saved. This browser may be out of space.";return}
   drop(p.id+'e');await load();const next=photos.find(x=>!okPic(x));next?edit(next.id):$('edit').close()};
 $('edel').onclick=async()=>{const id=ed.id;await pics.del(id).catch(()=>{});$('edit').close();drop(id);drop(id+'e');load()};
 $('ecancel').onclick=()=>$('edit').close();
@@ -279,10 +316,12 @@ async function fetchPic(){const q=deck?.list[G.n-1];if(!q||want==G.key||!['ask',
   try{const p=await pics.get(q.p);if(p?.ovals){if(shown?.p&&shown.p.id!=p.id)drop(shown.p.id);const i=new Image();i.src=urlOf(p.id,p.blob);await i.decode().catch(()=>{});r={key:k,p}}}catch{}
   if(want==k){shown=r;draw()}}
 // the two ovals and the photo behind them are drawn to the same scale, so the reveal lines up exactly
-function show2(p,open){const b=around(p.ovals),k=Math.min(82/(b.w*p.w),30/(b.h*p.h)),f=Math.min(46/p.w,44/p.h),iw=p.w*f,ih=p.h*f,s0=k/f,W=iw*s0,H=ih*s0;
-  const vars=(d,o)=>{for(const[a,v]of Object.entries(o))d.style.setProperty('--'+a,v.toFixed(4));return d},img=()=>{const i=el('img');i.alt='';i.src=urlOf(p.id,p.blob);return i},base={w0:b.w*W,h0:b.h*H,iw,ih,s0};
-  const eyes=vars(el('div','lenses'+(open?' gone':''),...p.ovals.map(o=>vars(el('div','lens',el('div','',img())),{l:(o.x-b.x)*W,t:(o.y-b.y)*H,w:o.w*W,h:o.h*H,x0:-o.x*W,y0:-o.y*H}))),base);
-  return open?[vars(el('div','frame open',img()),{...base,x0:-b.x*W,y0:-b.y*H}),eyes]:[eyes]}
+function show2(p,open){const W=p.w,H=p.h,rot=p.rot||0,f=Math.min(46/W,44/H),iw=W*f,ih=H*f;
+  // where each oval sits once the photo is turned, in photo pixels from its middle
+  const q=p.ovals.map(o=>{const[x,y]=spin((o.x+o.w/2-.5)*W,(o.y+o.h/2-.5)*H,rot),w=o.w*W,h=o.h*H;return{x:x-w/2,y:y-h/2,w,h}}),b=around(q),k=Math.min(82/b.w,30/b.h),s0=k/f,mid=spin(b.x+b.w/2,b.y+b.h/2,-rot);
+  const vars=(d,o)=>{for(const[a,v]of Object.entries(o))d.style.setProperty('--'+a,v.toFixed(4));return d},img=()=>{const i=el('img');i.alt='';i.src=urlOf(p.id,p.blob);return i},base={w0:b.w*k,h0:b.h*k,iw,ih,s0,r:rot};
+  const eyes=vars(el('div','lenses'+(open?' gone':''),...p.ovals.map((o,i)=>vars(el('div','lens',el('div','',img())),{l:(q[i].x-b.x)*k,t:(q[i].y-b.y)*k,w:q[i].w*k,h:q[i].h*k,cx:q[i].w*k/2,cy:q[i].h*k/2,px:(o.x+o.w/2)*iw,py:(o.y+o.h/2)*ih}))),base);
+  return open?[vars(el('div','frame open',img()),{...base,cx:b.w*k/2,cy:b.h*k/2,px:iw/2+mid[0]*f,py:ih/2+mid[1]*f}),eyes]:[eyes]}
 const fit=(t,max,wide)=>Math.min(max,wide/([...t].length*.86)).toFixed(2);
 const board=(l,hit)=>el('ol','board',...l.map(x=>el('li',x.u==hit?'hit':'',el('b','',x.r),el('span','n',x.n),el('span','p',plural(x.s,'point')))));
 const colors=['#c9f24b','#fff','#ff7ab0','#5fe0e6'];
