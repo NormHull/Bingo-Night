@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Whose Eyes?, eyes.html, v3.19 (last changed in v3.19) -->
+<!-- Whose Eyes?, eyes.html, v3.20 (last changed in v3.20) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Whose Eyes?</title>
-<meta name="version" content="3.19">
+<meta name="version" content="3.20">
 <meta name="description" content="A pair of eyes comes up on the big screen. Tap the right name. Faster right answers score more.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
@@ -92,6 +92,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
   <div class="row"><button id="skip">Skip these eyes</button><button id="stop">Finish and show the winner</button><span>Space bar works too.</span></div>
   <section class="paper" id="setup"><h2>Whose eyes are in the game?</h2>
    <p class="dim">Photos are saved in this browser on this computer and are never uploaded. Phones only get the names. Keep this screen off the projector while you set up.</p>
+   <p>Each photo is its own round. For a longer game, add two photos of each person and give both the same name.</p>
    <label id="add"><b>Add photos</b><span class="dim">Choose several at once, or drop them here</span><input type="file" id="files" accept="image/*" multiple></label>
    <div class="row"><label for="secs">Time to answer</label><select id="secs"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></div>
    <p class="err" id="serr" role="alert"></p><p id="sinfo"></p><div id="set"></div>
@@ -103,7 +104,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.19</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.20</p>
  </aside>
 </main>
 <dialog id="edit" aria-labelledby="etitle"><form method="dialog">
@@ -161,8 +162,8 @@ const champs=()=>G.sc.filter(x=>x.r==1&&x.s),tied=(x,sc=G.sc)=>sc.filter(y=>y.r=
 /* host: adding photos */
 async function load(){try{photos=(await pics.all()).sort((a,b)=>a.at-b.at)}catch{$('serr').textContent="This browser won't save photos. Private windows sometimes block it, so use a normal window."}drawSet();draw()}
 async function shrink(f){const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,2400/Math.max(b.width,b.height)),c=el('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);b.close();return{blob:await toBlob(c),w:c.width,h:c.height}}
-// "Sam.jpg" is probably Sam, "IMG_2041.jpg" is nobody
-const guess=f=>{const s=f.name.replace(/\.[^.]*$/,'').replace(/[_-]+/g,' ').replace(/\s*\(\d+\)$/,'').trim();return/\d|^(img|image|photo|picture|screenshot|dsc|pxl|untitled|download|whatsapp)\b/i.test(s)||s.length>18?'':s.replace(/\b\p{Ll}/u,x=>x.toUpperCase())};
+// "Sam.jpg", "Sam 2.jpg" and "Sam (2).jpg" are probably Sam, "IMG_2041.jpg" is nobody
+const guess=f=>{const s=f.name.replace(/\.[^.]*$/,'').replace(/[_-]+/g,' ').replace(/\s*\(\d+\)$/,'').replace(/(\p{L})\s*\d$/u,'$1').trim();return/\d|^(img|image|photo|picture|screenshot|dsc|pxl|untitled|download|whatsapp)\b/i.test(s)||s.length>18?'':s.replace(/\b\p{Ll}/u,x=>x.toUpperCase())};
 let adding=false;
 async function addFiles(fs){fs=[...fs];const set=fs.find(f=>/\.eyes$/i.test(f.name));if(set)return loadSet(set);if(!fs.length||adding)return;adding=true;$('serr').textContent='';$('sinfo').textContent='Adding '+plural(fs.length,'photo')+'…';const bad=[],added=[];let full=false;
   navigator.storage?.persist?.().catch(()=>{});
@@ -174,9 +175,9 @@ async function addFiles(fs){fs=[...fs];const set=fs.find(f=>/\.eyes$/i.test(f.na
 $('files').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 for(const t of['dragover','dragleave','drop'])$('add').addEventListener(t,e=>{e.preventDefault();$('add').classList.toggle('over',t=='dragover');if(t=='drop')addFiles(e.dataTransfer.files)});
 const optionsFor=l=>{const m=new Map();for(const p of l){const k=p.name.toLowerCase();if(!m.has(k))m.set(k,p.name)}return[...m.values()].sort((a,b)=>a.localeCompare(b))};
-function drawSet(){const ok=photos.filter(okPic),n=optionsFor(ok).length,todo=photos.length-ok.length;
-  $('sinfo').textContent=photos.length?plural(ok.length,'pair')+' of eyes ready'+(todo?', '+todo+' still to finish':'')+'. '+(n<2?'You need at least two different people.':'Every phone will show all '+n+' names.'):'';
-  $('set').replaceChildren(...photos.map(p=>{const i=el('img');i.alt='';i.src=p.eye?urlOf(p.id+'e',p.eye):urlOf(p.id,p.blob);const b=el('button','shot'+(okPic(p)?'':' todo'),i,el('span','',okPic(p)?p.name:p.ovals?'Add a name':p.box?p.name+': add ovals':'Mark the eyes'));b.type='button';b.setAttribute('aria-label',(okPic(p)?'Edit '+p.name:'Finish this photo'));b.onclick=()=>edit(p.id);return b}));$('wipe').hidden=$('save').hidden=!photos.length}
+function drawSet(){const ok=photos.filter(okPic),opts=optionsFor(ok),n=opts.length,todo=photos.length-ok.length,key=p=>p.name.toLowerCase(),of=k=>ok.filter(p=>key(p)==k),one=opts.filter(o=>of(o.toLowerCase()).length==1),nth2=p=>{const l=of(key(p));return l.length>1?p.name+' ('+(l.indexOf(p)+1)+' of '+l.length+')':p.name};
+  $('sinfo').textContent=photos.length?plural(ok.length,'pair')+' of eyes ready'+(todo?', '+todo+' still to finish':'')+'. '+(n<2?'You need at least two different people.':'That makes '+plural(ok.length,'round')+' with '+n+' people. Every phone will show all '+n+' names.'+(one.length&&one.length<n?' Only one photo so far: '+both(one,8)+'.':'')):'';
+  $('set').replaceChildren(...photos.map(p=>{const i=el('img');i.alt='';i.src=p.eye?urlOf(p.id+'e',p.eye):urlOf(p.id,p.blob);const b=el('button','shot'+(okPic(p)?'':' todo'),i,el('span','',okPic(p)?nth2(p):p.ovals?'Add a name':p.box?p.name+': add ovals':'Mark the eyes'));b.type='button';b.setAttribute('aria-label',(okPic(p)?'Edit '+nth2(p):'Finish this photo'));b.onclick=()=>edit(p.id);return b}));$('wipe').hidden=$('save').hidden=!photos.length}
 
 /* host: moving the whole set to another browser. The file is MARK, the length of the list, the list as JSON, then every photo's two pictures in turn */
 const MARK='WHOSE-EYES-1\n';
@@ -214,7 +215,7 @@ $('level').onclick=()=>{const[a,b]=ovals.map(o=>toPhoto(o,rot)),d=Math.atan2((b.
 const fromBox=b=>b?[.05,.55].map(k=>({x:b.x+b.w*k,y:b.y+b.h*.2,w:b.w*.4,h:b.h*.6})):[];
 function edit(id){const p=photos.find(x=>x.id==id);if(!p)return;ed=p;rot=p.rot||0;ovals=(p.ovals||fromBox(p.box)).map(o=>toView(o,rot));drag=null;$('eimg').src=urlOf(p.id,p.blob);$('eimg').onload=drawOvals;$('ename').value=p.name;$('eerr').textContent='';
   const left=photos.filter(x=>!okPic(x)&&x!=p).length;$('esave').textContent=left?'Save and do the next one':'Save';
-  $('who').replaceChildren(...Object.values(names()).map(n=>{const o=el('option');o.value=n;return o}));drawOvals();if(!$('edit').open)$('edit').showModal();$('pic').focus()}
+  $('who').replaceChildren(...optionsFor([...photos.filter(x=>x.name),...Object.values(names()).map(name=>({name}))]).map(n=>{const o=el('option');o.value=n;return o}));drawOvals();if(!$('edit').open)$('edit').showModal();$('pic').focus()}
 const around=os=>{const x=Math.min(...os.map(o=>o.x)),y=Math.min(...os.map(o=>o.y));return{x,y,w:Math.max(...os.map(o=>o.x+o.w))-x,h:Math.max(...os.map(o=>o.y+o.h))-y}};
 // a small picture of just what is inside the ovals
 function paint(c,max){const p=ed,b=around(ovals),f=shrinkBy(rot),W=b.w*p.w,H=b.h*p.h,k=Math.min(1/f,max/W),x=c.getContext('2d');c.width=Math.max(1,Math.round(W*k));c.height=Math.max(1,Math.round(H*k));x.fillStyle='#10133f';x.fillRect(0,0,c.width,c.height);
@@ -261,7 +262,8 @@ const askObj=n=>{const start=Math.round(now())+3400;return{phase:'ask',key:deck.
 $('secs').value=(()=>{try{return localStorage.getItem('eyes.secs')}catch{}})()||'20';if(!$('secs').value)$('secs').value='20';$('secs').onchange=()=>{try{localStorage.setItem('eyes.secs',$('secs').value)}catch{}};
 function startGame(){const ok=photos.filter(okPic),o=optionsFor(ok);if(o.length<2)return;
   // photos that have been up least often come first
-  const l=mix(ok).sort((a,b)=>(a.seen||0)-(b.seen||0));
+  // Two photos of one person are kept apart where they can be: of 60 shuffles, use the one with the fewest repeats side by side
+  let l=[],best=1/0;for(let i=0;i<60&&best;i++){const t=mix(ok).sort((a,b)=>(a.seen||0)-(b.seen||0)),c=t.filter((p,j)=>j&&p.name.toLowerCase()==t[j-1].name.toLowerCase()).length;if(c<best){best=c;l=t}}
   deck={id:Date.now().toString(36),o,list:l.map(p=>({p:p.id,r:o.findIndex(n=>n.toLowerCase()==p.name.toLowerCase())})),secs:+$('secs').value,tot:{}};
   put({deck:JSON.stringify(deck),answers:null,game:askObj(1)})}
 const correct=()=>Object.entries(answers).filter(([u,a])=>players[u]&&a.t<=G.end+1000&&+a.a===deck?.list[G.n-1]?.r).sort((a,b)=>a[1].t-b[1].t);
