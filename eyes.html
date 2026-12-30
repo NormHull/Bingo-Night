@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Whose Eyes?, eyes.html, v3.16 (last changed in v3.16) -->
+<!-- Whose Eyes?, eyes.html, v3.17 (last changed in v3.17) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Whose Eyes?</title>
-<meta name="version" content="3.16">
-<meta name="description" content="A pair of eyes comes up on the big screen. The first person to tap the right name scores.">
+<meta name="version" content="3.17">
+<meta name="description" content="A pair of eyes comes up on the big screen. Tap the right name. Faster right answers score more.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -11,9 +11,10 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:#fff;font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h2{font:400 20px/1.2 var(--big)}
-button,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 14px}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:0;padding:0 14px}
 button{cursor:pointer;background:var(--deep);color:#fff;font-weight:500}button:disabled{opacity:.5;cursor:default}
 input{background:#fff;color:var(--ink);border:2px solid var(--line);width:100%}
+select{background:#fff;color:var(--ink);border:2px solid var(--line)}
 .go{background:var(--go);color:var(--ink);font-weight:700}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}.paper :focus-visible,dialog :focus-visible{outline-color:var(--ink)}
 header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;background:var(--deep)}header h1{font:400 17px/1 var(--big);margin-right:auto}header button{min-height:36px;padding:0 10px;font-size:14px;background:none}
@@ -53,6 +54,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
 .pick{min-height:58px;padding:8px 10px;background:#fff;color:var(--ink);font-size:18px;font-weight:700;line-height:1.15;overflow-wrap:anywhere;box-shadow:0 4px 0 #0a0d3a66;touch-action:manipulation}.pick:disabled{opacity:.45;box-shadow:none}.pick.on:disabled{opacity:1;background:var(--go)}
 .standing{display:flex;justify-content:space-between;gap:12px;background:var(--deep);border-radius:10px;padding:10px 16px;font-size:18px}
 .card{text-align:center;padding:26px 20px;justify-items:center}.card strong{font:400 28px/1.15 var(--big);overflow-wrap:anywhere}.card.yes{background:var(--go)}.card .pair{width:130px;background:var(--ink);padding:12px 16px;border-radius:40px}
+.clock{height:10px;border-radius:5px;background:var(--deep);overflow:hidden}.clock i{display:block;height:100%;width:100%;background:var(--go);border-radius:inherit}.card .pts{font:400 44px/1 var(--big)}#st .clock{position:absolute;left:0;right:0;bottom:calc(var(--u)*4);height:calc(var(--u)*1.3);border-radius:calc(var(--u)*.7)}
 /* big screen. Everything sits on a stage 92 by 48 units */
 #screen{--u:min(1vw,calc((100vh - 44px)/54));height:calc(100vh - 44px);display:grid;place-content:center;overflow:hidden;position:relative;background:var(--bg)}.fs #screen{height:100vh;--u:min(1vw,calc(100vh/54))}
 #st{position:relative;width:calc(var(--u)*92);height:calc(var(--u)*48)}
@@ -73,7 +75,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
 .frame.open img{transform:none;animation:pull 1.3s .55s cubic-bezier(.5,0,.2,1) backwards}@keyframes pull{from{transform:translate(calc(var(--u)*var(--cx)),calc(var(--u)*var(--cy))) rotate(calc(var(--r)*1deg)) scale(var(--s0)) translate(calc(var(--u)*var(--px)*-1),calc(var(--u)*var(--py)*-1))}to{transform:translate(calc(var(--u)*var(--iw)/2),calc(var(--u)*var(--ih)/2)) rotate(0deg) scale(1) translate(calc(var(--u)*var(--iw)/-2),calc(var(--u)*var(--ih)/-2))}}
 .told{position:absolute;left:calc(var(--u)*51);right:0;top:0;bottom:0;display:grid;align-content:center;gap:calc(var(--u)*1.6);animation:rise .5s 1.75s cubic-bezier(.2,1.3,.5,1) backwards}@keyframes rise{from{transform:translateY(calc(var(--u)*4));opacity:0}}
 .told .lab{font-size:calc(var(--u)*2.4);font-weight:700}.told .who{font:400 calc(var(--u)*var(--f))/1.05 var(--big);color:var(--go);white-space:nowrap}.told .first{font-size:calc(var(--u)*2.5);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
-.board{list-style:none;margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*1.8);background:#fff;color:var(--ink);border-radius:calc(var(--u)*1.4);display:grid}.board li{display:grid;grid-template-columns:calc(var(--u)*3.4) minmax(0,1fr) auto;gap:var(--u);align-items:center;height:calc(var(--u)*3.9);font-size:calc(var(--u)*2.1);font-weight:500;border-top:1px solid var(--line)}.board li:first-child{border:0}.board b{font-weight:700}.board .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .hit{font-weight:700}.board .hit .p::before{content:"+1";background:var(--go);border-radius:99px;padding:.1em .5em;margin-right:.6em}
+.board{list-style:none;margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*1.8);background:#fff;color:var(--ink);border-radius:calc(var(--u)*1.4);display:grid}.board li{display:grid;grid-template-columns:calc(var(--u)*3.4) minmax(0,1fr) auto;gap:var(--u);align-items:center;height:calc(var(--u)*3.9);font-size:calc(var(--u)*2.1);font-weight:500;border-top:1px solid var(--line)}.board li:first-child{border:0}.board b{font-weight:700}.board .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .hit{font-weight:700}.board small{font-size:.85em;background:var(--go);border-radius:99px;padding:.1em .5em;margin-right:.6em}
 .fin{height:100%;display:grid;align-content:center;justify-items:center;gap:calc(var(--u)*1.6);text-align:center}.fin .pair{width:calc(var(--u)*24)}.fin h2{font-size:calc(var(--u)*2.8)}.fin .who{font:400 calc(var(--u)*var(--f))/1.05 var(--big);color:var(--go);white-space:nowrap;animation:slam .6s .5s cubic-bezier(.2,1.5,.5,1) backwards}@keyframes slam{from{transform:scale(3);opacity:0}}.fin .board{width:calc(var(--u)*46);text-align:left}
 .bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bits i{position:absolute;top:-4%;width:calc(var(--u)*1.1);height:calc(var(--u)*1.7);background:var(--c);animation:fall var(--t) var(--d) linear infinite backwards}@keyframes fall{to{transform:translateY(112vh) rotate(900deg)}}
 .miss{position:absolute;inset:calc(var(--u)*14) calc(var(--u)*14);text-align:center;font-size:calc(var(--u)*2.6);font-weight:700}
@@ -91,6 +93,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
   <section class="paper" id="setup"><h2>Whose eyes are in the game?</h2>
    <p class="dim">Photos are saved in this browser on this computer and are never uploaded. Phones only get the names. Keep this screen off the projector while you set up.</p>
    <label id="add"><b>Add photos</b><span class="dim">Choose several at once, or drop them here</span><input type="file" id="files" accept="image/*" multiple></label>
+   <div class="row"><label for="secs">Time to answer</label><select id="secs"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option></select></div>
    <p class="err" id="serr" role="alert"></p><p id="sinfo"></p><div id="set"></div>
    <div class="row"><button id="save">Save all to a file</button><label id="loadl" class="btn">Load from a file<input type="file" id="load"></label><button id="wipe">Delete every photo</button></div>
    <p class="dim">To use these photos in another browser or on another computer, save them to a file here and load it there. The file holds the photos themselves, so keep it private and don't put it on GitHub.</p></section>
@@ -100,7 +103,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.16</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.17</p>
  </aside>
 </main>
 <dialog id="edit" aria-labelledby="etitle"><form method="dialog">
@@ -143,13 +146,16 @@ const toBlob=c=>new Promise((y,n)=>c.toBlob(b=>b?y(b):n(Error('blob')),'image/jp
 let fb=null,uid='',room='',role='',synced=false,stops=[],G=norm(),players={},answers={},deck=null,deckIn=false,skew=0,mine=null,ansKey='',ansStop=null,ansReady=false,sig='',busyNow=false,photos=[],myName='';
 const at=(...p)=>fb.ref(fb.db,['eyes',room,...p].join('/')),now=()=>Date.now()+skew;
 const note=t=>{$('note').hidden=!t;$('note').textContent=t||''},fail=()=>note(night.RULES);
-function norm(d){d=d||{};return{phase:['ask','reveal','end'].includes(d.phase)?d.phase:'lobby',key:String(d.key||''),n:+d.n||0,of:+d.of||0,o:list(d.o).map(String),start:+d.start||0,right:d.right==null?-1:+d.right,win:d.win?{u:String(d.win.u),n:String(d.win.n),ms:+d.win.ms||0}:null,sc:list(d.sc).map(r=>({u:String(r.u),n:String(r.n),s:+r.s||0,r:+r.r||0}))}}
+function norm(d){d=d||{};return{phase:['ask','reveal','end'].includes(d.phase)?d.phase:'lobby',key:String(d.key||''),n:+d.n||0,of:+d.of||0,o:list(d.o).map(String),start:+d.start||0,end:+d.end||0,right:d.right==null?-1:+d.right,win:d.win?{u:String(d.win.u),n:String(d.win.n),ms:+d.win.ms||0}:null,sc:list(d.sc).map(r=>({u:String(r.u),n:String(r.n),s:+r.s||0,g:+r.g||0,k:+r.k||0,r:+r.r||0}))}}
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
+const fmt=n=>(+n||0).toLocaleString('en'),pts=n=>fmt(n)+(n==1?' point':' points');
 // two people with the same name become "Sam" and "Sam 2"
 function names(){const seen={},out={};for(const u of Object.keys(players).sort()){const n=nameOf(u),k=n.toLowerCase(),i=seen[k]=(seen[k]||0)+1;out[u]=i>1?n+' '+i:n}return out}
-// one point for each round won, best first. Equal points share a place. win holds the winner of each round, so a round can never count twice
-function standings(win=deck?.win){const nm=names(),c={};for(const u of Object.values(win||{}))c[u]=(c[u]||0)+1;
-  const a=Object.keys(players).map(u=>({u,n:nm[u],s:c[u]||0})).sort((x,y)=>y.s-x.s||x.n.localeCompare(y.n));for(const x of a)x.r=1+a.filter(y=>y.s>x.s).length;return a}
+// best first, equal points share a place. deck.tot holds each player's [points, right answers] from the rounds before the last one revealed,
+// and deck.last the points from that one, so revealing a round twice can never count it twice
+function totals(d){const o={};for(const[u,[s,k]]of Object.entries(d?.tot||{}))o[u]=[s,k];for(const[u,g]of Object.entries(d?.last?.g||{})){const x=o[u]||[0,0];o[u]=[x[0]+g,x[1]+1]}return o}
+function standings(gains){const nm=names(),c=totals(deck),g=gains&&deck?.last?.g||{};
+  const a=Object.keys(players).map(u=>({u,n:nm[u],s:c[u]?.[0]||0,k:c[u]?.[1]||0,g:g[u]||0})).sort((x,y)=>y.s-x.s||x.n.localeCompare(y.n));for(const x of a)x.r=1+a.filter(y=>y.s>x.s).length;return a}
 const champs=()=>G.sc.filter(x=>x.r==1&&x.s),tied=x=>G.sc.filter(y=>y.r==x.r).length>1;
 
 /* host: adding photos */
@@ -251,18 +257,20 @@ $('ecancel').onclick=()=>$('edit').close();
 /* host: running the game */
 const caller=()=>role=='caller';let retry=0;
 async function put(u){if(busyNow)return;busyNow=true;drawHost();try{await fb.update(at(),u);note('');return true}catch{fail();retry=Date.now()+3000}finally{busyNow=false;draw()}}
-const askObj=n=>({phase:'ask',key:deck.id+'-'+n+'-'+rnd(1e6),n,of:deck.list.length,o:deck.o,start:Math.round(now())+3400,sc:standings()});
+const askObj=n=>{const start=Math.round(now())+3400;return{phase:'ask',key:deck.id+'-'+n+'-'+rnd(1e6),n,of:deck.list.length,o:deck.o,start,end:start+deck.secs*1000,sc:standings()}};
+$('secs').value=(()=>{try{return localStorage.getItem('eyes.secs')}catch{}})()||'20';if(!$('secs').value)$('secs').value='20';$('secs').onchange=()=>{try{localStorage.setItem('eyes.secs',$('secs').value)}catch{}};
 function startGame(){const ok=photos.filter(okPic),o=optionsFor(ok);if(o.length<2)return;
   // photos that have been up least often come first
   const l=mix(ok).sort((a,b)=>(a.seen||0)-(b.seen||0));
-  deck={id:Date.now().toString(36),o,list:l.map(p=>({p:p.id,r:o.findIndex(n=>n.toLowerCase()==p.name.toLowerCase())})),win:{}};
+  deck={id:Date.now().toString(36),o,list:l.map(p=>({p:p.id,r:o.findIndex(n=>n.toLowerCase()==p.name.toLowerCase())})),secs:+$('secs').value,tot:{}};
   put({deck:JSON.stringify(deck),answers:null,game:askObj(1)})}
-const correct=()=>Object.entries(answers).filter(([u,a])=>players[u]&&+a.a===deck?.list[G.n-1]?.r).sort((a,b)=>a[1].t-b[1].t);
+const correct=()=>Object.entries(answers).filter(([u,a])=>players[u]&&a.t<=G.end+1000&&+a.a===deck?.list[G.n-1]?.r).sort((a,b)=>a[1].t-b[1].t);
 function reveal(){const q=deck?.list[G.n-1];if(!q||G.phase!='ask'||busyNow||!ansReady)return;
-  // only the fastest right answer scores
-  const f=correct()[0],win={...deck.win};delete win[G.n];if(f)win[G.n]=f[0];deck={...deck,win};
+  // the same scoring as Christmas trivia: 1,000 points for an instant right answer, falling to 500 as the time runs out
+  const right=correct(),f=right[0],g={};for(const[u,a]of right)g[u]=Math.round((1000-500*clamp((a.t-G.start)/(G.end-G.start),0,1))/10)*10;
+  const tot=deck.last&&deck.last.n!=G.n?totals(deck):deck.tot||{};deck={...deck,tot,last:{n:G.n,g}};
   const p=photos.find(x=>x.id==q.p);if(p){p.seen=(p.seen||0)+1;pics.put(p).catch(()=>{})}
-  put({deck:JSON.stringify(deck),game:{phase:'reveal',key:G.key,n:G.n,of:G.of,o:G.o,right:q.r,sc:standings(),...(f?{win:{u:f[0],n:names()[f[0]],ms:Math.max(0,Math.round(f[1].t-G.start))}}:{})}})}
+  put({deck:JSON.stringify(deck),game:{phase:'reveal',key:G.key,n:G.n,of:G.of,o:G.o,right:q.r,sc:standings(true),...(f?{win:{u:f[0],n:names()[f[0]],ms:Math.max(0,Math.round(f[1].t-G.start))}}:{})}})}
 const more=()=>!!deck&&G.n<deck.list.length,finish=()=>put({game:{phase:'end',key:G.key,n:G.n,of:G.of,sc:standings()}});
 $('next').onclick=()=>{if(!synced||busyNow||!deckIn)return;const p=G.phase;if(p=='lobby')startGame();else if(p=='ask')reveal();else if(p=='reveal')more()?put({game:askObj(G.n+1)}):finish();else put({game:{phase:'lobby'},answers:null})};
 $('skip').onclick=()=>{if(G.phase=='ask')more()?put({game:askObj(G.n+1)}):finish()};
@@ -272,10 +280,12 @@ twice($('wipe'),'Delete them all?',async()=>{await pics.clear().catch(()=>{});fo
 twice($('close'),'Close it for everyone?',()=>night.closeRoom(room).catch(()=>note("The room couldn't be closed. Try again.")));
 addEventListener('keydown',e=>{if(e.code=='Space'&&caller()&&!e.repeat&&!$('edit').open&&!e.target.closest?.('input,select,textarea,button,summary,a,label')){e.preventDefault();$('next').click()}});
 const active=()=>Object.keys(players).filter(u=>players[u]?.on),guessed=()=>Object.keys(answers).filter(u=>players[u]).length;
-// the round ends by itself at the first right answer, or once everyone has guessed
+// the round ends by itself when the time is up, or once everyone has guessed
 let allIn=0;
 function judge(){if(!caller()||!synced||G.phase!='ask'||busyNow||!ansReady||!deck||Date.now()<retry)return;
-  if(correct().length)return reveal();const a=active();if(now()>=G.start&&a.length&&a.every(u=>answers[u])){allIn=allIn||Date.now();if(Date.now()-allIn>900){allIn=0;reveal()}}else allIn=0}
+  if(now()>G.end+1300)return reveal();const a=active();if(now()>=G.start&&a.length&&a.every(u=>answers[u])){allIn=allIn||Date.now();if(Date.now()-allIn>900){allIn=0;reveal()}}else allIn=0}
+const hostPic=()=>{const q=deck?.list[G.n-1];return q&&photos.find(x=>x.id==q.p)};
+function hostStat(){$('hstat').textContent=G.phase=='ask'?(hostPic()?(now()<G.start?'Get ready. ':Math.max(0,Math.ceil((G.end-now())/1000))+' seconds left. ')+guessed()+' of '+active().length+' have guessed.':"This photo isn't saved in this browser. Run the game on the computer where you added it."):G.phase=='reveal'?(G.win?G.win.n+' was fastest, in '+secs(G.win.ms)+'.':'Nobody got it.'):'The winner is on the big screen.'}
 function drawHost(){
   const p=G.phase,ids=Object.keys(players),nm=names(),ok=photos.filter(okPic),few=optionsFor(ok).length<2,q=deck?.list[G.n-1],pic=q&&photos.find(x=>x.id==q.p);
   $('setup').hidden=p!='lobby';$('live').hidden=p=='lobby';$('skip').hidden=p!='ask';$('stop').hidden=p=='lobby'||p=='end';if(p!='lobby'&&$('edit').open)$('edit').close();
@@ -283,28 +293,31 @@ function drawHost(){
   $('next').textContent=!synced||!deckIn?'Connecting…':p=='lobby'?(few?'Add at least two people first':ids.length?'Start the game':'Waiting for players to join'):p=='ask'?'Reveal the answer now':p=='reveal'?(more()?'Next eyes':'Show the winner'):'Set up another game';
   if(p!='lobby'){$('hnum').textContent=p=='end'?'':'Eyes '+G.n+' of '+G.of;$('hpic').hidden=p=='end'||!pic;
     if(pic&&p!='end'){const u=p=='ask'?urlOf(pic.id+'e',pic.eye):urlOf(pic.id,pic.blob);if($('hpic').getAttribute('src')!=u)$('hpic').src=u}
-    $('hq').textContent=p=='ask'?'Whose eyes are they?':p=='reveal'?eyesOf(G.o[G.right]??''):champs().length?both(champs().map(x=>x.n))+(champs().length>1?' win':' wins')+' with '+plural(champs()[0].s,'point')+(champs().length>1?' each':''):'Nobody scored';
-    $('hstat').textContent=p=='ask'?(pic?guessed()+' of '+active().length+' have guessed. The first right answer ends the round.':"This photo isn't saved in this browser. Run the game on the computer where you added it."):p=='reveal'?(G.win?G.win.n+' was first, in '+secs(G.win.ms)+'.':'Nobody got it.'):'The winner is on the big screen.'}
+    $('hq').textContent=p=='ask'?'Whose eyes are they?':p=='reveal'?eyesOf(G.o[G.right]??''):champs().length?both(champs().map(x=>x.n))+(champs().length>1?' win':' wins')+' with '+pts(champs()[0].s)+(champs().length>1?' each':''):'Nobody scored';
+    hostStat()}
   $('phead').textContent=ids.length?plural(ids.length,'player'):'No players yet';const sc=Object.fromEntries(standings().map(x=>[x.u,x.s]));
   $('plist').replaceChildren(...ids.sort((a,b)=>nm[a].localeCompare(nm[b])).map(u=>{const b=el('button','','Remove');b.type='button';b.setAttribute('aria-label','Remove '+nm[u]);b.onclick=()=>fb.remove(at('players',u)).catch(fail);
-    return el('li',players[u].on?'':'off',el('span','n',nm[u]),el('span','dim',!players[u].on?'away':p=='ask'?(answers[u]?'guessed':'thinking'):p=='lobby'?'':plural(sc[u],'point')),b)}))}
+    return el('li',players[u].on?'':'off',el('span','n',nm[u]),el('span','dim',!players[u].on?'away':p=='ask'?(answers[u]?'guessed':'thinking'):p=='lobby'?'':pts(sc[u])),b)}))}
+
+// the time left, as a shrinking bar on the phones and the big screen
+function runClock(){const i=document.querySelector('.clock i');if(i)i.style.width=clamp((G.end-now())/(G.end-G.start),0,1)*100+'%'}
 
 /* phone */
 // phones wait for the photo to open on the big screen before they say who it was
 let holding=false,held='',holdT=0;
 function hold(){const k=G.phase+G.key;if(k==held)return;const live=held=='ask'+G.key;held=k;clearTimeout(holdT);holding=G.phase=='reveal'&&live;if(holding)holdT=setTimeout(()=>{holding=false;drawPlay()},2000)}
-function drawPlay(){if(synced)hold();
-  const p=G.phase,m=$('play'),lead=p=='ask'&&now()<G.start,has=mine?.key==G.key,x=G.sc.find(r=>r.u==uid),s=JSON.stringify([p,G.key,lead,has?mine.a:'',mine?.err||'',p=='ask'?0:G,holding,synced]);if(s==sig)return;sig=s;
-  const bar=()=>el('div','standing',el('b','',x?.s?(tied(x)?'Tied for '+nth(x.r):nth(x.r)+' place'):'No points yet'),el('span','',plural(x?.s||0,'point')));
+function drawPlay(){if(synced)hold();if(G.phase=='ask')runClock();
+  const p=G.phase,m=$('play'),lead=p=='ask'&&now()<G.start,late=p=='ask'&&now()>G.end+500,has=mine?.key==G.key,x=G.sc.find(r=>r.u==uid),s=JSON.stringify([p,G.key,lead,late,has?mine.a:'',mine?.err||'',p=='ask'?0:G,holding,synced]);if(s==sig)return;sig=s;
+  const bar=()=>el('div','standing',el('b','',x?.s?(tied(x)?'Tied for '+nth(x.r):nth(x.r)+' place'):'No points yet'),el('span','',pts(x?.s||0)));
   const card=(c,...k)=>m.replaceChildren(...(p=='lobby'||!synced?[]:[bar()]),el('div','paper card '+c,...k));
   if(!synced)return card('',el('strong','','Connecting…'));
-  if(p=='lobby')return card('',pair(1),el('strong','','You’re in, '+myName+'!'),el('p','','A pair of eyes comes up on the big screen. Be the first to tap the right name. You get one guess each time.'));
-  if(p=='ask')return m.replaceChildren(bar(),el('p','ask1','Whose eyes are they?'),el('p','lead',mine?.err&&!has?mine.err:lead?'Get ready. Eyes on the big screen!':has?'Locked in. That was your one guess.':'One guess. The fastest right answer scores.'),
-    el('div','picks',...G.o.map((n,i)=>{const b=el('button','pick'+(has&&mine.a==i?' on':''),n);b.disabled=lead||has;b.onclick=()=>send(i);return b})));
-  if(p=='reveal'){if(holding)return card('',pair(1),el('strong','','Look at the big screen!'));const who=eyesOf(G.o[G.right]??''),me=G.win?.u==uid,right=has&&mine.a==G.right;
-    return card(me?'yes':'',el('strong','',me?'You got it first!':right?'Right, but not first':has?'Not this time':'No guess'),el('p','','They were '+who+'.'),el('p','',me?'+1 point, in '+secs(G.win.ms)+'.':G.win?G.win.n+' got it in '+secs(G.win.ms)+'.':'Nobody got it.'))}
+  if(p=='lobby')return card('',pair(1),el('strong','','You’re in, '+myName+'!'),el('p','','A pair of eyes comes up on the big screen. Tap the right name as fast as you can. You get one guess each time, and faster right answers score more.'));
+  if(p=='ask')return m.replaceChildren(bar(),el('p','ask1','Whose eyes are they?'),el('p','lead',mine?.err&&!has?mine.err:lead?'Get ready. Eyes on the big screen!':has?'Locked in. That was your one guess.':late?'Time’s up!':'One guess. Faster right answers score more.'),el('div','clock',el('i')),
+    el('div','picks',...G.o.map((n,i)=>{const b=el('button','pick'+(has&&mine.a==i?' on':''),n);b.disabled=lead||late||has;b.onclick=()=>send(i);return b})));
+  if(p=='reveal'){if(holding)return card('',pair(1),el('strong','','Look at the big screen!'));const who=eyesOf(G.o[G.right]??''),me=G.win?.u==uid,right=has&&mine.a==G.right&&x?.g>0;
+    return card(right?'yes':'',el('strong','',right?'Correct!':has?'Not this time':'No guess'),right?el('span','pts','+'+fmt(x.g)):null,el('p','','They were '+who+'.'),el('p','',me?'You were the fastest, in '+secs(G.win.ms)+'.':G.win?G.win.n+' was the fastest, in '+secs(G.win.ms)+'.':'Nobody got it.'))}
   const c=champs(),won=c.some(r=>r.u==uid);
-  card(won?'yes':'',pair(1),el('strong','',won?c.length>1?'You tied for the win!':'You won!':x?.s?'You finished '+nth(x.r):'Game over'),el('p','',won?'The sharpest eyes in the room.':c.length?both(c.map(r=>r.n))+(c.length>1?' win':' wins')+' with '+plural(c[0].s,'point')+(c.length>1?' each.':'.'):'Nobody scored this time.'))}
+  card(won?'yes':'',pair(1),el('strong','',won?c.length>1?'You tied for the win!':'You won!':x?.s?'You finished '+nth(x.r):'Game over'),el('p','',won?'The sharpest eyes in the room.':c.length?both(c.map(r=>r.n))+(c.length>1?' win':' wins')+' with '+pts(c[0].s)+(c.length>1?' each.':'.'):'Nobody scored this time.'),el('p','',(x?.k||0)+' of '+G.of+' right'))}
 async function send(a){const key=G.key;if(mine?.key==key)return;mine={key,a};drawPlay();
   try{await fb.set(at('answers',key,uid),{a:String(a),t:fb.serverTimestamp()})}catch{if(G.key==key&&G.phase=='ask'){mine={key:'',err:"That guess didn't go through. Try again."};drawPlay()}else if(G.key==key){mine=null;sig='';drawPlay()}}}
 
@@ -323,16 +336,17 @@ function show2(p,open){const W=p.w,H=p.h,rot=p.rot||0,f=Math.min(46/W,44/H),iw=W
   const eyes=vars(el('div','lenses'+(open?' gone':''),...p.ovals.map((o,i)=>vars(el('div','lens',el('div','',img())),{l:(q[i].x-b.x)*k,t:(q[i].y-b.y)*k,w:q[i].w*k,h:q[i].h*k,cx:q[i].w*k/2,cy:q[i].h*k/2,px:(o.x+o.w/2)*iw,py:(o.y+o.h/2)*ih}))),base);
   return open?[vars(el('div','frame open',img()),{...base,cx:b.w*k/2,cy:b.h*k/2,px:iw/2+mid[0]*f,py:ih/2+mid[1]*f}),eyes]:[eyes]}
 const fit=(t,max,wide)=>Math.min(max,wide/([...t].length*.86)).toFixed(2);
-const board=(l,hit)=>el('ol','board',...l.map(x=>el('li',x.u==hit?'hit':'',el('b','',x.r),el('span','n',x.n),el('span','p',plural(x.s,'point')))));
+const board=l=>el('ol','board',...l.map(x=>el('li',x.g?'hit':'',el('b','',x.r),el('span','n',x.n),el('span','p',x.g?el('small','','+'+fmt(x.g)):null,fmt(x.s)))));
 const colors=['#c9f24b','#fff','#ff7ab0','#5fe0e6'];
 let beeped='';
 function cue(){const p=G.phase;if(!sound)return;if(sound.moved(p+'~'+G.key,p=='lobby')){if(p=='reveal'&&G.win)sound.play('result',1.75);else if(p=='end'&&champs().length)sound.play('champion',.4,true)}
-  if(p=='ask')for(const n of[3,2,1,0]){const due=G.start-n*1000-now(),id=G.key+n;if(due<250&&due>-400&&beeped!=id){beeped=id;n?sound.play('tick',Math.max(0,due)/1000,n):sound.play('ball',Math.max(0,due)/1000);break}}}
+  if(p=='ask')for(const n of[3,2,1,0]){const due=G.start-n*1000-now(),id=G.key+n;if(due<250&&due>-400&&beeped!=id){beeped=id;n?sound.play('tick',Math.max(0,due)/1000,n):sound.play('ball',Math.max(0,due)/1000);break}}
+  if(p=='ask')for(let n=5;n;n--){const due=G.end-n*1000-now(),id=G.key+'end'+n;if(due<250&&due>-400&&beeped!=id){beeped=id;sound.play('tick',Math.max(0,due)/1000,n);break}}}
 function drawScreen(){if(!synced||!deckIn)return;cue();fetchPic();
   const p=G.phase,left=p=='ask'?Math.ceil((G.start-now())/1000):0,ready=shown?.key==G.key,s=JSON.stringify([p,G.key,p=='ask'&&left>0?left:0,ready,p=='lobby'?[names(),local]:0,p=='end'?G.sc:0]);
   if(s!=sig){sig=s;const st=$('st');document.querySelector('.bits')?.remove();
     if(p=='lobby'){const nm=names(),ids=Object.keys(nm),k=ids.length>15?7:ids.length>8?9:ids.length>4?11:14,q=el('div','q',$('qr').firstElementChild?.cloneNode(true));
-      st.replaceChildren(el('div','lob',el('div','',el('h2','','Whose eyes are they?'),el('p','say',ids.length?'The first right answer scores.':'Join in, and your eyes appear here.'),
+      st.replaceChildren(el('div','lob',el('div','',el('h2','','Whose eyes are they?'),el('p','say',ids.length?'Faster right answers score more.':'Join in, and your eyes appear here.'),
         el('div','crowd',...ids.slice(0,24).map((u,i)=>{const d=el('div',here_.has(u)?'old':'',pair(i),el('p','',nm[u]));here_.add(u);d.style.setProperty('--k',k);return d})),ids.length>24?el('p','say','and '+(ids.length-24)+' more'):null,
         local===0?el('p','say','No photos in this browser yet. Add them on the host screen, on this same computer.'):null),
         el('div','side paper',el('h2','','Join on your phone'),q,el('div','r',room),el('p','',night.siteText()))))}
@@ -340,15 +354,15 @@ function drawScreen(){if(!synced||!deckIn)return;cue();fetchPic();
       st.replaceChildren(el('div','fin',pair(1),el('h2','',c.length?(c.length>1?'The sharpest eyes in the room belong to':'The sharpest eyes in the room'):'That’s a wrap'),w,c.length?board(G.sc.filter(x=>x.s).slice(0,5)):null));
       if(c.length){const b=el('div','bits',...Array.from({length:70},(_,i)=>{const x=el('i');x.style.cssText=`left:${rnd(100)}%;--c:${colors[i%4]};--t:${3+rnd(30)/10}s;--d:${rnd(40)/10}s`;return x}));$('screen').prepend(b)}}
     else{const miss=ready&&!shown.p?el('p','miss','This photo is saved in the browser where it was added. Open the big screen from the host screen, on that same computer.'):null;
-      if(p=='ask'){const f=el('div','foot',el('span','','Eyes '+G.n+' of '+G.of),el('span'));f.lastChild.id='say';
-        st.replaceChildren(el('div','head',left>0?'Get ready…':'Whose eyes are they?'),miss||(left>0||!ready?el('div','wait',pair(0,'shut'),left>0?el('b','',left):null):show2(shown.p,false)[0]),f)}
+      if(p=='ask'){const f=el('div','foot',el('span','','Eyes '+G.n+' of '+G.of),el('span'));f.lastChild.id='say';const c=el('div','clock',el('i'));
+        st.replaceChildren(el('div','head',left>0?'Get ready…':'Whose eyes are they?'),miss||(left>0||!ready?el('div','wait',pair(0,'shut'),left>0?el('b','',left):null):show2(shown.p,false)[0]),c,f)}
       else{const n=G.o[G.right]??'',t=eyesOf(n),i=t.lastIndexOf(' '),w=el('div','who',t.slice(0,i));w.style.setProperty('--f',fit(t.slice(0,i),6.5,40));const l=G.sc.filter(x=>x.s).slice(0,5);
-        st.replaceChildren(...(!miss&&ready?show2(shown.p,true):[]),el('div','told',el('div','',el('p','lab','They were'),w,el('p','lab','eyes!')),el('p','first',G.win?G.win.n+' was first, in '+secs(G.win.ms)+'!':'Nobody got that one!'),l.length?board(l,G.win?.u):null))}}}
-  if(p=='ask'&&left<=0&&$('say'))$('say').textContent=guessed()+' of '+active().length+' have guessed'}
+        st.replaceChildren(...(!miss&&ready?show2(shown.p,true):[]),el('div','told',el('div','',el('p','lab','They were'),w,el('p','lab','eyes!')),el('p','first',G.win?G.win.n+' was the fastest, in '+secs(G.win.ms)+'!':'Nobody got that one!'),l.length?board(l):null))}}}
+  if(p=='ask')runClock();if(p=='ask'&&left<=0&&$('say'))$('say').textContent=guessed()+' of '+active().length+' have guessed'}
 $('full').onclick=night.toggleFull;
 
 function draw(){if(role=='caller'){drawHost();judge()}else if(role=='screen')drawScreen();else if(role)drawPlay()}
-setInterval(()=>{if(role&&synced&&G.phase=='ask')role=='caller'?judge():draw()},100);setInterval(checkLocal,2000);
+setInterval(()=>{if(role&&synced&&G.phase=='ask'){if(role=='caller'){judge();if(G.phase=='ask')hostStat()}else draw()}},100);setInterval(checkLocal,2000);
 
 /* rooms */
 function show(id){for(const i of['gate','caller','play','screen'])$(i).hidden=i!=id;$('leave').hidden=id=='gate';$('full').hidden=id!='screen'||!night.canFull();$('where').textContent=id=='gate'?'':'Room '+room}
