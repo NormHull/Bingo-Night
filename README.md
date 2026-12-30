@@ -1,6 +1,6 @@
 # Game night: bingo, Christmas trivia, Who's most likely to, Picture Bingo and Whose Eyes?
 
-Version 3.19 (last changed in v3.19)
+Version 3.22 (last changed in v3.22)
 
 Five live party games on one website. One person runs the game on a computer, everyone else plays on a phone, and a projector or TV shows the big screen. Players don't need an account. They join once, and their phones follow you from game to game.
 
@@ -220,10 +220,10 @@ Phones shrink each photo before sending it, and the location saved inside it is 
 **Add the photos (you can do this days before)**
 
 1. Open a room on the computer you'll use on the night, and pick **Whose Eyes?**.
-2. Click **Add photos** and choose one photo of each person. A close, sharp photo works best, because the eyes fill the big screen. JPG and PNG both work. HEIC photos from an iPhone may need saving as JPG first.
+2. Click **Add photos** and choose one photo of each person. A close, sharp photo works best, because the eyes appear large on the face of a Christmas elf on the big screen. The edges are soft, so they blend into its face. JPG and PNG both work. HEIC photos from an iPhone may need saving as JPG first.
 3. Draw an oval around each eye by dragging across it. For the second eye you can just click its middle, and it gets an oval the same size. Drag an oval to move it, or its dots to resize it. Then type whose eyes they are and save. The next photo opens by itself. If the photo's file name is a first name, the name is filled in for you.
 4. If the head is tilted, click **Level the eyes** once both ovals are on. The photo turns until the eyes are level. You can also turn it yourself with the **Turn the photo** slider. At the reveal, the photo turns back to the way it was taken.
-5. You need at least two different people, and more is better. You can add several photos of the same person with the same name. Click a photo to change it.
+5. You need at least two different people, and more is better. Each photo is its own round, so for a longer game add two or more photos of each person and give them exactly the same name. The name still appears once on the phones, and the game keeps photos of the same person apart where it can. Files named `Sam 1.jpg` and `Sam 2.jpg` both fill in Sam. Click a photo to change it.
 6. Photos you marked with a box in version 3.13 are kept, but each one needs its ovals. Click it, adjust the two ovals and save.
 
 **Moving the photos to another browser or computer**
@@ -295,6 +295,9 @@ Each file's first lines give its version and the version it last changed in. The
 
 | Version | What changed | Files to replace |
 | --- | --- | --- |
+| 3.22 | Whose Eyes?: the elf's skin stays the same color in every round | `eyes.html`. Replace the other pages too if you want their version numbers to match |
+| 3.21 | Whose Eyes?: the eyes appear on the face of a Christmas elf on the big screen | `eyes.html`. Replace the other pages too if you want their version numbers to match |
+| 3.20 | Whose Eyes?: easier to add two photos of each person, which are kept apart in the game | `eyes.html`. Replace the other pages too if you want their version numbers to match |
 | 3.19 | Picture Bingo: a photo sent while a winner is being announced waits, and goes through when the round carries on. Christmas trivia and Whose Eyes?: the final score counts only the rounds you played. Who's most likely to: prompts ending in "a.m." keep their last period | `picture.html`, `trivia.html`, `eyes.html` and `likely.html`. Replace the other pages too if you want their version numbers to match |
 | 3.18 | Whose Eyes?: phones no longer show new points before the big screen's reveal | `eyes.html`. Replace the other pages too if you want their version numbers to match |
 | 3.17 | Whose Eyes?: the same scoring as Christmas trivia, with a time limit | `eyes.html` and `index.html`. Replace the other pages too if you want their version numbers to match |
