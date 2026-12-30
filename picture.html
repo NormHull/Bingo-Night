@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Picture Bingo, picture.html, v3.12 (last changed in v3.12) -->
+<!-- Picture Bingo, picture.html, v3.19 (last changed in v3.19) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Picture Bingo</title>
-<meta name="version" content="3.12">
+<meta name="version" content="3.19">
 <meta name="description" content="A bingo card of things to find. Photograph them on your phone before anyone else does.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;700&display=swap">
@@ -90,7 +90,7 @@ dialog>div{display:grid;gap:12px}dialog .shot{border-radius:10px;overflow:hidden
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.12</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.19</p>
  </aside>
 </main>
 <main id="play" hidden></main>
@@ -238,10 +238,21 @@ async function shrink(f){const url=URL.createObjectURL(f);try{const im=new Image
     const s=c.toDataURL('image/jpeg',q);if(s.length<=110000)return s;q>.45?q-=.1:z*=.85}throw Error('big')}finally{URL.revokeObjectURL(url)}}
 async function snap(f,i,k){const mark=sending[i]={},old=shot[i];let s;drawPlay();
   try{s=await shrink(f)}catch{if(sending[i]==mark)delete sending[i];note('That file couldn’t be read as a photo. Try again.');return drawPlay()}
-  if(G.key!=k||sending[i]!=mark)return;note('');shot[i]=s;
-  try{await fb.update(at(),{[`pics/${k}/${uid}/${i}`]:s,[`marks/${k}/${uid}/${i}`]:fb.serverTimestamp()})}
-  catch{if(G.key==k&&sending[i]==mark){if(old)shot[i]=old;else delete shot[i];note(G.phase=='play'?'That photo didn’t go through. Try again.':'That photo came in after the round stopped.')}}
-  if(G.key==k&&sending[i]==mark)delete sending[i];drawPlay()}
+  if(G.key!=k||sending[i]!=mark)return;note('');shot[i]=s;Object.assign(mark,{k,old,tries:0});push(i)}
+// the round pauses while a winner is up, and Firebase takes no photos then. One that is on its way waits here until the round carries on
+const HELD='The round is paused. Your photo will be sent if it carries on.';
+function drop(i){const m=sending[i];if(m.old)shot[i]=m.old;else delete shot[i];delete sending[i]}
+async function push(i){const m=sending[i],s=shot[i],live=()=>G.key==m.k&&sending[i]==m;m.held=false;
+  if(placed(uid)){drop(i);return drawPlay()}
+  if(G.phase!='play'){m.held=true;note(HELD);return drawPlay()}
+  drawPlay();
+  try{await fb.update(at(),{[`pics/${m.k}/${uid}/${i}`]:s,[`marks/${m.k}/${uid}/${i}`]:fb.serverTimestamp()})}
+  catch{if(!live())return;if(G.phase!='play')return push(i);
+    // refused, but this phone thinks the round is on: the pause may not have reached it yet, or may just have ended
+    if(m.tries++<3){m.held=true;return void setTimeout(()=>{if(live()&&m.held)push(i)},700)}
+    drop(i);note('That photo didn’t go through. Try again.');return drawPlay()}
+  if(live())delete sending[i];drawPlay()}
+function carryOn(was){if(was==G.phase)return;if(was=='end')note('');if(G.phase=='play')for(const i of Object.keys(sending))if(sending[i].held)push(i)}
 // after a reload, get this phone's pictures back
 function mineBack(){const k=G.key;for(let i=0;i<25;i++){if(!marks[uid]?.[i]){if(!sending[i])delete shot[i]}else if(!shot[i]&&!sending[i])fb.get(at('pics',k,uid,i)).then(s=>{const v=String(s.val()||'');if(k==G.key&&!shot[i]&&v.startsWith('data:image/jpeg;base64,')){shot[i]=v;drawPlay()}}).catch(()=>{})}}
 
@@ -291,7 +302,7 @@ function enter(r,as){room=r;role=as;show(as=='player'?'play':as);history.replace
   if(as!='player'){$('room').textContent=r;$('qr').innerHTML=night.qrSvg(r);stops.push(fb.onValue(at('players'),s=>{players=s.val()||{};draw()},fail))}
   else{let seen=false;stops.push(fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player')exit('The caller removed you from the game.',true)},300)},()=>{}))}
   draw();const closed=()=>exit(as!='player'?'That room was closed.':'The caller closed the room.',true),denied=()=>exit(night.RULES,true);
-  stops.push(night.follow(r,'picture',as,{closed,denied}),fb.onValue(at('game'),s=>{if(!s.exists())return closed();const was=G.phase;G=norm(s.val());synced=true;if(was!=G.phase)shut();watchRound();draw()},denied));
+  stops.push(night.follow(r,'picture',as,{closed,denied}),fb.onValue(at('game'),s=>{if(!s.exists())return closed();const was=G.phase;G=norm(s.val());synced=true;if(was!=G.phase)shut();watchRound();if(role=='player')carryOn(was);draw()},denied));
   let was=false,late=setTimeout(()=>note("Can't reach the game yet. Still trying…"),8000);
   stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{if(s.val()){clearTimeout(late);note('');if(as=='player'){fb.onDisconnect(at('players',uid,'on')).set(false).catch(()=>{});here()}was=true}else if(was)note('Connection lost. Reconnecting…')}));awake()}
 $('copy').onclick=async()=>{const u=night.joinUrl(room);try{await navigator.clipboard.writeText(u);$('copy').textContent='Copied'}catch{$('copy').textContent=u}setTimeout(()=>$('copy').textContent='Copy join link',4000)};

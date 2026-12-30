@@ -1,4 +1,4 @@
-// Game night, sound.js, v3.12 (new in v3.12)
+// Game night, sound.js, v3.19 (last changed in v3.12)
 // The big screen's sound effects for every game, with their mute button and volume. Only the big screen plays them.
 // They are all made here in code, so there are no audio files.
 

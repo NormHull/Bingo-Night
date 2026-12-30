@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Christmas trivia, trivia.html, v3.12 (last changed in v3.12) -->
+<!-- Christmas trivia, trivia.html, v3.19 (last changed in v3.19) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Christmas trivia</title>
-<meta name="version" content="3.12">
+<meta name="version" content="3.19">
 <meta name="description" content="Live Christmas trivia: a host screen, a big screen for the room, and answers from everyone's phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
@@ -70,7 +70,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.12</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.19</p>
  </aside>
 </main>
 
@@ -138,7 +138,7 @@ let fb=null,uid='',room='',role='',synced=false,stops=[],G={phase:'lobby'},playe
 const at=(...p)=>fb.ref(fb.db,['trivia',room,...p].join('/')),now=()=>Date.now()+skew;
 const note=t=>{$('note').hidden=!t;$('note').textContent=t||''};
 const list=x=>Array.isArray(x)?x:Object.values(x||{});
-function norm(d){d=d||{};const quick=list(d.quick).slice(0,3).map(x=>({name:String(x?.name||'Player'),ms:Math.max(0,+x?.ms||0)}));return{quick,phase:['ask','reveal','board','end'].includes(d.phase)?d.phase:'lobby',id:String(d.id||''),key:String(d.key||''),n:+d.n||0,of:+d.of||0,c:String(d.c||''),q:String(d.q||''),o:list(d.o).slice(0,4).map(String),start:+d.start||0,end:+d.end||0,right:d.right==null?-1:+d.right,counts:list(d.counts).map(Number),fast:quick[0]?.name||'',win:String(d.win||'')}}
+function norm(d){d=d||{};const quick=list(d.quick).slice(0,3).map(x=>({name:String(x?.name||'Player'),ms:Math.max(0,+x?.ms||0)}));return{quick,phase:['ask','reveal','board','end'].includes(d.phase)?d.phase:'lobby',id:String(d.id||''),key:String(d.key||''),n:+d.n||0,of:+d.of||0,done:+d.done||0,c:String(d.c||''),q:String(d.q||''),o:list(d.o).slice(0,4).map(String),start:+d.start||0,end:+d.end||0,right:d.right==null?-1:+d.right,counts:list(d.counts).map(Number),fast:quick[0]?.name||'',win:String(d.win||'')}}
 const fail=()=>note(night.RULES);
 const secs=ms=>(ms/1000).toFixed(1);
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
@@ -168,7 +168,7 @@ function build(){
 
 /* host: running the game */
 const caller=()=>role=='caller';
-const askObj=n=>{const q=deck.list[n-1],start=Math.round(now())+3500;return{phase:'ask',id:deck.id,key:deck.id+'-'+n+'-'+rnd(1e6),n,of:deck.list.length,c:q.c,q:q.q,o:q.o,start,end:start+deck.secs*1000}};
+const askObj=n=>{const q=deck.list[n-1],start=Math.round(now())+3500;return{phase:'ask',id:deck.id,key:deck.id+'-'+n+'-'+rnd(1e6),n,of:deck.list.length,done:G.done,c:q.c,q:q.q,o:q.o,start,end:start+deck.secs*1000}};
 async function put(u){if(busyNow)return;busyNow=true;drawHost();try{await fb.update(at(),u);note('')}catch{fail()}finally{busyNow=false;draw()}}
 function startGame(){const l=build();if(!l.length){$('serr').textContent='Tick at least one category, or add your own questions.';return}$('serr').textContent='';
   deck={id:newRoom()+Date.now().toString(36),secs:+$('secs').value,list:l};put({deck:JSON.stringify(deck),answers:null,scores:null,game:askObj(1)})}
@@ -179,8 +179,9 @@ function reveal(){
     if(ok){const f=Math.min(1,Math.max(0,(a.t-G.start)/(G.end-G.start)));g=Math.round((1000-500*f)/10)*10;quick.push({name:nameOf(u),ms:Math.max(0,Math.round(a.t-G.start))})}
     sc[u]={s:(+p.s||0)+g,g,k:(+p.k||0)+(ok?1:0)}}
   for(const p of ranks(sc))sc[p.u].r=p.r;
-  put({scores:sc,game:{...G,phase:'reveal',right:q.r,counts,quick:quick.sort((a,b)=>a.ms-b.ms).slice(0,3),win:''}})}
-const finish=()=>{const r=ranks();put({game:{...G,phase:'end',win:r.filter(p=>p.r==1&&p.s).map(p=>p.name).slice(0,3).join(' and ')}})};
+  put({scores:sc,game:{...G,phase:'reveal',done:G.done+1,right:q.r,counts,quick:quick.sort((a,b)=>a.ms-b.ms).slice(0,3),win:''}})}
+// the final score is out of the questions that were answered, not the ones planned or skipped
+const finish=()=>{const r=ranks();put({game:{...G,phase:'end',of:G.done,win:r.filter(p=>p.r==1&&p.s).map(p=>p.name).slice(0,3).join(' and ')}})};
 const more=()=>deck&&G.n<deck.list.length;
 $('next').onclick=()=>{if(!synced||busyNow)return;const p=G.phase;
   if(p=='lobby')startGame();else if(p=='ask')reveal();else if(p=='reveal')more()?put({game:{...G,phase:'board'}}):finish();else if(p=='board')more()?put({game:askObj(G.n+1)}):finish();
@@ -215,7 +216,7 @@ function drawPlay(){
   if(p=='ask'){const q=el('p','q',G.q);if(lead)return m.replaceChildren(q,el('p','','Get ready…'));
     const b=answersFor(G.o);b.forEach((x,i)=>{x.disabled=has||late;if(has&&mine.a==i)x.classList.add('mine');x.onclick=()=>send(i)});
     return m.replaceChildren(q,...b,el('p','',mine?.err&&!has?mine.err:has?'Locked in. Waiting for everyone else…':late?"Time's up!":''))}
-  if(p=='end'){const won=my.r==1&&my.s;return card(won?'yes':'',el('strong','',won?'You won!':my.r?'You finished #'+my.r:'Game over'),el('p','',fmt(my.s)+' points, '+(my.k||0)+' of '+G.of+' right'),el('p','',G.win&&!won?G.win+(G.win.includes(' and ')?' win.':' wins.'):'Merry Christmas!'))}
+  if(p=='end'){const won=my.r==1&&my.s;return card(won?'yes':'',el('strong','',won?'You won!':my.r?'You finished #'+my.r:'Game over'),el('p','',fmt(my.s)+' points'+(G.of?', '+(my.k||0)+' of '+G.of+' right':'')),el('p','',G.win&&!won?G.win+(G.win.includes(' and ')?' win.':' wins.'):'Merry Christmas!'))}
   const ok=has&&mine.a==G.right,right=el('p','','Answer: '+(G.o[G.right]??''));
   if(ok)return card('yes',el('strong','','Correct!'),el('span','pts','+'+fmt(my.g)),el('p','',my.r?"You're #"+my.r:''));
   card('no',el('strong','',has?'Not this time':'No answer'),right,el('p','',my.r?"You're #"+my.r+' with '+fmt(my.s)+' points':''))}

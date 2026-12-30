@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Who's most likely to, likely.html, v3.12 (last changed in v3.12) -->
+<!-- Who's most likely to, likely.html, v3.19 (last changed in v3.19) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Who's most likely to</title>
-<meta name="version" content="3.12">
+<meta name="version" content="3.19">
 <meta name="description" content="A prompt comes up and everyone secretly votes for the person who fits it best.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Titan+One&display=swap">
@@ -102,7 +102,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.12</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.19</p>
  </aside>
 </main>
 <main id="play" hidden aria-live="polite"></main>
@@ -142,7 +142,9 @@ function standings(gain={}){const nm=names(),a=Object.keys(players).map(u=>({u,n
 /* caller: the prompts */
 const bank=Object.fromEntries(Object.entries(window.likelyPrompts||{}).filter(([,v])=>Array.isArray(v)).map(([k,v])=>[k,v.filter(x=>typeof x=='string'&&x.trim())])),EDS=Object.keys(bank);
 const known=new Set(Object.values(bank).flat());
-const tidy=s=>s.trim().replace(/^who(['’]s| is)( the)? most likely to\b[\s.…:]*/i,'').replace(/[?.\s]+$/,'').slice(0,140);
+// a prompt has no full stop of its own, unless it ends in something like a.m.
+const abbr=s=>/(^|[^a-z.])([a-z]\.)+[a-z]$/i.test(s)?s+'.':s,stop=q=>q.endsWith('.')?q:q+'.';
+const tidy=s=>abbr(s.trim().replace(/^who(['’]s| is)( the)? most likely to\b[\s.…:]*/i,'').replace(/[?.\s]+$/,'')).slice(0,140);
 const typed=()=>[...new Set($('list').value.split('\n').map(tidy).filter(Boolean))];
 function pickNew(ed,own){const used=new Set(store.get('used',[])),all=(bank[ed]||[]).filter(q=>!deck.hist.some(h=>h.q==q)&&G.q!=q),n=Math.max(0,+$('num').value-own.length);
   return[...own,...[...mix(all.filter(q=>!used.has(q))),...mix(all.filter(q=>used.has(q)))].slice(0,n)]}
@@ -215,10 +217,10 @@ function drawPlay(){
     return m.replaceChildren(bar,el('div','',el('p','lead',LEAD),el('p','deed',G.q+'?')),el('div','picks',...o.map(([u,n])=>{const b=el('button','pick'+(u==my?' on':''),n+(u==uid?' (you)':''));b.setAttribute('aria-pressed',u==my);b.onclick=()=>vote(u);return b})),el('p','',mine?.err||(my?'Got it. Tap another name to change your mind.':'Tap the name you think most people will pick.')))}
   if(p=='reveal'){const w=top(G.res),me=G.res.find(r=>r.u==uid),won=w.some(r=>r.u==uid),hit=w.some(r=>r.u==my);
     return card(hit?'me':'',el('strong','',!w.length?'Nobody voted':hit?'+1 point!':'No point this time'),w.length?el('p','',hit?'You voted with the majority.':my?'You weren’t with the majority on this one.':'You didn’t vote on this one.'):null,
-      w.length?el('p','',(won?w.length>1?'You tied for':'The room picked you as':both(w.map(r=>r.n))+(w.length>1?' tied for':' is'))+' most likely to '+G.q+'.'):null,me?el('p','','You got '+plural(me.v,'vote')+'.'):null)}
+      w.length?el('p','',(won?w.length>1?'You tied for':'The room picked you as':both(w.map(r=>r.n))+(w.length>1?' tied for':' is'))+' most likely to '+stop(G.q)):null,me?el('p','','You got '+plural(me.v,'vote')+'.'):null)}
   if(holding)return m.replaceChildren(el('div','paper card',el('strong','','And the winner is…'),el('p','','Look at the big screen!')));
   const a=G.aw.find(r=>r.u==uid),best=x&&x.r==1&&x.s;
-  card(best?'me':'',el('strong','',best?(tiedAt(x)?'You tied for the win!':'You won!'):x?'You finished '+placeOf(x):'Game over'),el('p','',plural(x?.s||0,'point')+' from '+plural(G.n,'prompt')+'.'),a?el('p','','The room says you’re most likely to '+a.q+'.'):null)}
+  card(best?'me':'',el('strong','',best?(tiedAt(x)?'You tied for the win!':'You won!'):x?'You finished '+placeOf(x):'Game over'),el('p','',plural(x?.s||0,'point')+' from '+plural(G.n,'prompt')+'.'),a?el('p','','The room says you’re most likely to '+stop(a.q)):null)}
 async function vote(u){const key=G.key,was=mine;mine={key,u};drawPlay();try{await fb.set(at('votes',key,uid),u)}catch{if(G.key==key){mine={...was,err:'That vote didn’t count. Voting may have closed.'};drawPlay()}}}
 
 /* big screen */
