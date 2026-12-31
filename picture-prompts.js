@@ -1,4 +1,4 @@
-// Picture Bingo, picture-prompts.js, v3.22 (last changed in v3.4)
+// Picture Bingo, picture-prompts.js, v3.27 (last changed in v3.27)
 //
 // Edit, add or remove things to photograph here. Keep them short, because they
 // have to fit in a small square on a phone. Each edition needs at least 25.
@@ -109,5 +109,34 @@ window.picturePrompts = {
     "Someone peeking at the presents",
     "A Christmas hug",
     "Someone being a snow globe",
+  ],
+  "Custom": [
+    "Someone in a Christmas sweater",
+    "Something red, green and gold",
+    "A human Christmas tree",
+    "Something sparkly",
+    "Someone wearing a bow",
+    "Something that smells of Christmas",
+    "A star",
+    "Twinkling lights",
+    "A snowman made of anything",
+    "A Christmas card you wrote to Grandma and Grandpa",
+    "Something wrapped",
+    "A stocking or a sock",
+    "A paper snowflake",
+    "Take a Christmas card style photo of 5 people",
+    "Something with snow on it",
+    "Someone on the nice list",
+    "An angel",
+    "A Christmas hug",
+    "Pair of mittens",
+    "Baby Jesus",
+    "A Bible opened to the Christmas story",
+    "Footprints in the snow",
+    "Recreate the “Home Alone” scream",
+    "Best reindeer impression",
+    "Something that jingles",
+    "A Santa beard made of anything",
+    "Someone's “just what I wanted” face",
   ],
 };
