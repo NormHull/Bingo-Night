@@ -1,12 +1,15 @@
-// Christmas movie quotes, quotes.js, v3.24 (last changed in v3.24)
+// Christmas movie quotes, quotes.js, v3.25 (last changed in v3.25)
+//
+// There are two lists. "movieQuotes" is for Name the movie. "movieLines", further down, is for Name the quote.
 //
 // Edit, add or remove quotes here. Each quote sits under the movie it comes from:
 //   "The quote",
-// The game shows the quote and four movies: the right one and three others from this file, picked at random.
+// Name the movie shows a quote and four movies. Name the quote shows a movie and four quotes. The wrong answers are
+// picked at random from the other movies. In Name the quote, they can come from either list.
 // If a quote is also close to a line in another movie, name that movie after it, so it's never offered as a wrong answer:
 //   ["The quote", "The other movie"],
 // If a quote contains a double quote, write it as \"
-// Keep at least four movies and 30 quotes, so the longest game still fits.
+// Keep at least four movies and 30 quotes in each list, so the longest game still fits.
 //
 // Anyone can read this file on the web, answers included.
 window.movieQuotes = {
@@ -142,5 +145,109 @@ window.movieQuotes = {
   ],
   "Die Hard": [
     "Now I have a machine gun. Ho ho ho.",
+  ],
+};
+
+// Name the quote: the right answers. None of these are in the list above.
+window.movieLines = {
+  "Christmas Vacation": [
+    "You couldn't hear a dump truck driving through a nitroglycerin plant.",
+    "Welcome to our home, what's left of it.",
+    "Oh dear, did I break wind?",
+    "He's got a lip fungus they ain't identified yet.",
+    "My cousin-in-law, whose heart is bigger than his brain.",
+    "It's a beaut, Clark! It's a beaut!",
+    "You want to hurry this up, Clark? I'm freezing my baguettes off.",
+  ],
+  "Home Alone": [
+    ["Fuller, go easy on the Pepsi.", "Home Alone 2"],
+    ["All the great ones leave their mark. We're the Wet Bandits!", "Home Alone 2"],
+    "I got you milk, eggs and fabric softener.",
+    "Did I burn down the joint? I don't think so.",
+    "When I grow up and get married, I'm living alone.",
+    ["Kevin, you are such a disease.", "Home Alone 2"],
+    "Mom, does Santa Claus have to go through customs?",
+  ],
+  "Home Alone 2": [
+    "Don't make promises you can't keep.",
+    "You can't be too careful when it involves underwear.",
+    "If you need somebody to trust, it can be me. I won't forget to remember you.",
+    "Who would want to soak a rope in kerosene?",
+    ["You guys give up? Have you had enough pain?", "Home Alone"],
+    ["Yikes! I did it again!", "Home Alone"],
+  ],
+  "How the Grinch Stole Christmas": [
+    "I'm not ready. It's too much, too soon!",
+    "Denial is to be expected in the face of pure evil.",
+    "We did our worst, and that's all that matters.",
+    "I believe I'm here to accept an award of some kind.",
+    "He had hair. Not pleasant. He shed. Not right.",
+    "Vengeance! I mean... presents... I suppose.",
+    "Cut, print, check the gate, moving on.",
+  ],
+  "Elf": [
+    "Francisco! That's fun to say! Francisco.",
+    "Have you seen these toilets? They're ginormous!",
+    "I'm in love, I'm in love, and I don't care who knows it!",
+    "What about Santa's cookies? I suppose parents eat those, too?",
+    "Watch out, the yellow ones don't stop!",
+    "You stink! You smell like beef and cheese.",
+    "I painted a picture of a butterfly!",
+    "What's more vulnerable than a peach?",
+  ],
+  "The Santa Clause": [
+    "What's all this boo-hooin' going on here?",
+    "How come you don't have a beard?",
+    "Well, Neil's head comes to a point.",
+    "Then I guess the break is over! Back to work.",
+    "How do reindeer fly? They don't have any wings.",
+    "We're getting the Disney Channel now. Merry Christmas.",
+    "I'm just about this close to taking all those presents back up the chimney.",
+  ],
+  "The Polar Express": [
+    "Take a break, kid! How 'bout a nice, good hot cup of Joe?",
+    "We made it! With five minutes to spare! We made it!",
+    "Better fix that hole in your pocket.",
+    "On Christmas Eve, many years ago, I lay quietly in my bed.",
+    "Of course we're taking the pneumatic. It's the only way to get to the square on time.",
+    "Wow, look at all those presents! I want all of 'em!",
+  ],
+  "It's a Wonderful Life": [
+    "Strange, isn't it? Each man's life touches so many other lives.",
+    "No, we don't use money in heaven.",
+    "Well, you look about the kind of angel I'd get.",
+    "Attaboy, Clarence!",
+    "Happy New Year to you, in jail!",
+    "Bread... that this house may never know hunger.",
+    "Why, she lights up like a firefly whenever you are around.",
+    "Well, in my book he died a much richer man than you'll ever be!",
+  ],
+  "A Christmas Story": [
+    "They looked at me as if I had lobsters crawling out of my ears.",
+    "Over the years I got to be quite a connoisseur of soap.",
+    "He looks like a deranged Easter Bunny.",
+    "Wow! Whoopee! A zeppelin!",
+  ],
+  "The Muppet Christmas Carol": [
+    "No, I'm a large absent-minded spirit!",
+    "It's all right. This is culture!",
+    "How would the bookkeepers like to be suddenly unemployed?",
+  ],
+  "Miracle on 34th Street": [
+    "Not only is there such a person, but here I am to prove it.",
+    "Your Honor, every one of these letters is addressed to Santa Claus.",
+  ],
+  "Jingle All the Way": [
+    "I'm gonna deck your halls, bub.",
+    "I work for the post office, so you know I'm not stable!",
+  ],
+  "The Nightmare Before Christmas": [
+    "I'm afraid I've made a terrible mess of your holiday.",
+  ],
+  "Rudolph the Red-Nosed Reindeer": [
+    "Even among misfits you're a misfit.",
+  ],
+  "A Charlie Brown Christmas": [
+    "My own dog, gone commercial. I can't stand it!",
   ],
 };
