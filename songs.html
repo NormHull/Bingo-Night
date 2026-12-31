@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- Christmas songs, songs.html, v3.26 (last changed in v3.26) -->
+<!-- Christmas songs, songs.html, v3.29 (last changed in v3.29) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Christmas songs</title>
-<meta name="version" content="3.26">
-<meta name="description" content="Name the Christmas song from a lyric: a host screen, a big screen for the room, and answers from everyone's phone.">
+<meta name="version" content="3.29">
+<meta name="description" content="Name the Christmas song from a lyric: a caller screen, a big screen for the room, and answers from everyone's phone.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700&display=swap">
 <style>
@@ -69,7 +69,7 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.26</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.29</p>
  </aside>
 </main>
 
@@ -93,7 +93,8 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 .tix{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1);justify-content:center}.tk{background:var(--c);color:var(--t);font-weight:700;font-size:max(14px,calc(var(--u)*1.9));padding:calc(var(--u)*.7) calc(var(--u)*2);-webkit-mask:radial-gradient(circle at 0 50%,#0000 calc(var(--u)*.7),#000 calc(var(--u)*.75)) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 calc(var(--u)*.7),#000 calc(var(--u)*.75)) right/51% 100% no-repeat}.tk.in{animation:up .5s cubic-bezier(.2,1.6,.5,1)}.tix .more{align-self:center}.lob .side{padding:calc(var(--u)*2);width:calc(var(--u)*40);text-align:center;display:grid;gap:calc(var(--u)*.9);justify-items:center}
 .lob .side h2{font-size:calc(var(--u)*3.6)}.lob .side .r{font:700 calc(var(--u)*6)/1 Rubik,sans-serif;letter-spacing:.07em;color:var(--red)}.lob .side p{font-size:max(14px,calc(var(--u)*1.7));overflow-wrap:anywhere}.lob .q{width:calc(var(--u)*20)}.lob .q svg{display:block;width:100%;height:auto}
 .ask{padding-bottom:calc(var(--u)*1.5);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:calc(var(--u)*1.8);height:100%}
-.ask .say{text-shadow:0 0 calc(var(--u)*.6) #062c36,0 0 calc(var(--u)*.6) #062c36}.ask .top{display:flex;justify-content:space-between;font-size:max(14px,calc(var(--u)*2));color:var(--soft)}
+.ask .say{text-shadow:0 0 calc(var(--u)*.6) #062c36,0 0 calc(var(--u)*.6) #062c36}.ask .top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:calc(var(--u)*2);align-items:center;font-size:max(14px,calc(var(--u)*2));color:var(--soft)}
+.ask .top>:last-child{text-align:right}#st>.joinat{position:absolute;inset:calc(var(--u)*1.5) 0 auto;color:var(--soft)}
 .bulbs{display:flex;justify-content:space-between;height:calc(var(--u)*4);border-top:calc(var(--u)*.35) solid var(--deep)}.bulbs i{width:calc(var(--u)*1.9);height:calc(var(--u)*3);border-radius:45% 45% 50% 50%/30% 30% 70% 70%;background:var(--c);box-shadow:0 0 calc(var(--u)*1.6) var(--c);transition:.3s}.bulbs i::before{content:"";display:block;width:50%;height:22%;margin:-8% auto 0;background:var(--deep)}.bulbs i.off{background:#1d5c66;box-shadow:none}
 .ask .q{align-self:stretch;display:grid;place-content:center;text-align:center;text-wrap:balance;font:400 calc(var(--u)*5.6)/1.08 var(--big);letter-spacing:.02em;overflow-wrap:anywhere;background:var(--paper);color:var(--ink);padding:calc(var(--u)*.7) calc(var(--u)*4) calc(var(--u)*.3);border:calc(var(--u)*.7) solid var(--red);border-radius:calc(var(--u)*1.2);box-shadow:0 0 calc(var(--u)*5) #ffb93855}.ask .q.long{font-size:calc(var(--u)*4.3)}.ask .q.huge{font-size:calc(var(--u)*3.2)}.tile.long{font-size:calc(var(--u)*2.2)}.rev .tile,.rev .tile.long{min-height:calc(var(--u)*11);padding:calc(var(--u)*.7) calc(var(--u)*1.6);gap:calc(var(--u)*1.4);font-size:calc(var(--u)*2.45)}.rev .tile .ic{font-size:calc(var(--u)*3.6)}.rev .ready{height:calc(var(--u)*23.4)}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.4)}.tile{display:flex;align-items:center;gap:calc(var(--u)*1.8);min-height:calc(var(--u)*7.6);padding:calc(var(--u)*.9) calc(var(--u)*2.2);border-radius:calc(var(--u)*1.4);background:var(--c);color:var(--t);font-size:calc(var(--u)*3);line-height:1.15;font-weight:700;box-shadow:0 calc(var(--u)*.6) 0 #0005;animation:up .4s calc(var(--i)*.09s) backwards;overflow-wrap:anywhere}.tile .ic{font-size:calc(var(--u)*4.4)}.tile b{margin-left:auto;font:400 calc(var(--u)*4)/1 var(--big)}@keyframes up{from{transform:translateY(60%);opacity:0}}
@@ -108,7 +109,8 @@ header{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px;
 .bar{display:grid;grid-template-columns:calc(var(--u)*4) calc(var(--u)*18) minmax(0,1fr);gap:calc(var(--u)*1.2);align-items:center;font-size:calc(var(--u)*2.8);font-weight:700;animation:up .45s calc(var(--i)*.12s) backwards}.bar>b{font:400 calc(var(--u)*3.6)/1 var(--big);color:var(--go);text-align:right}.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar .t{display:flex;align-items:center;gap:var(--u);white-space:nowrap}.bar .t i{height:calc(var(--u)*5);border-radius:calc(var(--u)*.8);background:var(--c);width:var(--w);transition:none}.bar small{font-size:.7em;color:var(--go)}
 .end{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;text-align:center}.end h2{font-size:calc(var(--u)*4)}.end .w{font:400 calc(var(--u)*8.5)/1.1 var(--big);color:var(--go);white-space:nowrap;animation:slam .6s 1.6s cubic-bezier(.2,1.5,.5,1) backwards}@keyframes slam{from{transform:scale(3);opacity:0}}
-.pod{display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*1.6)}.pod>div{width:calc(var(--u)*23);animation:grow .7s calc(var(--d)*.45s) cubic-bezier(.2,1.2,.5,1) backwards}@keyframes grow{from{transform:translateY(110%)}}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:calc(var(--u)*1.6)}.pod>div{width:calc(var(--u)*17.5);animation:grow .7s calc(var(--d)*.45s) cubic-bezier(.2,1.2,.5,1) backwards}@keyframes grow{from{transform:translateY(110%)}}
+.last{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:calc(var(--u)*1.6);align-items:end}.also,.fastest{display:grid;gap:calc(var(--u)*.6);padding:calc(var(--u)*1.4);border-radius:calc(var(--u)*1.2);background:var(--paper);color:var(--ink);font-size:calc(var(--u)*2.1);line-height:1.2;overflow-wrap:anywhere;margin-bottom:calc(var(--u)*2);animation:up .5s 2.3s backwards}.also p{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 calc(var(--u)*.9);text-align:left;font-weight:700}.also p+p{border-top:1px solid var(--line);padding-top:calc(var(--u)*.6)}.also b{font:400 calc(var(--u)*3)/1 var(--big);color:var(--red);grid-row:span 2}.also small{font-size:.85em;font-weight:500}.fastest strong{justify-self:center;font:400 calc(var(--u)*3.8)/1.2 var(--big);background:var(--go);border-radius:99px;padding:calc(var(--u)*.2) calc(var(--u)*1.8);white-space:nowrap}.fastest b{font-size:1.2em}
 .pod .n{font-size:calc(var(--u)*2.6);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:calc(var(--u)*.8)}
 .gift{height:var(--h);background:linear-gradient(90deg,transparent 43%,var(--r) 43% 57%,transparent 57%),var(--c);border-radius:calc(var(--u)*.8) calc(var(--u)*.8) 0 0;position:relative;color:var(--t);display:grid;align-content:start;justify-items:center;padding-top:calc(var(--u)*4.6);gap:calc(var(--u)*.6)}.gift::before{content:"";position:absolute;left:-3%;right:-3%;top:0;height:calc(var(--u)*3.4);background:linear-gradient(90deg,transparent 43.5%,var(--r) 43.5% 56.5%,transparent 56.5%),var(--c);border-radius:calc(var(--u)*.6);box-shadow:0 calc(var(--u)*.4) 0 #0003}
 .gift span{background:var(--c);padding:0 calc(var(--u)*1.2);border-radius:calc(var(--u)*.6);z-index:1}.gift .k{font:400 calc(var(--u)*6)/1.1 var(--big)}.gift .p{font-size:calc(var(--u)*2.2);font-weight:700}
@@ -138,11 +140,13 @@ let fb=null,uid='',room='',role='',synced=false,stops=[],G={phase:'lobby'},playe
 const at=(...p)=>fb.ref(fb.db,[...night.spot('songs',room).split('/'),...p].join('/')),now=()=>Date.now()+skew;
 const note=t=>{$('note').hidden=!t;$('note').textContent=t||''};
 const list=x=>Array.isArray(x)?x:Object.values(x||{});
-function norm(d){d=d||{};const quick=list(d.quick).slice(0,3).map(x=>({name:String(x?.name||'Player'),ms:Math.max(0,+x?.ms||0)}));return{quick,phase:['ask','reveal','board','end'].includes(d.phase)?d.phase:'lobby',id:String(d.id||''),key:String(d.key||''),n:+d.n||0,of:+d.of||0,done:+d.done||0,c:String(d.c||''),q:String(d.q||''),o:list(d.o).slice(0,4).map(String),start:+d.start||0,end:+d.end||0,right:d.right==null?-1:+d.right,counts:list(d.counts).map(Number),fast:quick[0]?.name||'',win:String(d.win||'')}}
+function norm(d){d=d||{};const quick=list(d.quick).slice(0,3).map(x=>({name:String(x?.name||'Player'),ms:Math.max(0,+x?.ms||0)}));return{quick,phase:['ask','reveal','board','end'].includes(d.phase)?d.phase:'lobby',id:String(d.id||''),key:String(d.key||''),n:+d.n||0,of:+d.of||0,done:+d.done||0,c:String(d.c||''),q:String(d.q||''),o:list(d.o).slice(0,4).map(String),start:+d.start||0,end:+d.end||0,right:d.right==null?-1:+d.right,counts:list(d.counts).map(Number),fast:quick[0]?.name||'',win:String(d.win||''),won:+d.won||(d.win?1:0),best:d.best?{name:String(d.best.name||'Player'),ms:Math.max(0,+d.best.ms||0)}:null}}
 const fail=()=>note(night.RULES);
 const secs=ms=>(ms/1000).toFixed(1);
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
-function ranks(sc=scores){const r=Object.keys(players).map(u=>({u,name:nameOf(u),s:+sc[u]?.s||0,g:+sc[u]?.g||0})).sort((a,b)=>b.s-a.s||a.name.localeCompare(b.name));r.forEach(p=>p.r=1+r.filter(q=>q.s>p.s).length);return r}
+const tags=()=>night.names(players);
+const both=(a,max=3)=>a.length>max?a.slice(0,max).join(', ')+' and '+(a.length-max)+' more':a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0]||'';
+function ranks(sc=scores){const nm=tags(),r=Object.keys(players).map(u=>({u,name:nm[u],s:+sc[u]?.s||0,g:+sc[u]?.g||0})).sort((a,b)=>b.s-a.s||a.name.localeCompare(b.name));r.forEach(p=>p.r=1+r.filter(q=>q.s>p.s).length);return r}
 
 /* host: choosing lyrics. Each one becomes a question with its own song first and the others mixed in */
 const MODES=[10,15,20,30],clean=x=>typeof x=='string'&&x.trim();
@@ -187,15 +191,18 @@ async function put(u){if(busyNow)return;busyNow=true;drawHost();try{await fb.upd
 function startGame(){const l=build();if(!l.length){$('serr').textContent='songs.js needs at least four songs for this game.';return}$('serr').textContent='';
   deck={id:newRoom()+Date.now().toString(36),secs:+$('secs').value,list:l};put({deck:JSON.stringify(deck),answers:null,scores:null,game:askObj(1)})}
 function reveal(){
-  const q=deck?.list[G.n-1];if(!q||G.phase!='ask'||busyNow||!ansReady)return;const sc={},counts=q.o.map(()=>0),quick=[];
+  const q=deck?.list[G.n-1];if(!q||G.phase!='ask'||busyNow||!ansReady)return;const sc={},counts=q.o.map(()=>0),quick=[],nm=tags();
   for(const u in players){const a=answers[u],p=scores[u]||{},ok=!!a&&a.a===q.r;let g=0;
     if(a&&counts[a.a]!=null)counts[a.a]++;
-    if(ok){const f=Math.min(1,Math.max(0,(a.t-G.start)/(G.end-G.start)));g=Math.round((1000-500*f)/10)*10;quick.push({name:nameOf(u),ms:Math.max(0,Math.round(a.t-G.start))})}
+    if(ok){const f=Math.min(1,Math.max(0,(a.t-G.start)/(G.end-G.start)));g=Math.round((1000-500*f)/10)*10;quick.push({u,name:nm[u],ms:Math.max(0,Math.round(a.t-G.start))})}
     sc[u]={s:(+p.s||0)+g,g,k:(+p.k||0)+(ok?1:0)}}
   for(const p of ranks(sc))sc[p.u].r=p.r;
-  put({scores:sc,game:{...G,phase:'reveal',done:G.done+1,right:q.r,counts,quick:quick.sort((a,b)=>a.ms-b.ms).slice(0,3),win:''}})}
+  quick.sort((a,b)=>a.ms-b.ms);
+  // the quickest right answer of the whole game, for the winner screen
+  if(quick[0]&&(!deck.best||quick[0].ms<deck.best.ms))deck={...deck,best:quick[0]};
+  put({deck:JSON.stringify(deck),scores:sc,game:{...G,phase:'reveal',done:G.done+1,right:q.r,counts,quick:quick.slice(0,3).map(({name,ms})=>({name,ms})),win:'',won:0,best:null}})}
 // the final score is out of the questions that were answered, not the ones planned or skipped
-const finish=()=>{const r=ranks();put({game:{...G,phase:'end',of:G.done,win:r.filter(p=>p.r==1&&p.s).map(p=>p.name).slice(0,3).join(' and ')}})};
+const finish=()=>{const w=ranks().filter(p=>p.r==1&&p.s).map(p=>p.name),b=deck?.best;put({game:{...G,phase:'end',of:G.done,win:both(w),won:w.length,best:b?{name:tags()[b.u]||b.name,ms:b.ms}:null}})};
 const more=()=>deck&&G.n<deck.list.length;
 $('next').onclick=()=>{if(!synced||busyNow)return;const p=G.phase;
   if(p=='lobby')startGame();else if(p=='ask')reveal();else if(p=='reveal')more()?put({game:{...G,phase:'board'}}):finish();else if(p=='board')more()?put({game:askObj(G.n+1)}):finish();
@@ -211,7 +218,7 @@ function drawHost(){
   $('setup').hidden=p!='lobby';$('live').hidden=p=='lobby';$('skip').hidden=p!='ask';$('stop').hidden=p=='lobby'||p=='end';
   $('next').disabled=!synced||busyNow||(p=='lobby'&&!ps.length);
   $('next').textContent=!synced?'Connecting…':p=='lobby'?(ps.length?'Start the game':'Waiting for players to join'):p=='ask'?'Reveal the answer now':p=='reveal'?(more()?'Show the leaderboard':'Show the winner'):p=='board'?(rev()?'Next song':'Next lyric'):'Set up another game';
-  if(p!='lobby'){$('hcat').textContent=p=='end'?'':(rev()?'Song ':'Lyric ')+G.n+' of '+G.of;$('hq').textContent=p=='end'?(G.win?G.win+(G.win.includes(' and ')?' win!':' wins!'):'Game over'):ask();
+  if(p!='lobby'){$('hcat').textContent=p=='end'?'':(rev()?'Song ':'Lyric ')+G.n+' of '+G.of;$('hq').textContent=p=='end'?(G.win?G.win+(G.won>1?' win!':' wins!'):'Game over'):ask();
     $('ho').hidden=p=='end';$('ho').replaceChildren(...G.o.map((o,i)=>{const d=el('div',i==(q?q.r:G.right)?'ok':'');d.append(icon(i),el('span','',opt(o)));if(p!='ask')d.append(el('b','',G.counts[i]||0));return d}));hostStat()}
   $('phead').textContent=ps.length?ps.length+(ps.length==1?' player':' players'):'No players yet';
   $('plist').replaceChildren(...ps.map(x=>{const l=el('li',players[x.u].on?'':'off'),b=el('button','','Remove');b.setAttribute('aria-label','Remove '+x.name);b.onclick=()=>fb.remove(at('players',x.u)).catch(fail);l.append(el('span','n',x.name),el('span','dim',p=='lobby'?(players[x.u].on?'':'away'):p=='ask'?(answers[x.u]?'answered':players[x.u].on?'thinking':'away'):fmt(x.s)),b);return l}))}
@@ -219,21 +226,27 @@ function hostStat(){const p=G.phase,left=Math.ceil((G.end-now())/1000);
   $('hstat').textContent=p=='ask'?(now()<G.start?'Reading time…':Math.max(0,left)+' seconds left. ')+(now()<G.start?'':answered()+' of '+active().length+' answered.'):p=='reveal'?(G.fast?G.fast+' was fastest, in '+secs(G.quick[0].ms)+' seconds.':'Nobody got it.'):p=='board'?'The leaderboard is on the big screen.':'The winner is on the big screen.'}
 
 /* phone */
+// phones wait for the winner's name to land on the big screen before they say who won
+let holding=false,held='',holdT=0;
+function hold(){const k=G.phase+G.key;if(k==held)return;const live=!!held;held=k;clearTimeout(holdT);holding=live&&G.phase=='end'&&!!G.win;if(holding)holdT=setTimeout(()=>{holding=false;drawPlay()},2600)}
 const answersFor=o=>o.map((t,i)=>{const b=el('button','ans a'+i+(rev()?' line':''));b.append(icon(i),el('span','',opt(t)));return b});
 function drawPlay(){
+  if(synced)hold();
   const p=G.phase,lead=p=='ask'&&now()<G.start,late=p=='ask'&&now()>G.end+500;$('pname').textContent=me.name;$('pscore').textContent=p=='lobby'?'':fmt(my.s)+' points';
   $('ptime').hidden=p!='ask'||lead;
-  const s=[p,G.key,lead,late,mine?.key==G.key?mine.a:'',my.g,mine?.err||'',G.right,p=='ask'?'':JSON.stringify(my),synced].join('~');if(s==sig)return;sig=s;
+  const s=[p,G.key,lead,late,mine?.key==G.key?mine.a:'',my.g,mine?.err||'',G.right,p=='ask'?'':JSON.stringify([my,G.win,G.won]),holding,synced].join('~');if(s==sig)return;sig=s;
   const m=$('pmain'),card=(c,...k)=>{const d=el('div','paper card '+c);d.append(...k);m.replaceChildren(d)};const has=mine?.key==G.key;
   if(!synced)return card('',el('strong','','Connecting…'));
-  if(p=='lobby')return card('',el('strong','',"You're in, "+me.name+'!'),el('p','','Watch the big screen. The game starts when the host is ready.'));
+  if(p=='lobby')return card('',el('strong','',"You're in, "+me.name+'!'),el('p','','Tap the right answer as fast as you can. Your first tap is final, and faster right answers score more.'),el('p','','The game starts when the caller is ready.'));
   if(p=='ask'){const q=el('p','q',ask());if(lead)return m.replaceChildren(q,el('p','','Get ready…'));
     const b=answersFor(G.o);b.forEach((x,i)=>{x.disabled=has||late;if(has&&mine.a==i)x.classList.add('mine');x.onclick=()=>send(i)});
     return m.replaceChildren(q,...b,el('p','',mine?.err&&!has?mine.err:has?'Locked in. Waiting for everyone else…':late?"Time's up!":''))}
-  if(p=='end'){const won=my.r==1&&my.s;return card(won?'yes':'',el('strong','',won?'You won!':my.r?'You finished #'+my.r:'Game over'),el('p','',fmt(my.s)+' points'+(G.of?', '+(my.k||0)+' of '+G.of+' right':'')),el('p','',G.win&&!won?G.win+(G.win.includes(' and ')?' win.':' wins.'):'Merry Christmas!'))}
-  const ok=has&&mine.a==G.right,right=el('p','','It was '+opt(G.o[G.right]??''));
-  if(ok)return card('yes',el('strong','','Correct!'),el('span','pts','+'+fmt(my.g)),el('p','',my.r?"You're #"+my.r:''));
-  card('no',el('strong','',has?'Not this time':'No answer'),right,el('p','',my.r?"You're #"+my.r+' with '+fmt(my.s)+' points':''))}
+  if(holding)return card('',el('strong','','And the winner is…'),el('p','','Look at the big screen!'));
+  if(p=='end'){const won=my.r==1&&my.s;return card(won?'yes':'',el('strong','',won?(G.won>1?'You tied for the win!':'You won!'):my.r?'You finished #'+my.r:'Game over'),el('p','',fmt(my.s)+' points'+(G.of?', '+(my.k||0)+' of '+G.of+' right':'')),el('p','',G.win&&!won?G.win+(G.won>1?' win.':' wins.'):'Merry Christmas!'))}
+  // after the last question, a place would give the winner away
+  const last=G.n>=G.of,place=my.r&&!last?"You're #"+my.r:'',ok=has&&mine.a==G.right,right=el('p','','It was '+opt(G.o[G.right]??''));
+  if(ok)return card('yes',el('strong','','Correct!'),el('span','pts','+'+fmt(my.g)),el('p','',last?'The winner is next, on the big screen.':place));
+  card('no',el('strong','',has?'Not this time':'No answer'),right,el('p','',last?'The winner is next, on the big screen.':place&&place+' with '+fmt(my.s)+' points'))}
 async function send(a){const key=G.key;if(mine?.key==key)return;mine={key,a};drawPlay();
   try{await fb.set(at('answers',key,uid),{a,t:fb.serverTimestamp()})}catch{if(G.key==key){mine={key:'',err:"That answer didn't count. Time may have run out."};drawPlay()}}}
 
@@ -241,34 +254,39 @@ async function send(a){const key=G.key;if(mine?.key==key)return;mine={key,a};dra
 const COL=['#c81e3a','#ffcb47','#a6def2','#ffffff'];
 let seated=new Set();
 function lobby(){
-  const ps=Object.keys(players),names=ps.map(nameOf),d=el('div','lob'),v=el('div','sign'),k=el('div','tix'),s=el('div','side paper'),q=el('div','q');
+  const ps=Object.keys(players),nm=tags(),names=ps.map(u=>nm[u]),d=el('div','lob'),v=el('div','sign'),k=el('div','tix'),s=el('div','side paper'),q=el('div','q');
   v.append(el('p','','Now playing'),el('h2','','Christmas songs'),el('p','','Can you match the lyric and the song?'));
   k.append(...names.slice(-18).map((n,i)=>{const u=ps.slice(-18)[i],x=el('span','tk a'+ps.indexOf(u)%4+(seated.has(u)?'':' in'),n);seated.add(u);return x}));if(ps.length>18)k.append(el('span','more','and '+(ps.length-18)+' more'));
   q.append($('qr').firstElementChild?.cloneNode(true)||'');
   s.append(el('h2','','Join on your phone'),q,el('div','r',room),el('p','',night.siteText()),el('p','',ps.length?ps.length+(ps.length==1?' ticket':' tickets')+' taken':'Every player gets a ticket'));
   const l=el('div','front');l.append(v,k);d.append(l,s);return d}
-// sounds: a tick for each of the last five seconds, a chime for the answer and a fanfare for the winner
+// sounds: a tick for each of the last five seconds, a chime for the answer if anyone got it, and a fanfare for the winner
 let ticked='';
 function cue(){const p=G.phase;if(!synced||!sound)return;
-  if(sound.moved(p+'~'+G.key,p=='lobby')){if(p=='reveal')sound.play('chime');else if(p=='end'&&G.win)sound.play('fanfare')}
+  if(sound.moved(p+'~'+G.key,p=='lobby')){if(p=='reveal'&&G.fast)sound.play('chime');else if(p=='end'&&G.win)sound.play('fanfare')}
   if(p=='ask')for(let n=5;n;n--){const due=G.end-n*1000-now(),id=G.key+n;if(due<250&&due>-400&&ticked!=id){ticked=id;sound.play('tick',Math.max(0,due)/1000,n);break}}}
 function drawScreen(){
   cue();
-  const p=G.phase,lead=p=='ask'&&now()<G.start,s=[p,G.key,lead,G.right,p=='lobby'?Object.keys(players).map(u=>u+nameOf(u)).join():'',p=='board'||p=='end'?JSON.stringify([scores,Object.keys(players).map(nameOf)]):'',synced].join('~');
+  const p=G.phase,lead=p=='ask'&&now()<G.start,s=[p,G.key,lead,G.right,p=='lobby'?Object.keys(players).map(u=>u+nameOf(u)).join():'',p=='board'||p=='end'?JSON.stringify([scores,Object.keys(players).map(nameOf),G.best,G.win]):'',synced].join('~');
   if(s!=sig){sig=s;const st=$('st');confStop();
     if(p=='lobby')st.replaceChildren(lobby());
     else if(p=='ask'||p=='reveal'){const d=el('div','ask'+(rev()?' rev':'')),t=el('div','top'),b=el('div','bulbs'),q=el('div','q'+(G.q.length>140?' huge':G.q.length>70?' long':''),ask());
-      t.append(el('span','',(rev()?'Song ':'Lyric ')+G.n+' of '+G.of),el('span','',rev()?'Which lyric is from this song?':'Which song is it from?'));const n=Math.max(5,Math.min(30,Math.round((G.end-G.start)/1000)));
+      t.append(el('span','',(rev()?'Song ':'Lyric ')+G.n+' of '+G.of),night.joinLine(room),el('span','',rev()?'Which lyric is from this song?':'Which song is it from?'));const n=Math.max(5,Math.min(30,Math.round((G.end-G.start)/1000)));
       b.append(...Array.from({length:n},(_,i)=>{const x=el('i','a'+i%4);return x}));
       const low=el('div');if(lead)low.append(el('div','ready','Get ready…'));else{const g=el('div','tiles');g.append(...G.o.map((o,i)=>{const x=el('div','tile a'+i+(p=='reveal'?i==G.right?' ok':' bad':'')+(o.length>38?' long':''));x.style.setProperty('--i',i);if(p=='reveal')x.style.animationDelay='0s';x.append(icon(i),el('span','',opt(o)));if(p=='reveal')x.append(el('b','',G.counts[i]||0));return x}));low.append(g)}
       const line=el('div','say',p=='reveal'?(G.fast?G.fast+' was the fastest, in '+secs(G.quick[0].ms)+' seconds!':'Nobody got that one!'):'');line.id='say';low.append(line);d.append(t,b,q,low);st.replaceChildren(d)}
     else if(p=='board'){const r=ranks(),wrap=el('div','res'),d=el('div','brd'),top=Math.max(1,r[0]?.s||0),f=el('div','quick'+(G.fast?'':' none'));f.append(icon(4),el('h2','','Quickest correct answers'));if(G.fast)f.append(...G.quick.map((x,i)=>{const w=el('div','qk');w.append(el('b','',i+1),el('span','n',x.name),el('span','s',secs(x.ms)+' s'));return w}));else f.append(el('p','','Nobody got that one!'));d.append(el('h2','','Leaderboard'),...r.slice(0,5).map((x,i)=>{const w=el('div','bar a'+i%4),t=el('span','t'),f=el('i');w.style.setProperty('--i',i);f.style.setProperty('--w',Math.max(2,x.s/top*42)+'%');t.append(f,fmt(x.s));if(x.g)t.append(el('small','','+'+fmt(x.g)));w.append(el('b','',x.r),el('span','n',x.name),t);return w}));
-      d.append(el('div','say',r.length>5?'and '+(r.length-5)+' more chasing':''));wrap.append(f,d);st.replaceChildren(wrap)}
+      d.append(el('div','say',r.length>5?'and '+(r.length-5)+' more chasing':''));wrap.append(f,d);st.replaceChildren(wrap,night.joinLine(room))}
     else{const r=ranks(),d=el('div','end'),h=el('div'),pod=el('div','pod'),w=el('div','w',G.win||'Well played!'),n=[...w.textContent].length;w.style.fontSize='calc(var(--u)*'+Math.min(8.5,130/n)+')';
-      h.append(el('h2','',G.win?'Our Christmas song '+(G.win.includes(' and ')?'champions':'champion'):'That’s a wrap'),w);
+      h.append(el('h2','',G.win?'Our Christmas song '+(G.won>1?'champions':'champion'):'That’s a wrap'),w);
       const pl=[[1,'20','#a6def2','#c81e3a','#0b2830',1],[0,'27','#c81e3a','#ffcb47','#fff',2],[2,'15','#fff','#1d8159','#0b2830',0]];
       pod.append(...pl.filter(([i])=>r[i]?.s).map(([i,ht,c,rb,t,dl])=>{const b=el('div'),g=el('div','gift');b.style.setProperty('--d',dl);for(const[k,v]of[['--h','calc(var(--u)*'+ht+')'],['--c',c],['--r',rb],['--t',t]])g.style.setProperty(k,v);g.append(el('span','k',r[i].r),el('span','p',fmt(r[i].s)));b.append(el('div','n',r[i].name),g);return b}));
-      d.append(h,pod);st.replaceChildren(d);if(G.win)party=true}}
+      
+      // fourth and fifth on one side of the presents, and the fastest answer of the game on the other
+      const also=el('div'),best=el('div'),low=el('div','last'),rest=r.slice(3,5).filter(x=>x.s);
+      if(rest.length){also.className='also';also.append(...rest.map(x=>{const a=el('p');a.append(el('b','',x.r),el('span','',x.name),el('small','',fmt(x.s)));return a}))}
+      if(G.best){best.className='fastest';best.append(el('p','','Fastest answer of the game'),el('strong','',secs(G.best.ms)+' s'),el('b','',G.best.name))}
+      low.append(also,pod,best);d.append(h,low);st.replaceChildren(d);if(G.win)party=true}}
   if(p=='ask'&&!lead){const left=Math.max(0,G.end-now()),b=$('st').querySelectorAll('.bulbs i'),on=Math.ceil(left/(G.end-G.start)*b.length);b.forEach((x,i)=>x.classList.toggle('off',i>=on));const y=$('say');if(y)y.textContent=answered()+' of '+active().length+' answered'}}
 /* snow, plus confetti for the winner */
 let party=false,flakes=[],bits=[],raf=0,last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -303,7 +321,7 @@ $('swapGame').onclick=()=>location.href='index.html?caller';
 function watchAnswers(){if(G.key==ansKey)return;ansStop?.();ansStop=null;ansKey=G.key;answers={};ansReady=false;if(!ansKey)return;const k=ansKey;
   ansStop=role=='player'?fb.onValue(at('answers',k,uid),s=>{const v=s.val();if(k!=G.key)return;if(v)mine={key:k,a:v.a};else if(mine?.key==k)mine=null;draw()},()=>{})
     :fb.onValue(at('answers',k),s=>{if(k==G.key){answers=s.val()||{};ansReady=true;draw()}},fail)}
-const here=()=>fb.set(at('players',uid),{name:me.name,on:true}).catch(()=>note("The host can't see you. Leave and join again."));
+const here=()=>fb.set(at('players',uid),{name:me.name,on:true}).catch(()=>note("The caller can't see you. Leave and join again."));
 function enter(r,as){room=r;role=as;G=norm();synced=false;sig='';show(as=='player'?'play':as);
   history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
   if(as=='caller')sound?.hostControls();else if(as=='screen')sound?.start(night.framed(),'chime');
@@ -312,14 +330,14 @@ function enter(r,as){room=r;role=as;G=norm();synced=false;sig='';show(as=='playe
     if(as=='caller')stops.push(fb.onValue(at('deck'),s=>{try{deck=JSON.parse(s.val())}catch{deck=null}draw()},fail));
     else if(!raf){last=performance.now();raf=requestAnimationFrame(snow)}}
   else{let seen=false;
-    stops.push(fb.onValue(at('scores',uid),s=>{my=s.val()||{};draw()},()=>{}),fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player'&&synced)exit('The host removed you from the game.',true)},300)},()=>{}))}
+    stops.push(fb.onValue(at('scores',uid),s=>{my=s.val()||{};draw()},()=>{}),fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player'&&synced)exit('The caller removed you from the game.',true)},300)},()=>{}))}
   draw();
-  stops.push(night.follow(r,'songs',as,{closed:()=>exit(as!='player'?'That room was closed.':'The host closed the room.',true),denied:()=>exit(night.RULES,true)}));
-  stops.push(fb.onValue(at('game'),s=>{if(!s.exists()){exit(as!='player'?'That room was closed.':'The host closed the room.',true);return}
+  stops.push(night.follow(r,'songs',as,{closed:()=>exit(as!='player'?'That room was closed.':'The caller closed the room.',true),denied:()=>exit(night.RULES,true)}));
+  stops.push(fb.onValue(at('game'),s=>{if(!s.exists()){exit(as!='player'?'That room was closed.':'The caller closed the room.',true);return}
     G=norm(s.val());synced=true;watchAnswers();draw()},()=>exit(night.RULES,true)));
   let was=false,late=setTimeout(()=>note("Can't reach the game yet. Still trying…"),8000);
   stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/serverTimeOffset'),s=>{skew=+s.val()||0}),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{
-    if(s.val()){clearTimeout(late);note('');if(as=='player'){fb.onDisconnect(at('players',uid,'on')).set(false).catch(()=>{});here()}was=true}
+    if(s.val()){clearTimeout(late);note('');if(as=='player'){here();fb.onDisconnect(at('players',uid,'on')).set(false).catch(()=>{})}was=true}
     else if(was)note('Connection lost. Reconnecting…')}));awake()}
 const joinUrl=()=>night.joinUrl(room);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copy').textContent='Copied'}catch{$('copy').textContent=joinUrl()}setTimeout(()=>$('copy').textContent='Copy join link',4000)};

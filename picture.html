@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Picture Bingo, picture.html, v3.22 (last changed in v3.19) -->
+<!-- Picture Bingo, picture.html, v3.29 (last changed in v3.29) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Picture Bingo</title>
-<meta name="version" content="3.22">
+<meta name="version" content="3.29">
 <meta name="description" content="A bingo card of things to find. Photograph them on your phone before anyone else does.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Rubik:wght@400;500;700&display=swap">
@@ -90,7 +90,7 @@ dialog>div{display:grid;gap:12px}dialog .shot{border-radius:10px;overflow:hidden
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.22</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.29</p>
  </aside>
 </main>
 <main id="play" hidden></main>
@@ -125,7 +125,7 @@ const note=t=>{$('note').hidden=!t;$('note').textContent=t||''},fail=()=>note(ni
 function norm(d){d=d||{};return{phase:['play','end'].includes(d.phase)?d.phase:'lobby',key:String(d.key||''),win:WINS[d.win]?d.win:'full',ed:String(d.ed||''),list:list(d.list).map(String),won:list(d.won).map(w=>({u:String(w.u),n:String(w.n)}))}}
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
 // two people with the same name become "Sam" and "Sam 2"
-function names(){const seen={},out={};for(const u of Object.keys(players).sort()){const n=nameOf(u),k=n.toLowerCase(),i=seen[k]=(seen[k]||0)+1;out[u]=i>1?n+' '+i:n}return out}
+const names=()=>night.names(players);
 // everyone gets the round's 25 things, each in their own order. Each card is worked out from the player and the round, so the phone, the caller and the big screen all agree on it
 const cardMemo=new Map();
 function card(u){const id=G.key+'/'+u;if(!cardMemo.has(id)){let h=2166136261;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);
@@ -174,6 +174,8 @@ const judge=(u,i,v)=>fb.set(at('verdicts',G.key,u,i),{at:marks[u][i],no:false,hi
 function twice(b,q,f){let t=0;const txt=b.textContent;b.onclick=()=>{if(!t){b.textContent=q;t=setTimeout(()=>{t=0;b.textContent=txt},4000);return}clearTimeout(t);t=0;b.textContent=txt;f()}}
 twice($('stop'),'End it? The photos will be deleted',fresh);
 twice($('close'),'Close it for everyone?',()=>night.closeRoom(room).catch(()=>note("The room couldn't be closed. Try again.")));
+// only to start a round: confirming a winner needs a look at the photos, and a new round deletes them, so both take a click
+addEventListener('keydown',e=>{if(e.code=='Space'&&role=='caller'&&G.phase=='lobby'&&!e.repeat&&!$('dlg').open&&!e.target.closest?.('input,select,textarea,button,summary,a,label')){e.preventDefault();$('next').click()}});
 function zoom(u,i){const t=marks[u]?.[i];if(!t)return;const v=verdict(u,i),close=f=>()=>{if(marks[u]?.[i]==t)f?.();shut()};
   openDlg('zoom',el('p','deed',card(u)[i]),el('p','','Photo by '+names()[u]),el('div','shot',pic(u,i,t)),
     G.phase=='play'?btn('go',v.no?'Allow it after all':'Turn it down',close(()=>judge(u,i,{no:!v.no}))):null,btn('plain',v.hide?'Show it on the big screen':'Hide it from the big screen',close(()=>judge(u,i,{hide:!v.hide}))),btn('plain','Close',close()))}
@@ -198,7 +200,7 @@ function drawHost(){
   $('next').disabled=!synced||busyNow||p=='lobby'&&(!ids.length||n<25);
   $('next').textContent=!synced?'Connecting…':p=='lobby'?(n<25?'The list needs '+(25-n)+' more':ids.length?'Start the round':'Waiting for players to join'):p=='end'?'New round':'Confirm '+(nm[lead]||'')+(G.won.length?' in '+nth(G.won.length+1)+' place':' as the winner');
   $('hq').textContent=p=='lobby'?'Set up the round':p=='end'?w?.n+(G.won.length>1?' takes '+nth(G.won.length)+' place!':' wins!'):lead?nm[lead]+' has '+WHAT[G.win]+'!':WINS[G.win].goal+' to win';
-  $('hstat').textContent=p=='lobby'?'Players can still join after it starts.':p=='end'?'Their sheet is on the big screen. A new round deletes these photos.':lead?'Check their photos below.'+(c.length>1?' Finished after them: '+both(c.slice(1).map(x=>nm[x.u]))+'.':''):top?.n?'Closest: '+top.name+', '+top.left+' to go.':'Everyone is hunting. Photos show up here as they come in.';
+  $('hstat').textContent=p=='lobby'?'Players can still join after it starts. Space bar starts it too.':p=='end'?'Their sheet is on the big screen. A new round deletes these photos.':lead?'Check their photos below.'+(c.length>1?' Finished after them: '+both(c.slice(1).map(x=>nm[x.u]))+'.':''):top?.n?'Closest: '+top.name+', '+top.left+' to go.':'Everyone is hunting. Photos show up here as they come in.';
   for(const i of document.getElementsByName('win'))i.checked=i.value==G.win;for(const i of document.getElementsByName('ed'))i.checked=i.value==G.ed;
   $('linfo').textContent=plural(n,'thing')+' on the list. You need at least 25.';
   drawSheet(p=='lobby'?'':view||lead,!!lead&&(view||lead)==lead);drawFeed();
@@ -304,7 +306,7 @@ function enter(r,as){room=r;role=as;show(as=='player'?'play':as);history.replace
   draw();const closed=()=>exit(as!='player'?'That room was closed.':'The caller closed the room.',true),denied=()=>exit(night.RULES,true);
   stops.push(night.follow(r,'picture',as,{closed,denied}),fb.onValue(at('game'),s=>{if(!s.exists())return closed();const was=G.phase;G=norm(s.val());synced=true;if(was!=G.phase)shut();watchRound();if(role=='player')carryOn(was);draw()},denied));
   let was=false,late=setTimeout(()=>note("Can't reach the game yet. Still trying…"),8000);
-  stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{if(s.val()){clearTimeout(late);note('');if(as=='player'){fb.onDisconnect(at('players',uid,'on')).set(false).catch(()=>{});here()}was=true}else if(was)note('Connection lost. Reconnecting…')}));awake()}
+  stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{if(s.val()){clearTimeout(late);note('');if(as=='player'){here();fb.onDisconnect(at('players',uid,'on')).set(false).catch(()=>{})}was=true}else if(was)note('Connection lost. Reconnecting…')}));awake()}
 $('copy').onclick=async()=>{const u=night.joinUrl(room);try{await navigator.clipboard.writeText(u);$('copy').textContent='Copied'}catch{$('copy').textContent=u}setTimeout(()=>$('copy').textContent='Copy join link',4000)};
 async function awake(){try{if(role&&document.visibilityState=='visible')await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{awake();if(role=='player'&&document.visibilityState=='visible'&&synced)here()});

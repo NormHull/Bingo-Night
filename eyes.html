@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Whose Eyes?, eyes.html, v3.23 (last changed in v3.23) -->
+<!-- Whose Eyes?, eyes.html, v3.29 (last changed in v3.29) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Whose Eyes?</title>
-<meta name="version" content="3.23">
+<meta name="version" content="3.29">
 <meta name="description" content="A pair of eyes comes up on the big screen. Tap the right name. Faster right answers score more.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
@@ -61,12 +61,12 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
 .lob{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:calc(var(--u)*4);align-items:center}.lob h2{font-size:calc(var(--u)*5.6);line-height:1.05}.lob .say{font-size:max(14px,calc(var(--u)*2));margin-top:calc(var(--u)*1.4)}
 .crowd{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.6) calc(var(--u)*2.4);margin-top:calc(var(--u)*3)}.crowd div{width:calc(var(--u)*var(--k));text-align:center;font-size:max(12px,calc(var(--u)*1.6));font-weight:700;animation:pop .5s cubic-bezier(.2,1.6,.5,1) backwards}.crowd p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:calc(var(--u)*.5)}@keyframes pop{from{transform:scale(0)}}.crowd .old{animation:none}
 .lob .side{width:calc(var(--u)*32);padding:calc(var(--u)*2);justify-items:center;text-align:center;gap:calc(var(--u)*.8)}.lob .side h2{font-size:calc(var(--u)*2.7)}.lob .q{width:calc(var(--u)*22)}.lob .q svg{display:block;width:100%;height:auto}.lob .r{font:400 calc(var(--u)*5.6)/1 var(--big);letter-spacing:.05em}.lob .side p{font-size:max(14px,calc(var(--u)*1.6));overflow-wrap:anywhere}
-.head{position:absolute;inset:0 0 auto;text-align:center;font:400 calc(var(--u)*4.6)/1.2 var(--big)}.foot{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;font-size:max(14px,calc(var(--u)*2.2));font-weight:700}
+.head{position:absolute;inset:0 0 auto;text-align:center;font:400 calc(var(--u)*4.6)/1.2 var(--big)}.foot{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:calc(var(--u)*2);align-items:center;font-size:max(14px,calc(var(--u)*2.2));font-weight:700}
 .frame{position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*24);translate:-50% -50%;width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0));overflow:hidden;border-radius:calc(var(--u)*1.4);box-shadow:0 0 0 calc(var(--u)*.9) #fff;background:var(--ink)}
 .frame img,.lens img{position:absolute;left:0;top:0;display:block;max-width:none;width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));transform-origin:0 0;transform:translate(calc(var(--u)*var(--cx)),calc(var(--u)*var(--cy))) rotate(calc(var(--r)*1deg)) scale(var(--s0)) translate(calc(var(--u)*var(--px)*-1),calc(var(--u)*var(--py)*-1))}
 /* the elf behind the eyes. One of its units is .0726 stage units, and its eye line is 24 down */
 .elf{position:absolute;left:calc(var(--u)*7.52);top:calc(var(--u)*-23.92);width:calc(var(--u)*76.96);height:auto;display:block}.elf .shut{display:none}.elf.asleep .shut{display:inline}.elf.gone{opacity:0;animation:gone .4s .25s backwards}
-.head.hat{top:calc(var(--u)*-.7);font-size:calc(var(--u)*3)}
+.foot .joinat{background:var(--deep);padding:.35em .9em;border-radius:99px}.foot>:last-child{text-align:right}#st>.joinat{position:absolute;right:0;bottom:calc(var(--u)*-1.6)}.head.hat{top:calc(var(--u)*-.7);font-size:calc(var(--u)*3)}
 /* the eyes: two ovals that open like eyelids, with soft edges that melt into the elf */
 .lenses{position:absolute;left:calc(var(--u)*46);top:calc(var(--u)*24);translate:-50% -50%;width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}
 .lens{position:absolute;left:calc(var(--u)*var(--l));top:calc(var(--u)*var(--t));width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--h));animation:lid .4s cubic-bezier(.2,.8,.3,1)}@keyframes lid{from{clip-path:ellipse(50% 0 at 50% 50%)}to{clip-path:ellipse(50% 50% at 50% 50%)}}
@@ -109,7 +109,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.23</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.29</p>
  </aside>
 </main>
 <dialog id="edit" aria-labelledby="etitle"><form method="dialog">
@@ -156,7 +156,7 @@ function norm(d){d=d||{};return{phase:['ask','reveal','end'].includes(d.phase)?d
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
 const fmt=n=>(+n||0).toLocaleString('en'),pts=n=>fmt(n)+(n==1?' point':' points');
 // two people with the same name become "Sam" and "Sam 2"
-function names(){const seen={},out={};for(const u of Object.keys(players).sort()){const n=nameOf(u),k=n.toLowerCase(),i=seen[k]=(seen[k]||0)+1;out[u]=i>1?n+' '+i:n}return out}
+const names=()=>night.names(players);
 // best first, equal points share a place. deck.tot holds each player's [points, right answers] from the rounds before the last one revealed,
 // and deck.last the points from that one, so revealing a round twice can never count it twice
 function totals(d){const o={};for(const[u,[s,k]]of Object.entries(d?.tot||{}))o[u]=[s,k];for(const[u,g]of Object.entries(d?.last?.g||{})){const x=o[u]||[0,0];o[u]=[x[0]+g,x[1]+1]}return o}
@@ -312,10 +312,10 @@ function drawHost(){
 function runClock(){const i=document.querySelector('.clock i');if(i)i.style.width=clamp((G.end-now())/(G.end-G.start),0,1)*100+'%'}
 
 /* phone */
-// phones wait for the photo to open on the big screen before they say who it was. Until then the bar keeps
+// phones wait for the photo to open on the big screen before they say who it was, and for the winner's name to land. Until then the bar keeps
 // before, the standings from the last thing shown, so a jump in points can't give it away
 let holding=false,held='',holdT=0,before=[];
-function hold(){const k=G.phase+G.key;if(k==held)return;const live=held=='ask'+G.key;held=k;clearTimeout(holdT);holding=G.phase=='reveal'&&live;if(holding)holdT=setTimeout(()=>{holding=false;drawPlay()},2000)}
+function hold(){const k=G.phase+G.key;if(k==held)return;const ms=G.phase=='reveal'&&held=='ask'+G.key?2000:G.phase=='end'&&held&&champs().length?1700:0;held=k;clearTimeout(holdT);holding=ms>0;if(ms)holdT=setTimeout(()=>{holding=false;drawPlay()},ms)}
 function drawPlay(){if(synced)hold();if(G.phase=='ask')runClock();
   const p=G.phase,m=$('play'),lead=p=='ask'&&now()<G.start,late=p=='ask'&&now()>G.end+500,has=mine?.key==G.key,sc=holding?before:before=G.sc,x=sc.find(r=>r.u==uid),s=JSON.stringify([p,G.key,lead,late,has?mine.a:'',mine?.err||'',p=='ask'?0:G,holding,synced]);if(s==sig)return;sig=s;
   const bar=()=>el('div','standing',el('b','',x?.s?(tied(x,sc)?'Tied for '+nth(x.r):nth(x.r)+' place'):'No points yet'),el('span','',pts(x?.s||0)));
@@ -326,6 +326,7 @@ function drawPlay(){if(synced)hold();if(G.phase=='ask')runClock();
     el('div','picks',...G.o.map((n,i)=>{const b=el('button','pick'+(has&&mine.a==i?' on':''),n);b.disabled=lead||late||has;b.onclick=()=>send(i);return b})));
   if(p=='reveal'){if(holding)return card('',pair(1),el('strong','','Look at the big screen!'));const who=eyesOf(G.o[G.right]??''),me=G.win?.u==uid,right=has&&mine.a==G.right&&x?.g>0;
     return card(right?'yes':'',el('strong','',right?'Correct!':has?'Not this time':'No guess'),right?el('span','pts','+'+fmt(x.g)):null,el('p','','They were '+who+'.'),el('p','',me?'You were the fastest, in '+secs(G.win.ms)+'.':G.win?G.win.n+' was the fastest, in '+secs(G.win.ms)+'.':'Nobody got it.'))}
+  if(holding)return card('',pair(1),el('strong','','And the winner is…'),el('p','','Look at the big screen!'));
   const c=champs(),won=c.some(r=>r.u==uid);
   card(won?'yes':'',pair(1),el('strong','',won?c.length>1?'You tied for the win!':'You won!':x?.s?'You finished '+nth(x.r):'Game over'),el('p','',won?'The sharpest eyes in the room.':c.length?both(c.map(r=>r.n))+(c.length>1?' win':' wins')+' with '+pts(c[0].s)+(c.length>1?' each.':'.'):'Nobody scored this time.'),G.of?el('p','',(x?.k||0)+' of '+G.of+' right'):null)}
 async function send(a){const key=G.key;if(mine?.key==key)return;mine={key,a};drawPlay();
@@ -363,19 +364,19 @@ function drawScreen(){if(!synced||!deckIn)return;cue();fetchPic();
     if(p=='lobby'){const nm=names(),ids=Object.keys(nm),k=ids.length>15?7:ids.length>8?9:ids.length>4?11:14,q=el('div','q',$('qr').firstElementChild?.cloneNode(true));
       st.replaceChildren(el('div','lob',el('div','',el('h2','','Whose eyes are they?'),el('p','say',ids.length?'Faster right answers score more.':'Join in, and your eyes appear here.'),
         el('div','crowd',...ids.slice(0,24).map((u,i)=>{const d=el('div',here_.has(u)?'old':'',pair(i),el('p','',nm[u]));here_.add(u);d.style.setProperty('--k',k);return d})),ids.length>24?el('p','say','and '+(ids.length-24)+' more'):null,
-        local===0?el('p','say','No photos in this browser yet. Add them on the host screen, on this same computer.'):null),
+        local===0?el('p','say','No photos in this browser yet. Add them on the caller screen, on this same computer.'):null),
         el('div','side paper',el('h2','','Join on your phone'),q,el('div','r',room),el('p','',night.siteText()))))}
     else if(p=='end'){const c=champs(),t=c.length?both(c.map(x=>x.n)):'Nobody scored',w=el('div','who',t);w.style.setProperty('--f',fit(t,8.5,88));
       st.replaceChildren(el('div','fin',pair(1),el('h2','',c.length?(c.length>1?'The sharpest eyes in the room belong to':'The sharpest eyes in the room'):'That’s a wrap'),w,c.length?el('div','last',board(G.sc.filter(x=>x.s).slice(0,5)),G.fast?el('div','quick',el('p','','Fastest answer of the game'),el('strong','',(G.fast.ms/1000).toFixed(1)+' s'),el('b','',G.fast.n),G.fast.who?el('p','','spotting '+eyesOf(G.fast.who)):null):null):null));
       if(c.length){const b=el('div','bits',...Array.from({length:70},(_,i)=>{const x=el('i');x.style.cssText=`left:${rnd(100)}%;--c:${colors[i%4]};--t:${3+rnd(30)/10}s;--d:${rnd(40)/10}s`;return x}));$('screen').prepend(b)}}
-    else{const miss=ready&&!shown.p?el('p','miss','This photo is saved in the browser where it was added. Open the big screen from the host screen, on that same computer.'):null;
-      if(p=='ask'){const f=el('div','foot',el('span','','Eyes '+G.n+' of '+G.of),el('span'));f.lastChild.id='say';const c=el('div','clock',el('i'));
+    else{const miss=ready&&!shown.p?el('p','miss','This photo is saved in the browser where it was added. Open the big screen from the caller screen, on that same computer.'):null;
+      if(p=='ask'){const f=el('div','foot',el('span','','Eyes '+G.n+' of '+G.of),night.joinLine(room),el('span'));f.lastChild.id='say';const c=el('div','clock',el('i'));
         const shut=left>0||!ready;
         st.replaceChildren(...(miss?[miss]:[elf(shut?'asleep':''),shut?null:show2(shown.p,false)[0]].filter(Boolean)),el('div',miss?'head':'head hat',left>0?'Get ready… '+left:'Whose eyes are they?'),c,f)}
       else{const n=G.o[G.right]??'',t=eyesOf(n),i=t.lastIndexOf(' '),w=el('div','who',t.slice(0,i)+' ',el('span','','eyes!'));w.style.setProperty('--f',Math.min(5.2,48/([...t.slice(0,i)].length+3.8)/.86).toFixed(2));
         const l=G.sc.filter(x=>x.s).slice(0,5).map(x=>({...x,g:0})),ok=G.ok.length?G.ok:G.win?[G.win]:[],lead=l.length?el('div','',el('h3','','Leaderboard'),board(l)):null;
         st.replaceChildren(...(!miss&&ready?[elf('gone'),...show2(shown.p,true)]:[]),el('div','told',el('div','',el('p','lab','They were'),w),ok.length?null:el('p','lab','Nobody got that one!'),
-          el('div','two',ok.length?el('div','',el('h3','','Got it right ('+ok.length+')'),rightList(ok)):null,lead)))}}}
+          el('div','two',ok.length?el('div','',el('h3','','Got it right ('+ok.length+')'),rightList(ok)):null,lead)),night.joinLine(room))}}}
   if(p=='ask')runClock();if(p=='ask'&&left<=0&&$('say'))$('say').textContent=guessed()+' of '+active().length+' have guessed'}
 $('full').onclick=night.toggleFull;
 
@@ -394,16 +395,16 @@ $('leave').onclick=()=>exit();$('swapGame').onclick=()=>location.href='index.htm
 function watchAnswers(){if(G.key==ansKey)return;ansStop?.();ansStop=null;ansKey=G.key;answers={};ansReady=false;allIn=0;if(!ansKey)return;const k=ansKey;
   ansStop=role=='player'?fb.onValue(at('answers',k,uid),s=>{const v=s.val();if(k!=G.key)return;if(v)mine={key:k,a:+v.a};else if(mine?.key==k)mine=null;draw()},()=>{})
     :fb.onValue(at('answers',k),s=>{if(k==G.key){answers=s.val()||{};ansReady=true;draw()}},fail)}
-const here=()=>fb.set(at('players',uid),{name:myName,on:true}).catch(()=>note("The host can't see you. Leave and join again."));
+const here=()=>fb.set(at('players',uid),{name:myName,on:true}).catch(()=>note("The caller can't see you. Leave and join again."));
 function enter(r,as){room=r;role=as;show(as=='player'?'play':as);history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
   if(as=='caller'){sound?.hostControls();load()}else if(as=='screen'){sound?.start(night.framed(),'result');checkLocal()}
   if(as!='player'){$('room').textContent=r;$('qr').innerHTML=night.qrSvg(r);
     stops.push(fb.onValue(at('players'),s=>{players=s.val()||{};draw()},fail),fb.onValue(at('deck'),s=>{try{deck=JSON.parse(s.val())}catch{deck=null}deckIn=true;draw()},fail))}
-  else{let seen=false;stops.push(fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player')exit('The host removed you from the game.',true)},300)},()=>{}))}
-  draw();const closed=()=>exit(as!='player'?'That room was closed.':'The host closed the room.',true),denied=()=>exit(night.RULES,true);
+  else{let seen=false;stops.push(fb.onValue(at('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player')exit('The caller removed you from the game.',true)},300)},()=>{}))}
+  draw();const closed=()=>exit(as!='player'?'That room was closed.':'The caller closed the room.',true),denied=()=>exit(night.RULES,true);
   stops.push(night.follow(r,'eyes',as,{closed,denied}),fb.onValue(at('game'),s=>{if(!s.exists())return closed();G=norm(s.val());synced=true;watchAnswers();draw()},denied));
   let was=false,late=setTimeout(()=>note("Can't reach the game yet. Still trying…"),8000);
-  stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/serverTimeOffset'),s=>{skew=+s.val()||0}),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{if(s.val()){clearTimeout(late);note('');if(as=='player'){fb.onDisconnect(at('players',uid,'on')).set(false).catch(()=>{});here()}was=true}else if(was)note('Connection lost. Reconnecting…')}));awake()}
+  stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/serverTimeOffset'),s=>{skew=+s.val()||0}),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{if(s.val()){clearTimeout(late);note('');if(as=='player'){here();fb.onDisconnect(at('players',uid,'on')).set(false).catch(()=>{})}was=true}else if(was)note('Connection lost. Reconnecting…')}));awake()}
 $('copy').onclick=async()=>{const u=night.joinUrl(room);try{await navigator.clipboard.writeText(u);$('copy').textContent='Copied'}catch{$('copy').textContent=u}setTimeout(()=>$('copy').textContent='Copy join link',4000)};
 async function awake(){try{if(role&&document.visibilityState=='visible')await navigator.wakeLock?.request('screen')}catch{}}
 document.addEventListener('visibilitychange',()=>{awake();if(role=='player'&&document.visibilityState=='visible'&&synced)here()});

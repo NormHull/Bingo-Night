@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Bingo night, bingo.html, v3.22 (last changed in v3.12) -->
+<!-- Bingo night, bingo.html, v3.29 (last changed in v3.29) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Bingo night</title>
-<meta name="version" content="3.22">
+<meta name="version" content="3.29">
 <meta name="description" content="Live 75-ball bingo: a caller board for the desktop and bingo cards for phones.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
@@ -49,7 +49,7 @@ label{display:flex;gap:8px;align-items:center}
 .br span.on{background:#fff;color:var(--ink)}.br span.last{background:var(--go)}
 aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
 #qr svg{display:block;width:100%;height:auto}#qr{width:min(100%,190px);margin:auto}
-#plist{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}#plist li{display:flex;gap:8px;padding:7px 0;border-top:1px solid var(--line)}#plist span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plist{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}#plist .off{opacity:.55}#plist button{min-height:34px;font-size:14px;padding:0 10px}#plist li{display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}#plist span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ver{text-align:center;font-size:14px;color:var(--soft)}.dim{color:var(--dim);font-size:14px}#claims{display:grid;gap:14px}.claim{padding:16px;display:grid;gap:10px;border:5px solid var(--go)}
 .claim strong{font:400 22px/1.1 var(--num);overflow-wrap:anywhere}.chk{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.chk i{font:700 15px/1 Rubik,sans-serif;display:grid;place-content:center;aspect-ratio:1.3;background:#f5e9ec;border-radius:4px}.chk i.on{background:#a5e3e0}.chk i.win{background:var(--dab);box-shadow:inset 0 0 0 2px var(--ink)}
 .paper button{background:#f0dde2;color:var(--ink)}.paper button.go{background:var(--go)}
@@ -81,7 +81,7 @@ aside{display:grid;gap:14px}aside section{padding:16px;display:grid;gap:10px}
   <section class="paper"><h2>Check a card</h2><form id="vform"><input id="vcode" aria-label="Card code" placeholder="Card code" maxlength="8" autocomplete="off"><button>Check</button></form><p class="dim" id="vmsg">For anyone who shouts bingo and reads out their code.</p></section>
   <button id="swapGame">Switch game</button>
   <button id="close">Close this room</button>
-  <p class="ver">Version 3.22</p>
+  <p class="ver">Version 3.29</p>
  </aside>
 </main>
 
@@ -117,9 +117,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#auto2{wi
 <style>
 #screen{--u:min(1vw,calc((100vh - 44px)/54));height:calc(100vh - 44px);height:calc(100dvh - 44px);padding:calc(var(--u)*2.5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:calc(var(--u)*3);overflow:hidden}
 .fs #screen{height:100vh;--u:min(1vw,calc(100vh/54))}
-#sleft{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:calc(var(--u)*1.5)}
+#sleft{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:calc(var(--u)*1.5)}
 #sinfo{display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:max(14px,calc(var(--u)*2));justify-self:start}#sinfo .mini{width:calc(var(--u)*5)}
-#sbig{--s:calc(var(--u)*30)}#sprev{display:flex;gap:calc(var(--u)*1.6);min-height:calc(var(--u)*9.5)}#sprev .ball{--s:calc(var(--u)*9.5)}
+#sbig{--s:calc(var(--u)*28)}#sprev{display:flex;gap:calc(var(--u)*1.6);min-height:calc(var(--u)*8.5)}#sprev .ball{--s:calc(var(--u)*8.5)}
 #sright{padding:calc(var(--u)*2.4);display:grid;align-content:start;gap:calc(var(--u)*1.4);overflow:hidden}
 #sright h2{font:400 calc(var(--u)*3.2)/1.1 var(--num)}#sright h2 small{font:400 calc(var(--u)*1.7)/1 Rubik,sans-serif;color:var(--dim);white-space:nowrap}#sright p{font-size:max(14px,calc(var(--u)*1.8))}
 #top{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u)*.5)}#top li{display:grid;grid-template-columns:calc(var(--u)*2.6) minmax(0,1fr) auto;align-items:center;gap:var(--u);height:calc(var(--u)*7);padding:0 calc(var(--u)*1.2);border-radius:var(--u);background:#f8edf0;font-size:calc(var(--u)*2.7)}
@@ -147,7 +147,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#auto2{wi
 </style>
 <main id="screen" hidden>
  <div id="win" role="status" title="Click to hide" hidden><div id="rays"></div><canvas id="conf"></canvas><div id="wballs" aria-hidden="true"></div><div id="wname"></div><div id="wsub"></div><div id="wcards" aria-hidden="true"></div></div>
- <div id="sleft"><div id="sinfo"><div class="mini" id="smini"></div><span id="stext"></span></div><div class="ball" id="sbig">?</div><div id="sprev" aria-label="Previous balls"></div></div>
+ <div id="sleft"><div id="sinfo"><div class="mini" id="smini"></div><span id="stext"></span></div><div class="ball" id="sbig">?</div><div id="sprev" aria-label="Previous balls"></div><div id="sat" hidden></div></div>
  <div id="sright" class="paper"><div id="sban" role="status" hidden><strong></strong><span></span></div>
   <div id="sjoin"><h2>Join the game</h2><div id="sqr" role="img" aria-label="QR code to join on a phone"></div><strong id="scode"></strong><p id="surl"></p><p id="shere"></p></div>
   <div id="slead"><h2>Closest to bingo <small id="slag">before this ball</small></h2><ol id="top"></ol><p class="dim" id="smore"></p></div></div>
@@ -196,7 +196,13 @@ function save(next){
 
 /* caller */
 const caller=()=>role=='caller',canCall=()=>caller()&&synced;
-let timer=0,voice=store.get('voice',false),dismissed=new Set(),claims=new Map(),peers=[];
+let timer=0,voice=store.get('voice',false),dismissed=new Set(),claims=new Map(),peers=[],entries={},seats={};
+// who is here and who is away. A card stays in the game while its phone is away, until the player leaves or the caller removes them
+const seat=(...p)=>fb.ref(fb.db,[...night.spot('seats',room).split('/'),...p].join('/'));
+function seatIn(){const nm=night.names(seats);peers=Object.keys(entries).filter(u=>seats[u]&&entries[u]&&typeof entries[u]=='object').map(u=>({...entries[u],u,name:nm[u],on:seats[u].on}));
+  // a removed player's claim goes with them, but not one checked by its code
+  for(const[c,x]of claims)if(x.u&&!seats[x.u])claims.delete(c)}
+
 $('pat').append(...Object.entries(P).map(([k,v])=>{const o=el('option','',v[0]);o.value=k;return o}));
 $('board').append(...[...L].map((l,r)=>{const d=el('div','br '+l);d.append(el('b','',l),...Array.from({length:15},(_,i)=>{const n=r*15+i+1,b=el('span','',n);b.dataset.n=n;return b}));return d}));
 function callBall(){
@@ -231,10 +237,10 @@ function drawCaller(){
   $('pat').value=S.pattern;mini($('cmini'),S.pattern);
   $('recent').replaceChildren(...c.slice(-6,-1).reverse().map(n=>ballEl(n)));
   for(const b of $('board').querySelectorAll('span')){const k=+b.dataset.n;b.className=has.has(k)?k==n?'on last':'on':''}
-  const ps=peers.filter(p=>okCode(clean(p.code))).map(p=>({name:nameOf(p)||'Player',code:clean(p.code)}));
+  const ps=peers.filter(p=>okCode(clean(p.code))).map(p=>({u:p.u,on:p.on,name:nameOf(p)||'Player',code:clean(p.code)}));
   ps.forEach(p=>p.away=best(cardOf(p.code),has,S.pattern).away);ps.sort((a,b)=>a.away-b.away||a.name.localeCompare(b.name));
-  $('phead').textContent=ps.length?ps.length+(ps.length==1?' player here':' players here'):'No players yet';
-  $('plist').replaceChildren(...ps.map(p=>{const l=el('li');l.append(el('span','',p.name),el('span','dim',c.length?p.away?p.away+' to go':'Has bingo':p.code));return l}));
+  $('phead').textContent=ps.length?ps.length+(ps.length==1?' player':' players'):'No players yet';
+  $('plist').replaceChildren(...ps.map(p=>{const l=el('li',p.on?'':'off'),b=el('button','','Remove'),t=c.length?p.away?p.away+' to go':'Has bingo':p.on?p.code:'';b.type='button';b.setAttribute('aria-label','Remove '+p.name);b.onclick=()=>fb.remove(seat('players',p.u)).catch(()=>note(night.RULES));l.append(el('span','',p.name),el('span','dim',[p.on?'':'away',t].filter(Boolean).join(', ')),b);return l}));
   $('claims').replaceChildren(...[...claims.values()].filter(x=>!dismissed.has(x.code)&&!S.winners.some(w=>w.code==x.code)).map(x=>{
     const card=cardOf(x.code),b=best(card,has,S.pattern),d=el('section','paper claim'),g=el('div','chk'),r=el('div','row');
     g.append(...card.map((v,i)=>el('i',(!v||has.has(v)?'on':'')+(!b.away&&b.mask.includes(i)?' win':''),v||'★')));
@@ -318,7 +324,7 @@ function drawScreen(){
     // equal distance: more ways to win ranks higher
     return{name:nameOf(p)||'Player',code,away,claim:p.claim===S.round&&!best(card,live,S.pattern).away,ways:pat(S.pattern)[1].filter(m=>m.filter(i=>card[i]&&!has.has(card[i])).length==away).length}});
   const won=S.winners,left=ps.filter(p=>!won.some(w=>w.code==p.code)).sort((a,b)=>a.away-b.away||b.ways-a.ways||a.name.localeCompare(b.name)),top=left.slice(0,5);
-  $('sjoin').hidden=c.length>0;$('slag').hidden=c.length>74;$('slead').hidden=!c.length;
+  $('sjoin').hidden=c.length>0;$('sat').hidden=!c.length;$('slag').hidden=c.length>74;$('slead').hidden=!c.length;
   $('shere').textContent=ps.length?ps.length+(ps.length==1?' player is in':' players are in'):'Waiting for players';
   $('top').replaceChildren(...top.map(p=>{const l=el('li',p.away<2?'hot':''),g=el('span','g');
     if(p.away)g.append(el('strong','',p.away),' to go');else g.append(el('strong','','Bingo!'));
@@ -334,42 +340,44 @@ function draw(){role=='caller'?drawCaller():role=='screen'?drawScreen():role&&dr
 /* rooms */
 function show(id){for(const i of['gate','caller','play','screen'])$(i).hidden=i!=id;$('leave').hidden=id=='gate';$('full').hidden=id!='screen'||!night.canFull();$('where').textContent=id=='gate'?'':'Room '+room}
 let leaving=false;
-async function exit(msg){if(leaving)return;leaving=true;const was=role;stops.forEach(f=>f());stops=[];stopAuto();
+async function exit(msg,gone){if(leaving)return;leaving=true;const was=role;stops.forEach(f=>f());stops=[];stopAuto();
   if(was=='caller')night.saved.host='';
-  else if(was=='player'){night.saved.me={...night.saved.me,room:''};await Promise.race([fb.remove(at('players',uid)).catch(()=>{}),new Promise(r=>setTimeout(r,1500))])}
+  else if(was=='player'){night.saved.me={...night.saved.me,room:''};if(!gone)fb.onDisconnect(seat('players',uid)).cancel().catch(()=>{});await Promise.race([Promise.all([fb.remove(at('players',uid)).catch(()=>{}),gone?0:fb.remove(seat('players',uid)).catch(()=>{})]),new Promise(r=>setTimeout(r,1500))])}
   night.home(was,msg)}
 $('leave').onclick=()=>exit();
 $('swapGame').onclick=()=>{stopAuto();location.href='index.html?caller'};
+const here=()=>fb.set(seat('players',uid),{name:(me.name||'Player').slice(0,18),on:true}).catch(()=>note("The caller can't see you. Leave and join again."));
 function enter(r,as){room=r;role=as;S=norm({});synced=false;show(as=='player'?'play':as);
   history.replaceState(null,'',location.pathname+(as!='player'?'?'+as:'?room='+r));
   if(as=='caller')sound?.hostControls();else if(as=='screen')sound?.start(night.framed(),'ball');
-  if(as!='player'){$('room').textContent=$('scode').textContent=r;$('surl').textContent=night.siteText();$('qr').innerHTML=$('sqr').innerHTML=night.qrSvg(r);
-    stops.push(fb.onValue(at('players'),s=>{peers=Object.values(s.val()||{}).filter(x=>x&&typeof x=='object');
-      claimsIn();draw()},()=>note("Can't read the player list. Check the database rules (README, step 4).")))}
+  if(as!='player'){$('room').textContent=$('scode').textContent=r;$('surl').textContent=night.siteText();$('sat').replaceChildren(night.joinLine(r));$('qr').innerHTML=$('sqr').innerHTML=night.qrSvg(r);
+    stops.push(fb.onValue(at('players'),s=>{entries=s.val()||{};seatIn();claimsIn();draw()},()=>note("Can't read the player list. Check the database rules (README, step 4).")),
+      fb.onValue(seat('players'),s=>{seats=s.val()||{};seatIn();claimsIn();draw()},()=>note(night.RULES)))}
   else{me.room=r;keep();
-    // an old connection timing out can remove this player after a reconnect, so put them back
+    // a page left open from an older version can remove this player when it closes, so put them back
     stops.push(fb.onValue(at('players',uid),s=>{if(!s.exists())setTimeout(()=>{if(role=='player'&&room==r&&synced)announce(true)},1000)},()=>{}))}
+  if(as=='player'){let seen=false;stops.push(fb.onValue(seat('players',uid),s=>{if(s.exists())seen=true;else if(seen&&synced)setTimeout(()=>{if(role=='player')exit('The caller removed you from the game.',true)},300)},()=>{}))}
   draw();
-  stops.push(night.follow(r,'bingo',as,{closed:()=>exit(as!='player'?'That room was closed.':'The caller closed the room.'),denied:()=>exit(night.RULES)}));
+  stops.push(night.follow(r,'bingo',as,{closed:()=>exit(as!='player'?'That room was closed.':'The caller closed the room.',true),denied:()=>exit(night.RULES,true)}));
   stops.push(fb.onValue(at('game'),s=>{
-    if(!s.exists()){exit(as!='player'?'That room was closed.':'The caller closed the room.');return}
+    if(!s.exists()){exit(as!='player'?'That room was closed.':'The caller closed the room.',true);return}
     const old=S.round;S=norm(s.val());if(old&&old!=S.round){claims.clear();dismissed.clear()}
-    const first=!synced;synced=true;if(first)announce();if(as=='caller')claimsIn();draw()},()=>exit(night.RULES)));
+    const first=!synced;synced=true;if(first)announce();if(as=='caller')claimsIn();draw()},()=>exit(night.RULES,true)));
   let was=false,late=setTimeout(()=>note("Can't reach the game yet. Still trying…"),8000);
   stops.push(()=>clearTimeout(late),fb.onValue(fb.ref(fb.db,'.info/connected'),s=>{
-    if(s.val()){clearTimeout(late);note('');if(as=='player'){fb.onDisconnect(at('players',uid)).remove().catch(()=>{});announce(true)}was=true}
+    if(s.val()){clearTimeout(late);note('');if(as=='player'){here();fb.onDisconnect(seat('players',uid,'on')).set(false).catch(()=>{});announce(true)}was=true}
     else if(was)note('Connection lost. Reconnecting…')}));awake()}
-function claimsIn(){if(!caller())return;for(const x of peers){const c=clean(x.code);if(S.round&&x.claim===S.round&&okCode(c)&&!claims.has(c)){claims.set(c,{code:c,name:nameOf(x)||'Card '+c});stopAuto()}}}
+function claimsIn(){if(!caller())return;for(const x of peers){const c=clean(x.code);if(S.round&&x.claim===S.round&&okCode(c)&&!claims.has(c)){claims.set(c,{code:c,u:x.u,name:nameOf(x)||'Card '+c});stopAuto()}}}
 const joinUrl=()=>night.joinUrl(room);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('copy').textContent='Copied'}catch{$('copy').textContent=joinUrl()}setTimeout(()=>$('copy').textContent='Copy join link',4000)};
 let closing=0;$('close').onclick=()=>{if(!closing){$('close').textContent='Close it for everyone?';closing=setTimeout(()=>{closing=0;$('close').textContent='Close this room'},4000);return}
   clearTimeout(closing);closing=0;$('close').textContent='Close this room';night.closeRoom(room).catch(()=>note("The room couldn't be closed. Try again."))};
 async function awake(){try{if(role&&document.visibilityState=='visible')await navigator.wakeLock?.request('screen')}catch{}}
-document.addEventListener('visibilitychange',awake);
+document.addEventListener('visibilitychange',()=>{awake();if(role=='player'&&document.visibilityState=='visible'&&synced)here()});
 
 /* start: the landing page (index.html) opens and joins rooms, this page only plays */
 me={...me,...store.get('me',{})};if(!okCode(me.code))me.code=newCode();if(!Array.isArray(me.marks))me.marks=[];
-try{const a=await night.arrive();if(a){fb=night.fb;uid=night.uid;if(a.name)me.name=a.name;enter(a.room,a.role)}}
+try{const a=await night.arrive();if(a){fb=night.fb;uid=night.uid;if(a.name)me.name=a.name;if(a.role!='player')await night.ready('seats',a.room);enter(a.room,a.role)}}
 catch(x){note(x.message=='slow'?night.SLOW:x.code?night.RULES:x.message)}
 }
 </script></body></html>

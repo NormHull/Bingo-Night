@@ -1,4 +1,4 @@
-// Game night, night.js, v3.28 (last changed in v3.28)
+// Game night, night.js, v3.29 (last changed in v3.29)
 // Shared by every page: the Firebase connection, the room, and moving everyone between games.
 // The room's current game is kept at nights/ROOM/now. Every page watches it and follows.
 
@@ -6,8 +6,9 @@ export const GAMES={bingo:{name:'Bingo',page:'bingo.html'},trivia:{name:'Christm
 const NODES={bingo:'rooms',trivia:'trivia',likely:'likely',picture:'picture',eyes:'eyes'};
 // The quotes, songs and team picker pages run on the same Firebase rules as trivia, so they need no rules of their own.
 // Their parts of the room sit beside trivia's: quotes under the room code in small letters, songs with only its first
-// letter big, teams with only its first letter small
-const GUESTS={quotes:r=>r.toLowerCase(),songs:r=>r[0]+r.slice(1).toLowerCase(),teams:r=>r[0].toLowerCase()+r.slice(1)},guests=Object.keys(GUESTS);
+// letter big, teams with only its first letter small. Bingo keeps who is here in one too (seats, first two letters small),
+// because bingo's own rules have no place for "away" and don't let the caller remove a player
+const GUESTS={quotes:r=>r.toLowerCase(),songs:r=>r[0]+r.slice(1).toLowerCase(),teams:r=>r[0].toLowerCase()+r.slice(1),seats:r=>r.slice(0,2).toLowerCase()+r.slice(2)},guests=Object.keys(GUESTS);
 export const spot=(g,room)=>GUESTS[g]?'trivia/'+GUESTS[g](room):(NODES[g]||'nights')+'/'+room;
 const V='https://www.gstatic.com/firebasejs/13.5.1/firebase-',HOLD=2600;
 
@@ -24,6 +25,13 @@ export const newRoom=()=>[...crypto.getRandomValues(new Uint32Array(4))].map(n=>
 const root=()=>location.pathname.replace(/[^/]*$/,'');
 export const siteText=()=>location.host+root(),joinUrl=room=>location.origin+root()+'?room='+room;
 export function qrSvg(room){const q=qrcode(0,'M');q.addData(joinUrl(room));q.make();return q.createSvgTag({cellSize:4,margin:8,scalable:true})}
+
+// the names everyone sees. Two people called Sam become "Sam" and "Sam 2", the same way round in every game.
+// fixed holds names that are already settled, by player
+export function names(players,fixed={}){const out={...fixed},used=new Set(Object.values(out).map(n=>n.toLowerCase()));
+  for(const u of Object.keys(players).sort())if(!out[u]){const n=String(players[u]?.name||'Player').slice(0,18);let t=n;for(let i=2;used.has(t.toLowerCase());i++)t=n+' '+i;used.add(t.toLowerCase());out[u]=t}return out}
+// how to join, for the big screen while a game is on
+export function joinLine(room){const p=document.createElement('p'),b=document.createElement('b');p.className='joinat';b.textContent=room;p.append('Join at '+siteText()+' ',b);return p}
 
 /* Firebase */
 export let fb=null,uid='';
@@ -56,7 +64,9 @@ export const closeRoom=async room=>{const all=every(room,'',null);
   for(const g of guests)if((await wait(fb.get(ref(spot(g,room)+'/callers/'+uid)))).exists())all[spot(g,room)]=null;return putAll(all)};
 export const isHost=async room=>(await wait(fb.get(ref('nights/'+room+'/callers/'+uid)))).exists();
 export const roomGame=async room=>(await wait(fb.get(ref('nights/'+room+'/now')))).val()?.game||'';
-export const switchTo=async(room,game)=>{if(GUESTS[game])await addGuest(game,room,(await wait(fb.get(ref('nights/'+room+'/callers/'+uid)))).val());await wait(fb.set(ref('nights/'+room+'/now'),{game}))};
+// makes sure a game's place is there, in a room opened before that game was added
+export const ready=async(g,room)=>addGuest(g,room,(await wait(fb.get(ref('nights/'+room+'/callers/'+uid)))).val());
+export const switchTo=async(room,game)=>{const g=game=='bingo'?'seats':game;if(GUESTS[g])await ready(g,room);await wait(fb.set(ref('nights/'+room+'/now'),{game}))};
 
 /* moving between pages */
 const query=(role,room)=>role=='player'?'?room='+room:'?'+role;
@@ -71,6 +81,7 @@ function curtain(game){curtainEl?.remove();curtainEl=null;if(!game)return;
   const d=curtainEl=document.createElement('div'),s=document.createElement('small'),b=document.createElement('strong');s.textContent='Next up';b.textContent=GAMES[game].name;d.append(s,b);d.className='curtain '+game;d.setAttribute('role','alert');document.body.append(d)}
 const css=document.createElement('style');css.textContent=`.curtain{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:.3em;padding:24px;text-align:center;color:#fff;font:400 clamp(40px,9vmin,130px)/1.05 "Bowlby One","Arial Black",sans-serif;background:#b5123f;animation:curtain .45s cubic-bezier(.2,.8,.2,1)}
 .curtain.trivia{background:#0e5140;font-family:"Lilita One","Arial Black",sans-serif}.curtain.likely{background:#3b1450;font-family:"Titan One","Arial Black",sans-serif}.curtain.picture{background:#0f2a47;font-family:"Bagel Fat One","Arial Black",sans-serif}.curtain.eyes{background:#3a47f0;font-family:Chango,"Arial Black",sans-serif}.curtain.quotes{background:#7d0d20;font-family:"Bebas Neue",Impact,sans-serif}.curtain.songs{background:#0a4a55;font-family:Lobster,cursive}.curtain.teams{background:#a33f0c;font-family:Bungee,"Arial Black",sans-serif}.curtain small{font:700 .4em/1.2 Rubik,system-ui,sans-serif;color:#ffd23f}.curtain strong{font-weight:400}
+.joinat{margin:0;font:500 max(14px,calc(var(--u)*1.7))/1.2 Rubik,system-ui,sans-serif;text-align:center;white-space:nowrap}.joinat b{font-weight:700;letter-spacing:.08em;margin-left:.3em}
 @keyframes curtain{from{transform:translateY(100%)}}.fs header{display:none!important}@media(prefers-reduced-motion:reduce){.curtain{animation:none}}`;document.head.append(css);
 
 /* watch the room, and follow it when the caller picks another game. here is this page's game, or "menu" */
