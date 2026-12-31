@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Whose Eyes?, eyes.html, v3.22 (last changed in v3.22) -->
+<!-- Whose Eyes?, eyes.html, v3.23 (last changed in v3.23) -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Whose Eyes?</title>
-<meta name="version" content="3.22">
+<meta name="version" content="3.23">
 <meta name="description" content="A pair of eyes comes up on the big screen. Tap the right name. Faster right answers score more.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Rubik:wght@400;500;700&display=swap">
@@ -73,12 +73,15 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
 .lens div{position:absolute;inset:0;overflow:hidden;-webkit-mask:radial-gradient(50% 50%,#000 72%,#0000);mask:radial-gradient(50% 50%,#000 72%,#0000)}
 .lenses.gone{opacity:0;animation:gone .4s .25s backwards}.gone .lens{animation:none}@keyframes gone{from{opacity:1}}
 /* the reveal: the frame opens from the eyes to the whole photo, which turns back to the way it was taken */
-.frame.open{left:calc(var(--u)*24);width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));animation:open 1.3s .55s cubic-bezier(.5,0,.2,1) backwards,appear .3s backwards}@keyframes appear{from{opacity:0}}@keyframes open{from{left:calc(var(--u)*46);width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}}
+.frame.open{left:calc(var(--u)*19.5);width:calc(var(--u)*var(--iw));height:calc(var(--u)*var(--ih));animation:open 1.3s .55s cubic-bezier(.5,0,.2,1) backwards,appear .3s backwards}@keyframes appear{from{opacity:0}}@keyframes open{from{left:calc(var(--u)*46);width:calc(var(--u)*var(--w0));height:calc(var(--u)*var(--h0))}}
 .frame.open img{transform:none;animation:pull 1.3s .55s cubic-bezier(.5,0,.2,1) backwards}@keyframes pull{from{transform:translate(calc(var(--u)*var(--cx)),calc(var(--u)*var(--cy))) rotate(calc(var(--r)*1deg)) scale(var(--s0)) translate(calc(var(--u)*var(--px)*-1),calc(var(--u)*var(--py)*-1))}to{transform:translate(calc(var(--u)*var(--iw)/2),calc(var(--u)*var(--ih)/2)) rotate(0deg) scale(1) translate(calc(var(--u)*var(--iw)/-2),calc(var(--u)*var(--ih)/-2))}}
-.told{position:absolute;left:calc(var(--u)*51);right:0;top:0;bottom:0;display:grid;align-content:center;gap:calc(var(--u)*1.6);animation:rise .5s 1.75s cubic-bezier(.2,1.3,.5,1) backwards}@keyframes rise{from{transform:translateY(calc(var(--u)*4));opacity:0}}
-.told .lab{font-size:calc(var(--u)*2.4);font-weight:700}.told .who{font:400 calc(var(--u)*var(--f))/1.05 var(--big);color:var(--go);white-space:nowrap}.told .first{font-size:calc(var(--u)*2.5);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.told{position:absolute;left:calc(var(--u)*43);right:0;top:0;bottom:0;display:grid;align-content:center;gap:calc(var(--u)*1.6);animation:rise .5s 1.75s cubic-bezier(.2,1.3,.5,1) backwards}@keyframes rise{from{transform:translateY(calc(var(--u)*4));opacity:0}}
+.told .lab{font-size:calc(var(--u)*2.4);font-weight:700}.told .who{font:400 calc(var(--u)*var(--f))/1.1 var(--big);color:var(--go);white-space:nowrap}.told .who span{color:#fff;font-size:.62em}.told h3{margin:0 0 calc(var(--u)*.7);font-size:calc(var(--u)*2.1);line-height:1.45;font-weight:700}
+/* who got it right, beside the leaderboard */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:calc(var(--u)*1.6);align-items:start}.two .board{padding:calc(var(--u)*.8) calc(var(--u)*1.3)}.two .board li{grid-template-columns:calc(var(--u)*1.8) minmax(0,1fr) auto;gap:calc(var(--u)*.6);height:calc(var(--u)*3.4);font-size:calc(var(--u)*1.8)}.two .right li{grid-template-columns:minmax(0,1fr) auto}.right .n{font-weight:700}.right .top{background:var(--go);margin:0 calc(var(--u)*-.7);padding:0 calc(var(--u)*.7);border-radius:calc(var(--u)*.7)}.right .top+li{border:0}
 .board{list-style:none;margin:0;padding:calc(var(--u)*1.2) calc(var(--u)*1.8);background:#fff;color:var(--ink);border-radius:calc(var(--u)*1.4);display:grid}.board li{display:grid;grid-template-columns:calc(var(--u)*3.4) minmax(0,1fr) auto;gap:var(--u);align-items:center;height:calc(var(--u)*3.9);font-size:calc(var(--u)*2.1);font-weight:500;border-top:1px solid var(--line)}.board li:first-child{border:0}.board b{font-weight:700}.board .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board .hit{font-weight:700}.board small{font-size:.85em;background:var(--go);border-radius:99px;padding:.1em .5em;margin-right:.6em}
 .fin{height:100%;display:grid;align-content:center;justify-items:center;gap:calc(var(--u)*1.6);text-align:center}.fin .pair{width:calc(var(--u)*24)}.fin h2{font-size:calc(var(--u)*2.8)}.fin .who{font:400 calc(var(--u)*var(--f))/1.05 var(--big);color:var(--go);white-space:nowrap;animation:slam .6s .5s cubic-bezier(.2,1.5,.5,1) backwards}@keyframes slam{from{transform:scale(3);opacity:0}}.fin .board{width:calc(var(--u)*46);text-align:left}
+.last{display:flex;gap:calc(var(--u)*2);justify-content:center}.quick{width:calc(var(--u)*32);background:#fff;color:var(--ink);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.2) calc(var(--u)*1.8);display:grid;align-content:center;gap:calc(var(--u)*.5)}.quick p{font-size:calc(var(--u)*2.1);font-weight:500;line-height:1.25;overflow-wrap:anywhere}.quick b{font-size:calc(var(--u)*2.7);line-height:1.2;overflow-wrap:anywhere}.quick strong{justify-self:center;font:400 calc(var(--u)*4)/1.2 var(--big);background:var(--go);border-radius:99px;padding:calc(var(--u)*.3) calc(var(--u)*2);white-space:nowrap}
 .bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}.bits i{position:absolute;top:-4%;width:calc(var(--u)*1.1);height:calc(var(--u)*1.7);background:var(--c);animation:fall var(--t) var(--d) linear infinite backwards}@keyframes fall{to{transform:translateY(112vh) rotate(900deg)}}
 .miss{position:absolute;inset:calc(var(--u)*14) calc(var(--u)*14);text-align:center;font-size:calc(var(--u)*2.6);font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bits{display:none}}
@@ -106,7 +109,7 @@ dialog{margin:12px auto auto;border:0;border-radius:16px;padding:20px;width:min(
   <a id="toScreen" href="screen.html" target="_blank" rel="noopener">Open the big screen</a>
   <section class="paper"><h2 id="phead"></h2><ul id="plist"></ul></section>
   <button id="swapGame">Switch game</button>
-  <button id="close">Close this room</button><p class="ver">Version 3.22</p>
+  <button id="close">Close this room</button><p class="ver">Version 3.23</p>
  </aside>
 </main>
 <dialog id="edit" aria-labelledby="etitle"><form method="dialog">
@@ -149,7 +152,7 @@ const toBlob=c=>new Promise((y,n)=>c.toBlob(b=>b?y(b):n(Error('blob')),'image/jp
 let fb=null,uid='',room='',role='',synced=false,stops=[],G=norm(),players={},answers={},deck=null,deckIn=false,skew=0,mine=null,ansKey='',ansStop=null,ansReady=false,sig='',busyNow=false,photos=[],myName='';
 const at=(...p)=>fb.ref(fb.db,['eyes',room,...p].join('/')),now=()=>Date.now()+skew;
 const note=t=>{$('note').hidden=!t;$('note').textContent=t||''},fail=()=>note(night.RULES);
-function norm(d){d=d||{};return{phase:['ask','reveal','end'].includes(d.phase)?d.phase:'lobby',key:String(d.key||''),n:+d.n||0,of:+d.of||0,done:+d.done||0,o:list(d.o).map(String),start:+d.start||0,end:+d.end||0,right:d.right==null?-1:+d.right,win:d.win?{u:String(d.win.u),n:String(d.win.n),ms:+d.win.ms||0}:null,sc:list(d.sc).map(r=>({u:String(r.u),n:String(r.n),s:+r.s||0,g:+r.g||0,k:+r.k||0,r:+r.r||0}))}}
+function norm(d){d=d||{};return{phase:['ask','reveal','end'].includes(d.phase)?d.phase:'lobby',key:String(d.key||''),n:+d.n||0,of:+d.of||0,done:+d.done||0,o:list(d.o).map(String),start:+d.start||0,end:+d.end||0,right:d.right==null?-1:+d.right,win:d.win?{u:String(d.win.u),n:String(d.win.n),ms:+d.win.ms||0}:null,sc:list(d.sc).map(r=>({u:String(r.u),n:String(r.n),s:+r.s||0,g:+r.g||0,k:+r.k||0,r:+r.r||0})),ok:list(d.ok).map(r=>({n:String(r.n),ms:+r.ms||0})),fast:d.fast?{n:String(d.fast.n),ms:+d.fast.ms||0,who:String(d.fast.who||'')}:null}}
 const nameOf=u=>String(players[u]?.name||'Player').slice(0,18);
 const fmt=n=>(+n||0).toLocaleString('en'),pts=n=>fmt(n)+(n==1?' point':' points');
 // two people with the same name become "Sam" and "Sam 2"
@@ -273,9 +276,11 @@ function reveal(){const q=deck?.list[G.n-1];if(!q||G.phase!='ask'||busyNow||!ans
   // the same scoring as Christmas trivia: 1,000 points for an instant right answer, falling to 500 as the time runs out
   const right=correct(),f=right[0],g={};for(const[u,a]of right)g[u]=Math.round((1000-500*clamp((a.t-G.start)/(G.end-G.start),0,1))/10)*10;
   const tot=deck.last&&deck.last.n!=G.n?totals(deck):deck.tot||{};deck={...deck,tot,last:{n:G.n,g}};
-  const p=photos.find(x=>x.id==q.p);if(p){p.seen=(p.seen||0)+1;pics.put(p).catch(()=>{})}
-  put({deck:JSON.stringify(deck),game:{phase:'reveal',key:G.key,n:G.n,of:G.of,done:G.done+1,o:G.o,right:q.r,sc:standings(true),...(f?{win:{u:f[0],n:names()[f[0]],ms:Math.max(0,Math.round(f[1].t-G.start))}}:{})}})}
-const more=()=>!!deck&&G.n<deck.list.length,finish=()=>put({game:{phase:'end',key:G.key,n:G.n,of:G.done,sc:standings()}});
+  // the quickest right answer of the whole game, for the champion screen
+  if(f){const m=Math.max(0,Math.round(f[1].t-G.start));if(!deck.fast||m<deck.fast.ms)deck.fast={u:f[0],n:names()[f[0]],ms:m,who:deck.o[q.r]}}
+  const ms=a=>Math.max(0,Math.round(a.t-G.start)),p=photos.find(x=>x.id==q.p);if(p){p.seen=(p.seen||0)+1;pics.put(p).catch(()=>{})}
+  put({deck:JSON.stringify(deck),game:{phase:'reveal',key:G.key,n:G.n,of:G.of,done:G.done+1,o:G.o,right:q.r,sc:standings(true),...(f?{win:{u:f[0],n:names()[f[0]],ms:ms(f[1])},ok:right.map(([u,a])=>({n:names()[u],ms:ms(a)}))}:{})}})}
+const more=()=>!!deck&&G.n<deck.list.length,finish=()=>put({game:{phase:'end',key:G.key,n:G.n,of:G.done,sc:standings(),...(deck?.fast?{fast:{n:names()[deck.fast.u]||deck.fast.n,ms:deck.fast.ms,who:deck.fast.who}}:{})}});
 $('next').onclick=()=>{if(!synced||busyNow||!deckIn)return;const p=G.phase;if(p=='lobby')startGame();else if(p=='ask')reveal();else if(p=='reveal')more()?put({game:askObj(G.n+1)}):finish();else put({game:{phase:'lobby'},answers:null})};
 $('skip').onclick=()=>{if(G.phase=='ask')more()?put({game:askObj(G.n+1)}):finish()};
 function twice(b,ask,f){let t=0;const txt=b.textContent;b.onclick=()=>{if(!t){b.textContent=ask;t=setTimeout(()=>{t=0;b.textContent=txt},4000);return}clearTimeout(t);t=0;b.textContent=txt;f()}}
@@ -334,7 +339,7 @@ async function fetchPic(){const q=deck?.list[G.n-1];if(!q||want==G.key||!['ask',
   try{const p=await pics.get(q.p);if(p?.ovals){if(shown?.p&&shown.p.id!=p.id)drop(shown.p.id);const i=new Image();i.src=urlOf(p.id,p.blob);await i.decode().catch(()=>{});r={key:k,p}}}catch{}
   if(want==k){shown=r;draw()}}
 // the two ovals and the photo behind them are drawn to the same scale, so the reveal lines up exactly
-function show2(p,open){const W=p.w,H=p.h,rot=p.rot||0,f=Math.min(46/W,44/H),iw=W*f,ih=H*f;
+function show2(p,open){const W=p.w,H=p.h,rot=p.rot||0,f=Math.min(39/W,44/H),iw=W*f,ih=H*f;
   // where each oval sits once the photo is turned, in photo pixels from its middle
   const q=p.ovals.map(o=>{const[x,y]=spin((o.x+o.w/2-.5)*W,(o.y+o.h/2-.5)*H,rot),w=o.w*W,h=o.h*H;return{x:x-w/2,y:y-h/2,w,h}}),b=around(q),k=Math.min(40/b.w,13/b.h),s0=k/f,mid=spin(b.x+b.w/2,b.y+b.h/2,-rot);
   const vars=(d,o)=>{for(const[a,v]of Object.entries(o))d.style.setProperty('--'+a,v.toFixed(4));return d},img=()=>{const i=el('img');i.alt='';i.src=urlOf(p.id,p.blob);return i},base={w0:b.w*k,h0:b.h*k,iw,ih,s0,r:rot};
@@ -345,6 +350,8 @@ function show2(p,open){const W=p.w,H=p.h,rot=p.rot||0,f=Math.min(46/W,44/H),iw=W
 function elf(c=''){const t=document.createElement('template');t.innerHTML='<svg class="elf" viewBox="-530 -660 1060 1060" aria-hidden="true"><defs><radialGradient id="eFace" cy=".5"><stop offset=".45" stop-color="#ffd9b8"/><stop offset="1" stop-color="#f3b98d"/></radialGradient><radialGradient id="eBlush"><stop offset=".55" stop-color="#f0705f" stop-opacity=".5"/><stop offset="1" stop-color="#f0705f" stop-opacity="0"/></radialGradient><linearGradient id="eHat" x2="1"><stop stop-color="#0f6236"/><stop offset=".45" stop-color="#187a43"/><stop offset="1" stop-color="#0d5930"/></linearGradient></defs><g stroke="#7a3b1e" stroke-width="5" stroke-linejoin="round"><path d="M-300-60C-400-130-470-190-520-215C-515-110-440 60-310 90zM300-60C400-130 470-190 520-215C515-110 440 60 310 90z" fill="#f7c299"/><path d="M-325-40C-395-95-440-130-472-150C-455-70-400 25-325 50M325-40C395-95 440-130 472-150C455-70 400 25 325 50" fill="#e79a77" stroke="none"/><path d="M-335-235C-345 40-300 200-170 290Q0 385 170 290C300 200 345 40 335-235z" fill="url(#eFace)"/></g><path d="M-338-160C-350-60-338 10-322 40C-318 0-300-20-290-60C-280-30-270-90-262-160zM338-160C350-60 338 10 322 40C318 0 300-20 290-60C280-30 270-90 262-160z" fill="#b5532a"/><g fill="url(#eBlush)"><ellipse cx="-225" cy="128" rx="72" ry="50"/><ellipse cx="225" cy="128" rx="72" ry="50"/></g><g fill="#c9764a"><circle cx="-250" cy="112" r="5"/><circle cx="-222" cy="126" r="5"/><circle cx="-196" cy="108" r="5"/><circle cx="250" cy="112" r="5"/><circle cx="222" cy="126" r="5"/><circle cx="196" cy="108" r="5"/></g><path d="M-36 100Q-40 62 0 60Q40 62 36 100Q30 124 0 124Q-30 124-36 100z" fill="#f08f6c"/><ellipse cx="-10" cy="82" rx="12" ry="8" fill="#fff" opacity=".45"/><g transform="translate(0 -16)"><path d="M-128 158Q0 205 128 158Q100 262 0 264Q-100 262-128 158z" fill="#8c1f2b"/><path d="M-116 166Q0 206 116 166L108 186Q0 222-108 186z" fill="#fff"/><path d="M-62 244Q0 212 62 244Q32 262 0 263Q-32 262-62 244z" fill="#ee7b86"/><path d="M-146 150Q-134 152-126 162M146 150Q134 152 126 162" fill="none" stroke-linecap="round" stroke="#a8593a" stroke-width="7"/></g><g fill="none" stroke-linecap="round"><path d="M-205-100Q-130-146-52-108M205-100Q130-146 52-108" stroke="#b5532a" stroke-width="20"/><path class="shut" d="M-210-4q70 62 140 0M70-4q70 62 140 0M-196 14l-14 16M-140 30v20M-84 14l14 16M84 14l-14 16M140 30v20M196 14l14 16" stroke="#7a3b1e" stroke-width="9"/></g><path d="M-350-212C-350-380-230-640 90-640C230-665 380-600 420-470C330-530 270-520 262-470C320-380 350-300 350-212z" fill="url(#eHat)" stroke="#0a3f22" stroke-width="5"/><g fill="#f3c33c" stroke="#8a5f0c" stroke-width="5"><circle cx="424" cy="-440" r="40"/><path d="M398-432h52M424-432v18" stroke-width="6"/></g><path d="M-368-215Q0-285 368-215L372-160L318-112L264-172L212-128L158-186L106-140L53-194L0-146L-53-194L-106-140L-158-186L-212-128L-264-172L-318-112L-372-160z" fill="#d3202f" stroke="#7d0e18" stroke-width="5" stroke-linejoin="round"/><g fill="#f3c33c" stroke="#8a5f0c" stroke-width="3"><circle cx="-318" cy="-108" r="13"/><circle cx="-212" cy="-124" r="13"/><circle cx="-106" cy="-136" r="13"/><circle cx="0" cy="-142" r="13"/><circle cx="106" cy="-136" r="13"/><circle cx="212" cy="-124" r="13"/><circle cx="318" cy="-108" r="13"/></g></svg>';const s=t.content.firstElementChild;if(c)s.classList.add(c);return s}
 const fit=(t,max,wide)=>Math.min(max,wide/([...t].length*.86)).toFixed(2);
 const board=l=>el('ol','board',...l.map(x=>el('li',x.g?'hit':'',el('b','',x.r),el('span','n',x.n),el('span','p',x.g?el('small','','+'+fmt(x.g)):null,fmt(x.s)))));
+// everyone who got it right, fastest first. The list holds eight lines
+const rightList=l=>{const s=l.length>8?l.slice(0,7):l;return el('ol','board right',...s.map((x,i)=>el('li',i?'':'top',el('span','n',x.n),el('span','',(x.ms/1000).toFixed(1)+' s'))),l.length>s.length?el('li','',el('span','n','and '+(l.length-s.length)+' more')):null)};
 const colors=['#c9f24b','#fff','#ff7ab0','#5fe0e6'];
 let beeped='';
 function cue(){const p=G.phase;if(!sound)return;if(sound.moved(p+'~'+G.key,p=='lobby')){if(p=='reveal'&&G.win)sound.play('result',1.75);else if(p=='end'&&champs().length)sound.play('champion',.4,true)}
@@ -359,14 +366,16 @@ function drawScreen(){if(!synced||!deckIn)return;cue();fetchPic();
         local===0?el('p','say','No photos in this browser yet. Add them on the host screen, on this same computer.'):null),
         el('div','side paper',el('h2','','Join on your phone'),q,el('div','r',room),el('p','',night.siteText()))))}
     else if(p=='end'){const c=champs(),t=c.length?both(c.map(x=>x.n)):'Nobody scored',w=el('div','who',t);w.style.setProperty('--f',fit(t,8.5,88));
-      st.replaceChildren(el('div','fin',pair(1),el('h2','',c.length?(c.length>1?'The sharpest eyes in the room belong to':'The sharpest eyes in the room'):'That’s a wrap'),w,c.length?board(G.sc.filter(x=>x.s).slice(0,5)):null));
+      st.replaceChildren(el('div','fin',pair(1),el('h2','',c.length?(c.length>1?'The sharpest eyes in the room belong to':'The sharpest eyes in the room'):'That’s a wrap'),w,c.length?el('div','last',board(G.sc.filter(x=>x.s).slice(0,5)),G.fast?el('div','quick',el('p','','Fastest answer of the game'),el('strong','',(G.fast.ms/1000).toFixed(1)+' s'),el('b','',G.fast.n),G.fast.who?el('p','','spotting '+eyesOf(G.fast.who)):null):null):null));
       if(c.length){const b=el('div','bits',...Array.from({length:70},(_,i)=>{const x=el('i');x.style.cssText=`left:${rnd(100)}%;--c:${colors[i%4]};--t:${3+rnd(30)/10}s;--d:${rnd(40)/10}s`;return x}));$('screen').prepend(b)}}
     else{const miss=ready&&!shown.p?el('p','miss','This photo is saved in the browser where it was added. Open the big screen from the host screen, on that same computer.'):null;
       if(p=='ask'){const f=el('div','foot',el('span','','Eyes '+G.n+' of '+G.of),el('span'));f.lastChild.id='say';const c=el('div','clock',el('i'));
         const shut=left>0||!ready;
         st.replaceChildren(...(miss?[miss]:[elf(shut?'asleep':''),shut?null:show2(shown.p,false)[0]].filter(Boolean)),el('div',miss?'head':'head hat',left>0?'Get ready… '+left:'Whose eyes are they?'),c,f)}
-      else{const n=G.o[G.right]??'',t=eyesOf(n),i=t.lastIndexOf(' '),w=el('div','who',t.slice(0,i));w.style.setProperty('--f',fit(t.slice(0,i),6.5,40));const l=G.sc.filter(x=>x.s).slice(0,5);
-        st.replaceChildren(...(!miss&&ready?[elf('gone'),...show2(shown.p,true)]:[]),el('div','told',el('div','',el('p','lab','They were'),w,el('p','lab','eyes!')),el('p','first',G.win?G.win.n+' was the fastest, in '+secs(G.win.ms)+'!':'Nobody got that one!'),l.length?board(l):null))}}}
+      else{const n=G.o[G.right]??'',t=eyesOf(n),i=t.lastIndexOf(' '),w=el('div','who',t.slice(0,i)+' ',el('span','','eyes!'));w.style.setProperty('--f',Math.min(5.2,48/([...t.slice(0,i)].length+3.8)/.86).toFixed(2));
+        const l=G.sc.filter(x=>x.s).slice(0,5).map(x=>({...x,g:0})),ok=G.ok.length?G.ok:G.win?[G.win]:[],lead=l.length?el('div','',el('h3','','Leaderboard'),board(l)):null;
+        st.replaceChildren(...(!miss&&ready?[elf('gone'),...show2(shown.p,true)]:[]),el('div','told',el('div','',el('p','lab','They were'),w),ok.length?null:el('p','lab','Nobody got that one!'),
+          el('div','two',ok.length?el('div','',el('h3','','Got it right ('+ok.length+')'),rightList(ok)):null,lead)))}}}
   if(p=='ask')runClock();if(p=='ask'&&left<=0&&$('say'))$('say').textContent=guessed()+' of '+active().length+' have guessed'}
 $('full').onclick=night.toggleFull;
 
